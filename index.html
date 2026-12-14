@@ -75,9 +75,9 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
   <div id="brand" class="hud">MIRAI NO NOGYO</div>
   <div id="tc"><small>ミライの農業を見にいこう</small><h1>宇宙農家募集中</h1></div>
   <div id="tb">
-    <p>草原から、ジェットコースターで宇宙へ。<br>自分だけの惑星で、農家になろう。</p>
+    <p>自分の家から、ジェットコースターで宇宙へ。<br>自分だけの惑星で、農家になろう。</p>
     <div id="myList" hidden></div>
-    <button class="line" id="go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10l-2 4h-5l-2-4C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M9.5 16l-2.5 3 3 .5M14.5 16l2.5 3-3 .5M12 18v4"/></svg>宇宙へ出発する</button>
+    <button class="line" id="go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10l-2 4h-5l-2-4C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M9.5 16l-2.5 3 3 .5M14.5 16l2.5 3-3 .5M12 18v4"/></svg>家から、宇宙へ出発する</button>
   </div>
 </section>
 
@@ -181,11 +181,11 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
 .btn.sm{height:40px;padding:0 16px;font-size:13px}
 .btn:focus-visible,.card:focus-visible,.pin:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tabs{display:flex;gap:6px;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:1;min-width:58px;height:36px;border-radius:18px;border:0;cursor:pointer;color:#cfe9ff;background:rgba(255,255,255,.08);font:900 13px/1 "Zen Maru Gothic",system-ui,sans-serif;position:relative}
+.tabs button{flex:1;min-width:0;padding:0;height:36px;border-radius:18px;border:0;cursor:pointer;color:#cfe9ff;background:rgba(255,255,255,.08);font:900 13px/1 "Zen Maru Gothic",system-ui,sans-serif;position:relative}
 .tabs button.on{background:#7fd8ff;color:#06203a}
 .tabs button.rec::after{content:"おすすめ";position:absolute;left:50%;top:-7px;transform:translateX(-50%);font:700 8.5px/1 "Zen Kaku Gothic New",sans-serif;padding:2px 5px;border-radius:6px;background:#ff4fa8;color:#fff;white-space:nowrap}
 .cards{display:grid;gap:8px;margin:0 0 8px}.cards.c4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:420px){.cards.c4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.cards.c4{grid-template-columns:repeat(2,1fr)}.card{padding:4px 4px 6px}.card img{width:48px;height:48px}.card small{font-size:9.5px}.tabs button{font-size:12px}}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;border:0;border-radius:16px;cursor:pointer;color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s,background .2s;font:inherit}
 .card img{width:62px;height:62px;object-fit:contain}
 .card b{font-size:14px;font-weight:900}
@@ -259,6 +259,27 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
 #lic dt{color:#9fc6e6}#lic dd{margin:0;font-weight:700}
 #licNote{margin:0 0 12px;font:500 12px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;color:#ffd0ec}
 #licNote:empty{display:none}
+/* mix + cargo + delivery report */
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 8px}
+.mode button{height:36px;border-radius:18px;border:0;cursor:pointer;font:900 13px/1 "Zen Maru Gothic",sans-serif;color:#cfe9ff;background:rgba(255,255,255,.08)}
+.mode button.on{background:#ff4fa8;color:#fff;box-shadow:0 0 14px rgba(255,79,168,.6)}
+.mixbox{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px;padding:8px;border-radius:16px;background:rgba(255,79,168,.12);box-shadow:inset 0 0 0 1px rgba(255,79,168,.5)}
+.mixbox>div{display:flex;flex-direction:column;align-items:center;width:64px;font-size:11px}.mixbox img{width:48px;height:48px;object-fit:contain}.mixbox b{font-weight:900;white-space:nowrap}
+.mixbox .empty{height:64px;display:grid;place-items:center;border-radius:14px;border:2px dashed rgba(255,255,255,.35);font:900 22px/1 sans-serif;color:rgba(255,255,255,.5)}
+.mixbox .res{width:84px}.mixbox .res img{width:60px;height:60px;filter:drop-shadow(0 0 10px #ff9ad0)}.mixbox .res b{font-size:13px;color:#ffe14d}.mixbox .st{color:#ffe14d;font-size:10px}
+.mixbox i{font-style:normal;font:900 18px/1 sans-serif;color:#ff9ad0}
+.cargo,#repList{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin:0 0 12px}
+.cargo div,#repList div{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:14px;background:rgba(255,255,255,.07);font-size:12px}
+.cargo img,#repList img{width:48px;height:48px;object-fit:contain}.cargo b,#repList b{font-weight:900;font-size:11.5px;white-space:nowrap}.cargo span,#repList span{font:400 12px/1.2 "Orbitron",sans-serif;color:#ffe14d}
+#repList em{position:absolute;right:2px;top:2px;font:400 8px/1 "Orbitron",sans-serif;font-style:normal;padding:3px 5px;border-radius:6px;background:#ff4fa8}
+#repList p{grid-column:1/-1;font:500 12px/1.6 "Zen Kaku Gothic New",sans-serif;color:#d6ecff;margin:0}
+#rep{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(circle at 50% 40%,rgba(255,79,168,.18),rgba(4,6,18,.7) 70%);opacity:0;pointer-events:none;transition:opacity .8s;overflow-y:auto}
+#rep.on{opacity:1;pointer-events:auto}
+#rep .paper{width:min(440px,100%);padding:18px 16px 16px;border-radius:26px;background:linear-gradient(160deg,rgba(40,12,58,.95),rgba(18,26,60,.95));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 20px 60px rgba(0,0,0,.6);text-align:center}
+#rep .seal{font:400 10px/1 "Orbitron",system-ui,sans-serif;letter-spacing:.3em;color:#7fd8ff}#rep h2{margin:8px 0 12px;font-size:clamp(26px,7.5vw,36px);line-height:1.15}
+#repSum{margin:0 0 6px;font:500 12.5px/1.7 "Zen Kaku Gothic New",sans-serif}#repSum b{color:#ffe14d}
+#repNext{margin:0 0 12px;font:500 12px/1.6 "Zen Kaku Gothic New",sans-serif;color:#ffd0ec}
+#roomBtns{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:8px;width:max-content;max-width:calc(100vw - 16px)}#roomBtns .btn{white-space:nowrap}
 /* title list */
 #myList{display:flex;flex-direction:column;gap:8px;width:min(340px,88vw)}
 #myList small{font:500 11px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.3em;text-align:center;opacity:.85}
@@ -273,7 +294,7 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
     <div id="bub"><span class="nav" aria-hidden="true"></span><div><b id="bMsg"></b><small id="bSub"></small></div></div></div>
   <div id="hand" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 26V9.5a3.2 3.2 0 016.4 0V22l.2-3.6a3.2 3.2 0 016.3.2l.1 2.2.3-1.5a3.1 3.1 0 016.1.6l-.1 2.8.4-.9a2.9 2.9 0 015.4 1.9l-2.2 11.2C39 41 35.5 44 31 44h-6.2c-3.1 0-6-1.5-7.8-4.1l-6.6-9.3a3.1 3.1 0 014.7-4L17 29" fill="#fff" stroke="#0a2040" stroke-width="2.2" stroke-linejoin="round"/></svg><b>なぞる</b></div>
   <div id="chips" hidden></div>
-  <div id="home" hidden><button class="btn sm ghost" id="hLic">登録証を見る</button><button class="btn sm" id="hFF">早送りで未来を見る</button><button class="btn sm go" id="hNow" hidden>いまの惑星にもどる</button><button class="btn sm ghost" id="hNew">新しい惑星をさがす</button></div>
+  <div id="home" hidden><button class="btn sm ghost" id="hLic">登録証を見る</button><button class="btn sm go" id="hHome">家に帰る</button></div>
   <div id="prog" hidden><i><u></u></i><b>0%</b></div>
   <div id="basket" hidden><svg viewBox="0 0 48 48"><path d="M6 20h36l-4 20a4 4 0 01-4 3H14a4 4 0 01-4-3z" fill="#ffd23f" stroke="#7a4a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 20l6-11M34 20l-6-11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M12 28h24M14 35h20" stroke="#7a4a10" stroke-width="2"/></svg><span><b id="bN">0</b><small> / <span id="bT">0</span></small></span></div>
   <div id="ffClock" hidden><span id="ffL">TIME LAPSE</span><b id="ffT">+0時間</b><i><u id="ffB"></u></i></div>
@@ -291,6 +312,15 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
   <button class="line sub" id="fNoCam">カメラを使わずにアイコンにする</button>
   <p>写真はこのスマホの中だけに保存され、どこにも送信されません。</p>
 </section>
+<section id="rep" aria-live="polite"><div class="paper">
+  <div class="seal">DELIVERY FROM YOUR PLANET</div>
+  <h2 class="candy">宇宙からの<br>おとどけもの</h2>
+  <div id="repList"></div>
+  <p id="repSum"></p>
+  <p id="repNext"></p>
+  <div class="row"><button class="btn ghost" id="repLook">部屋をながめる</button><button class="btn go" id="repGo">もう一度、宇宙へ</button></div>
+</div></section>
+<div id="roomBtns" hidden><button class="btn ghost sm" id="rbRep">おとどけものを見る</button><button class="btn go" id="rbGo">宇宙へ出発する</button></div>
 <section id="lic" aria-live="polite"><div class="paper">
   <div class="seal">PLANET FARMER LICENSE</div>
   <h2 class="candy">宇宙農家 登録証</h2>
@@ -461,11 +491,10 @@ const B = { c: new V3(40, 766, -1470), R: 30 };   // the barren planet
 /* =================================================================== TRACK */
 const ctrl = [];  // [x,y,z,v]
 // from where you are standing (the camera view) straight up and out of the Earth
-[[0, 0, 10, 0], [0, 0, 0, 5], [0, 0, -12, 7], [0, 1.5, -26, 9], [0, 6, -40, 10], [0, 16, -52, 11], [0, 32, -61, 12], [0, 54, -66, 16], [0, 82, -67, 30],
+[[0, 0, 14, 0], [0, 0, 4, 4], [0, 0, -12, 7], [0, 1.5, -26, 9], [0, 6, -40, 10], [0, 16, -52, 11], [0, 32, -61, 12], [0, 54, -66, 16], [0, 82, -67, 30],
  [0, 125, -65, 60], [0, 190, -62, 95], [0, 270, -60, 120], [0, 360, -60, 120], [0, 470, -66, 105], [0, 580, -92, 90], [0, 670, -150, 82], [0, 730, -235, 82], [0, 758, -330, 88]].forEach(p => ctrl.push(p));
 const TUN0 = -380, TUN1 = -930;          // the patterned tunnel (like the ANSEA galaxy tunnel) with white light at the end
-for (let z = -420; z >= -900; z -= 80) ctrl.push([0, 760, z, 96]);
-ctrl.push([0, 760, -985, 96], [0, 760, -1050, 96]);
+ctrl.push([0, 778, -400, 100], [0, 812, -455, 112]);   // the rails end pointing up: the car flies off into space
 // after the tunnel: no rails, we just fly to the planet. Arrive on its sunlit side.
 const HOLD_DIR = new V3(-.87, .23, .43).normalize(), HOLD = B.c.clone().add(HOLD_DIR.clone().multiplyScalar(Math.min(185, Math.max(105, 37 / Math.sin(Math.atan(Math.tan(25 * Math.PI / 180) * Math.min(1, innerWidth / innerHeight))) * 1.12))));
 const flyCurve = new THREE.CatmullRomCurve3([new V3(0, 761.95, -935), new V3(0, 762, -1010), new V3(-8, 768, -1120), new V3(-40, 784, -1260), new V3(-70, 792, -1360), HOLD], false, 'centripetal');
@@ -489,7 +518,7 @@ function frameAt(s) { const [lo, hi, f] = idxAt(s); return { p: SP[lo].clone().l
 function vTarget(s) { for (let i = 1; i < VS.length; i++) if (VS[i][0] >= s) { const a = VS[i - 1], b = VS[i]; return lerp(a[1], b[1], clamp((s - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1)); } return 0; }
 const S_START = sOfCtrl(1);
 let S_BREAK = 0; for (let i = 0; i < NS; i++) if (SP[i].y > 64) { S_BREAK = CUM[i]; break; }
-let S_TUN1 = 0; for (let i = 0; i < NS; i++) if (SP[i].z < TUN1) { S_TUN1 = CUM[i]; break; }
+
 let S_ATMOS = 0; for (let i = 0; i < NS; i++) if (SP[i].y > 330) { S_ATMOS = CUM[i]; break; }
 let S_LIFT0 = sOfCtrl(2), S_LIFT1 = sOfCtrl(8);
 PL.forEach(P => { let best = 1e9, bi = 0; for (let i = 0; i < NS; i += 2) { const d = SP[i].distanceTo(P.c); if (d < best) { best = d; bi = i; } } P.s = CUM[bi]; });
@@ -568,7 +597,7 @@ function buildEarthScenery() {
   const scene = earthScene;
   const r = rng(5), nearTrack = (x, z, d) => { for (let i = 0; i < NS; i += 6) { const p = SP[i]; if (p.y > 80) break; if ((p.x - x) ** 2 + (p.z - z) ** 2 < d * d) return true; } return false; };
   const trunks = [], tops = [], tcol = [];
-  for (let n = 0; n < 260 && trunks.length < 150; n++) { const a = r() * TAU, d = 18 + r() * 230, x = Math.cos(a) * d, z = Math.sin(a) * d - 80; if (nearTrack(x, z, 9) || Math.hypot(x, z + 25) < 36) continue;
+  for (let n = 0; n < 260 && trunks.length < 150; n++) { const a = r() * TAU, d = 18 + r() * 230, x = Math.cos(a) * d, z = Math.sin(a) * d - 80; if (nearTrack(x, z, 9) || Math.hypot(x, z + 25) < 36 || (Math.abs(x) < 16 && z > -18 && z < 24)) continue;
     const y = groundY(x, z), s = .8 + r() * 1.4; dummy.position.set(x, y + 1.6 * s, z); dummy.quaternion.identity(); dummy.scale.set(s, s, s); dummy.updateMatrix(); trunks.push(dummy.matrix.clone());
     dummy.position.set(x, y + 4 * s, z); dummy.scale.set(2.3 * s, 2.3 * s, 2.3 * s); dummy.updateMatrix(); tops.push(dummy.matrix.clone()); tcol.push(['#7ccf5a', '#ff9ad0', '#ffd36a', '#9be0a0', '#c8f070'][Math.floor(r() * 5)]); }
   const tm = new THREE.InstancedMesh(new THREE.CylinderGeometry(.25, .35, 3.2, 6), mat('#9a6a4a'), trunks.length); trunks.forEach((m, i) => tm.setMatrixAt(i, m)); scene.add(tm);
@@ -589,10 +618,7 @@ function buildEarthScenery() {
   for (let k = 0; k < 46; k++) { const a = r() * TAU, d = k < 10 ? r() * 18 : 20 + r() * 220, cx = fc.p.x + Math.cos(a) * d, cz = fc.p.z + Math.sin(a) * d, cy = 110 + r() * 70;
     for (let j = 0; j < 7; j++) { const s = 4 + r() * 7; dummy.position.set(cx + (r() - .5) * 18, cy + (r() - .5) * 5, cz + (r() - .5) * 18); dummy.scale.set(s * 1.3, s * .8, s); dummy.quaternion.identity(); dummy.updateMatrix(); pu.push(dummy.matrix.clone()); } }
   const cl = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), mat('#ffffff', { roughness: 1, emissive: LC('#dfe8f5'), emissiveIntensity: .28 }), pu.length); pu.forEach((m, i) => cl.setMatrixAt(i, m)); scene.add(cl);
-  // the spot where you stood: your camera view becomes a round window on the Earth
-  camPatch = new THREE.Mesh(new THREE.CircleGeometry(30, 72), new THREE.MeshBasicMaterial({ color: LC('#ffd0ec'), toneMapped: false }));
-  camPatch.rotation.x = -Math.PI / 2; camPatch.position.set(0, groundY(0, -25) + .5, -25); scene.add(camPatch);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(30.5, 1.2, 10, 96), new THREE.MeshBasicMaterial({ color: LC('#ff4fa8'), toneMapped: false })); ring.rotation.x = -Math.PI / 2; ring.position.copy(camPatch.position); scene.add(ring);
+  camPatch = new THREE.Object3D();   // (the old camera window is gone: we start from the house now)
 }
 function textTex(txt, col) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d');
@@ -702,6 +728,8 @@ const orient = (obj, dir, spin = 0) => { obj.quaternion.setFromUnitVectors(UP, d
 CM.white = mat('#f8f8f0'); CM.tan = mat('#c9a45a'); CM.wheat = mat('#f0c850'); CM.stemP = mat('#d9708a'); CM.flowerW = mat('#ffffff'); CM.dark = mat('#2f7a2a', { roughness: .5 });
 CM.pumpkin = mat('#ff8a1a', { roughness: .4 }); CM.egg = mat('#4a1a6a', { roughness: .25 }); CM.apple = mat('#e8283a', { roughness: .3 }); CM.mikan = mat('#ff9a1a', { roughness: .35 }); CM.grape = mat('#7a3aa0', { roughness: .3 });
 CM.trunk = mat('#8a5a3a'); CM.pod = mat('#a8d85a'); CM.peanutF = mat('#ffd84a'); CM.adzuki = mat('#a0283a'); CM.potatoF = mat('#efe0ff'); CM.spud = mat('#b08050'); CM.sweet = mat('#a03a7a'); CM.cabbage = mat('#b8ec8a', { roughness: .45 }); CM.leafP = mat('#6a8a3a');
+CM.piman = mat('#2f9a2a', { roughness: .2 }); CM.broc = mat('#2f7a3a', { roughness: .7 }); CM.lettuce = mat('#b8f08a', { roughness: .5 }); CM.wm = mat('#3a9a3a', { roughness: .3 }); CM.melon = mat('#cfe8a0', { roughness: .5 }); CM.peach = mat('#ffb0b8', { roughness: .45 });
+CM.banana = mat('#ffe04a', { roughness: .4 }); CM.onion = mat('#e8c0a0', { roughness: .35 }); CM.turnip = mat('#c8f0a0'); CM.cyan = mat('#5ff0ff', { roughness: .2 }); CM.star = mat('#ffe14d', { roughness: .25 }); CM.cloud = mat('#ffffff', { roughness: .8 }); CM.pink = mat('#ff7ad0', { roughness: .3 }); CM.violet = mat('#a070ff', { roughness: .3 });
 const G = (...ps) => { const g = new THREE.Group(); ps.forEach(p => g.add(p)); return g; };
 Object.assign(CROP, {
   wheat: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, r = .1, t = [Math.sin(a) * .16, 0, Math.cos(a) * .16]; g.add(part(CG.cyl, CM.tan, [Math.cos(a) * r, .42, Math.sin(a) * r], [.018, .84, .018], t)); g.add(part(CG.ball, CM.wheat, [Math.cos(a) * r * 1.7, .9, Math.sin(a) * r * 1.7], [.055, .17, .055], t)); } return g; },
@@ -720,9 +748,23 @@ Object.assign(CROP, {
   fava: () => G(part(CG.cyl, CM.g1, [0, .4, 0], [.04, .8, .04]), ...[0, 1, 2].map(i => part(CG.ball, CM.g2, [Math.cos(i * 2.1) * .14, .3 + i * .15, Math.sin(i * 2.1) * .14], [.13, .03, .09], [0, -i * 2.1, .3])), ...[0, 1, 2].map(i => part(CG.ball, CM.pod, [Math.cos(i * 2.1 + 1) * .13, .55 + i * .08, Math.sin(i * 2.1 + 1) * .13], [.05, .17, .05], [Math.cos(i * 2.1 + 1) * .3, 0, -Math.sin(i * 2.1 + 1) * .3]))),
   potato: () => G(part(CG.ico, CM.g1, [0, .3, 0], [.3, .26, .3]), part(CG.ball, CM.spud, [.18, .04, .1], [.12, .08, .1]), ...[0, 1, 2, 3].map(i => part(CG.ball, CM.potatoF, [Math.cos(i * 1.6) * .16, .55, Math.sin(i * 1.6) * .16], [.05, .04, .05]))),
   sweetpotato: () => G(...[0, 1, 2, 3, 4].map(i => part(CG.ball, CM.leafP, [Math.cos(i * 1.26) * .3, .06, Math.sin(i * 1.26) * .3], [.14, .03, .12], [0, -i * 1.26, 0])), part(CG.ball, CM.sweet, [0, .05, 0], [.1, .08, .2], [0, .6, 0]), part(CG.ball, CM.g2, [0, .15, 0], [.12, .06, .12])),
+  piman: () => G(part(CG.ico, CM.g1, [0, .4, 0], [.3, .3, .3]), part(CG.cyl, CM.g3, [0, .2, 0], [.03, .4, .03]), ...[0, 1, 2].map(i => part(CG.ball, CM.piman, [Math.cos(i * 2.1) * .27, .3 + i % 2 * .12, Math.sin(i * 2.1) * .27], [.1, .14, .1]))),
+  broccoli: () => { const g = G(part(CG.cyl, CM.lettuce, [0, .2, 0], [.09, .4, .09])); for (let i = 0; i < 8; i++) { const a = i / 7 * TAU, r = i ? .16 : 0; g.add(part(CG.ball, CM.broc, [Math.cos(a) * r, .48 + (i ? 0 : .06), Math.sin(a) * r], [.14, .12, .14])); } for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4; g.add(part(CG.ball, CM.g2, [Math.cos(a) * .25, .18, Math.sin(a) * .25], [.16, .03, .1], [0, -a, .5])); } return g; },
+  lettuce: () => { const g = G(part(CG.ball, CM.lettuce, [0, .16, 0], [.2, .16, .2])); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; g.add(part(CG.ball, i % 2 ? CM.lettuce : CM.g2, [Math.cos(a) * .2, .14, Math.sin(a) * .2], [.2, .05, .14], [0, -a, .7])); } return g; },
+  watermelon: () => G(part(CG.ball, CM.wm, [0, .28, 0], [.46, .34, .4]), ...[-.3, -.1, .1, .3].map(x => part(CG.ball, CM.dark, [x, .29, 0], [.035, .34, .405])), part(CG.ball, CM.g1, [.5, .06, .2], [.3, .04, .24]), part(CG.ball, CM.g1, [-.45, .06, -.25], [.28, .04, .22])),
+  melon: () => G(part(CG.ball, CM.melon, [0, .3, 0], [.38, .36, .38]), ...[0, 1, 2].map(i => part(CG.ball, CM.white, [0, .3, 0], [.385, .365, .03], [0, i * 1.05, 0])), part(CG.cyl, CM.g3, [0, .68, 0], [.03, .1, .03]), part(CG.ball, CM.g1, [.45, .05, .1], [.3, .04, .24])),
+  peach: () => G(part(CG.cyl, CM.trunk, [0, .3, 0], [.07, .6, .07]), part(CG.ico, CM.g1, [0, .88, 0], [.5, .4, .5]), ...[0, 1, 2, 3, 4, 5].map(i => part(CG.ball, CM.peach, [Math.cos(i * 1.05) * .43, .75 + (i % 2) * .18, Math.sin(i * 1.05) * .43], [.1, .1, .1]))),
+  banana: () => { const g = G(part(CG.cyl, CM.g3, [0, .45, 0], [.08, .9, .08])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CM.g1, [Math.cos(a) * .35, .95, Math.sin(a) * .35], [.4, .04, .12], [0, -a, -.4])); } for (let i = 0; i < 4; i++) g.add(part(CG.ball, CM.banana, [.12 + i * .03, .55 + i * .05, (i - 1.5) * .07], [.04, .16, .04], [0, 0, -.5])); return g; },
+  onion: () => G(part(CG.ball, CM.onion, [0, .14, 0], [.2, .18, .2]), ...[0, 1, 2].map(i => part(CG.cyl, CM.g1, [Math.cos(i * 2.1) * .05, .55, Math.sin(i * 2.1) * .05], [.025, .7, .025], [Math.cos(i * 2.1) * .12, 0, Math.sin(i * 2.1) * .12]))),
+  turnip: () => { const g = G(part(CG.ball, CM.white, [0, .14, 0], [.2, .17, .2]), part(CG.ball, CM.turnip, [0, .25, 0], [.16, .08, .16])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CM.g2, [Math.cos(a) * .14, .5, Math.sin(a) * .14], [.07, .25, .12], [Math.sin(a) * .4, -a, Math.cos(a) * .4])); } return g; },
+  greenpea: () => G(part(CG.cyl, CM.trunk, [0, .5, 0], [.02, 1, .02]), part(CG.cyl, CM.g1, [.05, .45, 0], [.025, .9, .025], [0, 0, .1]), ...[0, 1, 2, 3].map(i => part(CG.ball, CM.g2, [Math.cos(i * 1.6) * .14, .25 + i * .17, Math.sin(i * 1.6) * .14], [.12, .03, .08], [0, -i * 1.6, 0])), ...[0, 1, 2].map(i => part(CG.ball, CM.pod, [Math.cos(i * 2.1 + .5) * .12, .4 + i * .18, Math.sin(i * 2.1 + .5) * .12], [.05, .15, .05], [.4, 0, 0]))),
+  hikaridake: () => { const g = new THREE.Group(); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU, r = i ? .2 : 0, s = i ? .7 : 1; g.add(part(CG.cyl, CM.white, [Math.cos(a) * r, .25 * s, Math.sin(a) * r], [.06 * s, .5 * s, .06 * s])); g.add(part(CG.ball, CM.cyan, [Math.cos(a) * r, .52 * s, Math.sin(a) * r], [.26 * s, .14 * s, .26 * s])); g.add(part(CG.ball, CM.white, [Math.cos(a) * r + .08 * s, .6 * s, Math.sin(a) * r], [.04 * s, .03 * s, .04 * s])); } return g; },
+  hoshinomi: () => { const g = G(part(CG.cyl, CM.g1, [0, .35, 0], [.03, .7, .03]), part(CG.ball, CM.g2, [.12, .3, 0], [.15, .03, .08], [0, 0, .4])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.cone, CM.star, [Math.sin(a) * .13, .82 + Math.cos(a) * .13, 0], [.09, .22, .05], [0, 0, -a])); } g.add(part(CG.ball, CM.star, [0, .82, 0], [.12, .12, .07])); return g; },
+  kumowata: () => G(part(CG.cyl, CM.g3, [0, .3, 0], [.03, .6, .03]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, CM.cloud, [Math.cos(i * 1.26) * .16, .62 + (i % 2) * .1, Math.sin(i * 1.26) * .16], [.17, .14, .17])), part(CG.ball, CM.cloud, [0, .78, 0], [.2, .16, .2])),
+  yumemame: () => G(part(CG.cyl, CM.g1, [0, .45, 0], [.025, .9, .025], [0, 0, .08]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, [CM.pink, CM.cyan, CM.star, CM.violet, CM.pod][i], [Math.cos(i * 1.3) * .16, .3 + i * .13, Math.sin(i * 1.3) * .16], [.05, .17, .05], [.5 * Math.cos(i * 1.3), 0, .5 * Math.sin(i * 1.3)])), ...[0, 1, 2].map(i => part(CG.ball, CM.g2, [Math.cos(i * 2) * .1, .5 + i * .15, Math.sin(i * 2) * .1], [.12, .025, .07], [0, -i * 2, 0]))),
   daikon: () => { const g = G(part(CG.cyl, CM.white, [0, .12, 0], [.13, .3, .13])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.ball, CM.g2, [Math.cos(a) * .2, .42, Math.sin(a) * .2], [.07, .3, .13], [Math.sin(a) * .5, -a, Math.cos(a) * .5])); } return g; }
 });
-const GENRES = [['grain', '穀物'], ['veg', '野菜'], ['fruit', '果物'], ['bean', '豆類'], ['root', '根菜']];
+const GENRES = [['grain', '穀物'], ['veg', '野菜'], ['fruit', '果物'], ['bean', '豆類'], ['root', '根菜'], ['space', '宇宙']];
 // fit = [水の谷, ひだまり平原, やまの斜面]; ふしぎな土 is always 2
 const C = (n, g, fit, f, field, leaf, ripe, dot, tree, t) => ({ n, g, fit, f, field, leaf, ripe, dot, tree, t });
 const CROPS = {
@@ -745,15 +787,40 @@ const CROPS = {
   carrot: C('ニンジン', 'root', [1, 3, 2], 2.4, '#8a5a30', '#7fd64a', '#5fbf3a', '#ff7a1a', 0, 'オレンジの根を食べる'),
   potato: C('ジャガイモ', 'root', [1, 2, 3], 2, '#7a5030', '#6fbf4a', '#4f9a3a', '#f0e0ff', 0, 'すずしい土地が好き'),
   sweetpotato: C('サツマイモ', 'root', [1, 2, 3], 2.2, '#8a5a40', '#6faa4a', '#7a5a8a', '#a03a7a', 0, 'やせた土でもよく育つ'),
-  daikon: C('ダイコン', 'root', [2, 3, 2], 2.1, '#8a6a40', '#8fd65a', '#5fbf3a', '#f4f4ec', 0, '白くて太い根') };
+  daikon: C('ダイコン', 'root', [2, 3, 2], 2.1, '#8a6a40', '#8fd65a', '#5fbf3a', '#f4f4ec', 0, '白くて太い根'),
+  piman: C('ピーマン', 'veg', [1, 3, 2], 1.9, '#6a4a30', '#4fa83a', '#3f8a30', '#2f9a2a', 0, 'つやつやの緑の実'),
+  broccoli: C('ブロッコリー', 'veg', [2, 3, 2], 2, '#6a5a3a', '#6fbf4a', '#2f7a3a', null, 0, 'つぼみを食べる野菜'),
+  lettuce: C('レタス', 'veg', [2, 3, 2], 2.2, '#7a5a3a', '#a8e66a', '#b8f08a', null, 0, 'しゃきしゃきの葉'),
+  watermelon: C('スイカ', 'fruit', [1, 3, 2], 1.9, '#7a6a3a', '#5fae3a', '#3f8a30', '#3a9a3a', 0, 'つるの先に大きな実'),
+  melon: C('メロン', 'fruit', [1, 3, 2], 2, '#7a6a4a', '#6fbf4a', '#5fa83a', '#cfe8a0', 0, 'あみ目もようの、あまい実'),
+  peach: C('モモ', 'fruit', [1, 2, 3], 2.3, '#6f8a4a', '#5fa83a', '#3f8a30', '#ffb0b8', 1, 'うぶ毛のある、やわらかい実'),
+  banana: C('バナナ', 'fruit', [2, 3, 1], 2, '#6a7a3a', '#5fbf3a', '#4f9a30', '#ffe04a', 1, '大きな葉っぱの下で房になる'),
+  greenpea: C('えんどう豆', 'bean', [2, 3, 2], 1.9, '#7a5a3a', '#7fd64a', '#5fae3a', '#a8e06a', 0, 'つるをのばして、さやがなる'),
+  onion: C('タマネギ', 'root', [1, 3, 2], 2.2, '#8a6a40', '#7fd64a', '#8fbf5a', '#e8c0a0', 0, '土の中で丸くふくらむ'),
+  turnip: C('カブ', 'root', [2, 3, 2], 2.2, '#7a5a3a', '#8fd65a', '#6fbf4a', '#ffffff', 0, '白くてまるい根'),
+  hikaridake: C('ひかりダケ', 'space', [1, 1, 2], 2.2, '#3a2a5a', '#5ff0ff', '#5ff0ff', '#ffffff', 0, '夜になると青く光るキノコ'),
+  hoshinomi: C('ほしの実', 'space', [1, 2, 2], 2, '#4a3a6a', '#9cff6a', '#ffe14d', '#ffe14d', 0, '星の形をした、きらきらの実'),
+  kumowata: C('くもわた', 'space', [2, 1, 2], 2, '#5a6a9a', '#b8f0ff', '#ffffff', '#ffffff', 0, '雲みたいにふわふわの実'),
+  yumemame: C('ゆめマメ', 'space', [2, 2, 2], 2.1, '#5a3a6a', '#9cff6a', '#ff7ad0', '#5ff0ff', 0, 'さやの色が毎日かわる豆') };
+const BASE_CROPS = Object.keys(CROPS);
+// mix two crops into a new space crop
+const FUSION_NAMES = { 'tomato+strawberry': 'トマチゴ', 'strawberry+tomato': 'イチマト', 'pumpkin+watermelon': 'カボスイカ', 'carrot+apple': 'ニンゴ', 'rice+hoshinomi': 'ほしごはん', 'corn+kumowata': 'ポップくも', 'mikan+hikaridake': 'ひかりカン', 'grape+yumemame': 'ゆめブドウ' };
+const fuseName = (a, b) => a.n === b.n ? 'ダブル' + a.n : [...a.n].slice(0, 2).join('') + [...b.n].slice(-2).join('');
+function ensureCrop(k) {
+  if (!k || CROPS[k] || !k.includes('+')) return k; const [a, b] = k.split('+'); if (!CROPS[a] || !CROPS[b]) return null; const A = CROPS[a], Bc = CROPS[b];
+  CROPS[k] = { n: FUSION_NAMES[k] || fuseName(A, Bc), g: 'mix', fit: A.fit.map((x, i) => Math.round((x + Bc.fit[i]) / 2)), f: (A.f + Bc.f) / 2 * 1.05, field: mixC(A.field, Bc.field, .5), leaf: mixC(mixC(A.leaf, Bc.leaf, .5), '#9fffe0', .25), ripe: mixC(mixC(A.ripe, Bc.ripe, .5), '#ff9ad0', .15), dot: Bc.dot || A.dot || '#ff7ad0', tree: A.tree || Bc.tree, t: `${A.n}と${Bc.n}をかけあわせた、宇宙だけの作物`, mix: [a, b] };
+  CROP[k] = () => { const g = new THREE.Group(), m1 = CROP[a](), m2 = CROP[b](); m1.scale.setScalar(.9); m1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m1); m2.scale.setScalar(.62); m2.position.y = bb.max.y * .66; m2.rotation.y = .8; g.add(m1, m2); return g; };
+  return k;
+}
 const LANDS = [{ n: '水の谷', d: '水が多く、しっとりした土。', rec: 'grain', tint: '#4fa08e' }, { n: 'ひだまり平原', d: '日当たりがよく、平らで広い。', rec: 'veg', tint: '#f2d27a' },
   { n: 'やまの斜面', d: '水はけがよく、昼と夜の差が大きい。', rec: 'fruit', tint: '#c0623a' }, { n: 'ふしぎな土', d: '宇宙の砂がまざった土。なにが育つかは、あなたしだい。', rec: null, tint: '#9a7ad8' }];
 const PTYPES = [{ n: 'ひだまり星', d: 'あたたかい恒星のそば。果物が甘く育つ。', bonus: ['fruit'], soil: '#f0a050', lake: '#3aa8e0', glow: '#ffb36a' },
   { n: 'みずたま星', d: '湖がたくさんある水の星。穀物がよく育つ。', bonus: ['grain'], soil: '#5fb0d0', lake: '#2a9ae8', glow: '#7fd8ff' },
   { n: 'こもれび星', d: 'おだやかな気候。野菜と豆が元気に育つ。', bonus: ['veg', 'bean'], soil: '#8fc060', lake: '#3ab8c8', glow: '#9cff6a' }];
-const stars = (k, area, type) => { const c = CROPS[k]; let s = area === 3 ? 2 : c.fit[area]; if (PTYPES[type].bonus.includes(c.g)) s++; return clamp(s, 1, 3); };
+const stars = (k, area, type) => { const c = CROPS[k]; if (!c) return 1; if (area === 3 && (c.g === 'mix' || c.g === 'space')) return 3; let s = area === 3 ? 2 : c.fit[area]; if (PTYPES[type].bonus.includes(c.g)) s++; return clamp(s, 1, 3); };
 const H_SPROUT = 3, H_YOUNG = 10, H_RIPE = 18;
-const PLANT_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 });
+const PLANT_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 }), GLOW_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .35, emissive: LC('#3a2a7a'), emissiveIntensity: .55 });
+const matOf = k => CROPS[k] && (CROPS[k].g === 'mix' || CROPS[k].g === 'space') ? GLOW_MAT : PLANT_MAT;
 function mergeGroup(g) {
   g.updateMatrixWorld(true); const P = [], N = [], Cc = [];
   g.traverse(o => { if (!o.isMesh) return; const geo = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()); geo.applyMatrix4(o.matrixWorld);
@@ -761,19 +828,21 @@ function mergeGroup(g) {
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); return out;
 }
 const SPROUT = () => G(part(CG.cyl, CM.g1, [0, .2, 0], [.035, .4, .035]), part(CG.ball, CM.g2, [.14, .42, 0], [.16, .045, .08], [0, 0, .45]), part(CG.ball, CM.g2, [-.14, .42, 0], [.16, .045, .08], [0, 0, -.45]));
-const GEO = {}; const plantGeo = k => GEO[k] || (GEO[k] = mergeGroup(k === 'sprout' ? SPROUT() : CROP[k]()));
+const GEO = {}; const plantGeo = k => { if (GEO[k]) return GEO[k]; const g = mergeGroup(k === 'sprout' ? SPROUT() : CROP[k]());
+  if (k.includes('+')) { const c = g.attributes.color, hsl = {}, col = new THREE.Color(); for (let i = 0; i < c.count; i++) { col.setRGB(c.getX(i), c.getY(i), c.getZ(i)); col.getHSL(hsl); col.setHSL((hsl.h + .07) % 1, Math.min(1, hsl.s * 1.2 + .1), Math.min(.85, hsl.l * 1.08)); c.setXYZ(i, col.r, col.g, col.b); } }
+  return GEO[k] = g; };
 const THUMB = {};
-function makeThumbs() {   // small pictures of each crop, rendered with the game's own models
-  const S = 128, rt = new THREE.WebGLRenderTarget(S, S); rt.texture.encoding = THREE.sRGBEncoding;
-  const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(1, 2, 2); sc.add(dl);
-  const cam = new THREE.PerspectiveCamera(30, 1, .1, 50), buf = new Uint8Array(S * S * 4), cv2 = document.createElement('canvas'); cv2.width = cv2.height = S; const g = cv2.getContext('2d'), id = g.createImageData(S, S);
-  for (const k of Object.keys(CROPS)) {
-    const m = new THREE.Mesh(plantGeo(k), PLANT_MAT); sc.add(m); const bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new V3()), r = bb.getSize(new V3()).length() * .5;
-    cam.position.set(c.x, c.y + r * .9, c.z + r * 3.1); cam.lookAt(c); renderer.setRenderTarget(rt); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(sc, cam);
-    renderer.readRenderTargetPixels(rt, 0, 0, S, S, buf); for (let y = 0; y < S; y++) id.data.set(buf.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4); g.putImageData(id, 0, 0); THUMB[k] = cv2.toDataURL('image/png'); sc.remove(m);
-  }
-  renderer.setRenderTarget(null); rt.dispose();
+let TH = null;
+function thumbOf(k) {   // small pictures of each crop, rendered with the game's own models
+  if (THUMB[k]) return THUMB[k]; if (!CROPS[k]) return '';
+  if (!TH) { const S2 = 128, rt = new THREE.WebGLRenderTarget(S2, S2); rt.texture.encoding = THREE.sRGBEncoding; const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(1, 2, 2); sc.add(dl);
+    const cv2 = document.createElement('canvas'); cv2.width = cv2.height = S2; TH = { S: S2, rt, sc, cam: new THREE.PerspectiveCamera(30, 1, .1, 50), buf: new Uint8Array(S2 * S2 * 4), cv: cv2, g: cv2.getContext('2d') }; TH.id = TH.g.createImageData(S2, S2); }
+  const T = TH, Sz = T.S, m = new THREE.Mesh(plantGeo(k), matOf(k)); T.sc.add(m); const bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new V3()), r = bb.getSize(new V3()).length() * .5;
+  T.cam.position.set(c.x, c.y + r * .9, c.z + r * 3.1); T.cam.lookAt(c); const prevCol = renderer.getClearColor(new THREE.Color()), prevA = renderer.getClearAlpha(); renderer.setRenderTarget(T.rt); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(T.sc, T.cam);
+  renderer.readRenderTargetPixels(T.rt, 0, 0, Sz, Sz, T.buf); for (let y = 0; y < Sz; y++) T.id.data.set(T.buf.subarray((Sz - 1 - y) * Sz * 4, (Sz - y) * Sz * 4), y * Sz * 4); T.g.putImageData(T.id, 0, 0); T.sc.remove(m);
+  renderer.setRenderTarget(null); renderer.setClearColor(prevCol, prevA); return THUMB[k] = T.cv.toDataURL('image/png');
 }
+function makeThumbs() { BASE_CROPS.forEach(thumbOf); }
 
 /* =================================================================== farm planet (simple: 4 areas, roads, north plaza, south lake) */
 const AU = .008, AV0 = .17, AV1 = .85, CC = 8, CR = 10;   // area margins & cells per area
@@ -827,7 +896,7 @@ function buildPlants(P, A) {   // instanced sprouts + the crop, a few per cell
   if (A.ims) A.ims.forEach(m => P.group.remove(m)); A.plants = []; const k = CROPS[A.crop], per = k.tree ? 1 : 3, r = rng(A.i * 31 + 5);
   A.cells.forEach((c, ci) => { for (let j = 0; j < per; j++) { const u = lerp(c.u0, c.u1, per === 1 ? .5 : .2 + r() * .6), v = lerp(c.v0, c.v1, per === 1 ? .5 : .2 + r() * .6), d = dirUV(u, v);
     A.plants.push({ ci, d, pos: surfL(d, 0, P), q: new THREE.Quaternion().setFromUnitVectors(UP, d).multiply(new THREE.Quaternion().setFromAxisAngle(UP, r() * TAU)), delay: r() * 1.2, ph: r() * TAU, sc: .85 + r() * .3, got: 0 }); } });
-  A.ims = [new THREE.InstancedMesh(plantGeo('sprout'), PLANT_MAT, A.plants.length), new THREE.InstancedMesh(plantGeo(A.crop), PLANT_MAT, A.plants.length)];
+  A.ims = [new THREE.InstancedMesh(plantGeo('sprout'), PLANT_MAT, A.plants.length), new THREE.InstancedMesh(plantGeo(A.crop), matOf(A.crop), A.plants.length)];
   A.ims.forEach(m => { m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); P.group.add(m); });
 }
 function clearPlants(P, A) { if (A.ims) A.ims.forEach(m => P.group.remove(m)); A.ims = null; A.plants = []; }
@@ -891,98 +960,80 @@ function placeSign(P, farm, anim) {
   if (anim) { s.userData.drop = 1; me.scale.setScalar(.001); me.userData.pop = 1; }
 }
 
-/* =================================================================== the world after the tunnel */
+/* =================================================================== the farm galaxy (only after you fly off the rails) */
+const FARM_C = new V3(0, 1060, -1250); B.c.copy(FARM_C);
 const WORLD = new THREE.Group(); scene.add(WORLD); WORLD.visible = false;
 const fill = new THREE.DirectionalLight(LC('#dfe8ff'), 0); fill.position.set(.35, .55, 1); scene.add(fill);   // soft light from our side once we are among the planets
-const WV = new V3(0, 772, -1075), OFFER = [new V3(0, 822, -1350), new V3(-44, 740, -1345), new V3(46, 742, -1360)];
-const OTHERS = [], NAMES = ['ハルの米ぼし', 'ソラまめ農園', 'ミナミ果樹園', 'いちごのトモ', 'ニンジン村', 'コーン☆ランド', 'ほしぞら茶畑', 'ユキの小麦星', 'まめまめ星', 'リクのぶどう園', 'ひまわり農場', 'カボチャ王国', 'そばの花星', 'アオイ菜園', 'トマトの森', 'みかん山'];
+const OTHERS = [], NAMES = ['ハルの米ぼし', 'ソラまめ農園', 'ミナミ果樹園', 'いちごのトモ', 'ニンジン村', 'コーン☆ランド', 'ほしぞら茶畑', 'ユキの小麦星', 'まめまめ星', 'リクのぶどう園', 'ひまわり農場', 'カボチャ王国', 'そばの花星', 'アオイ菜園'];
+const LAUNCH_PTS = [new V3(0, 812, -455), new V3(0, 850, -540), new V3(0, 935, -700), new V3(-28, 1010, -900)];
 function buildWorld() {
   const keys = ['rice', 'vegetable', 'fruit', 'strawberry', 'carrot', 'corn', 'crystal'], r = rng(77); let ni = 0;
-  const add = (pos, sz, label) => { const k = keys[OTHERS.length % keys.length], spin = SPIN[k]; if (!spin) return;
-    const mk = () => { const t = new THREE.Texture(spin); t.encoding = THREE.sRGBEncoding; t.repeat.set(1 / SPIN_COLS, 1 / SPIN_ROWS); t.needsUpdate = true; return t; };
-    const hue = new THREE.Color().setHSL(r(), .25, .92), A = new THREE.Sprite(new THREE.SpriteMaterial({ map: mk(), color: hue, transparent: true, depthWrite: false })), Bs = new THREE.Sprite(new THREE.SpriteMaterial({ map: mk(), color: hue, transparent: true, depthWrite: false, opacity: 0 }));
-    for (const s of [A, Bs]) { s.scale.set(sz, sz, 1); s.position.copy(pos); WORLD.add(s); } Bs.renderOrder = 1;
+  const add = (pos, sz, label, near) => { const k = keys[OTHERS.length % keys.length], im = IMG[k]; if (!im) return;
+    const t = new THREE.Texture(im); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.needsUpdate = true;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, color: new THREE.Color().setHSL(r(), .2, .96), transparent: true, depthWrite: false })); sp.scale.set(sz, sz, 1); sp.position.copy(pos); WORLD.add(sp);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: LC(PL.find(p => p.key === k).color).lerp(new THREE.Color(1, 1, 1), .5), transparent: true, opacity: .2, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); halo.scale.set(sz * 1.25, sz * 1.25, 1); halo.position.copy(pos); WORLD.add(halo);
-    OTHERS.push({ k, A, Bs, pos, off: r() * 40, label }); };
-  // near ring of other people's farms (with names), then lots of far ones
-  for (let i = 0; i < 28; i++) { const a = (i / 28) * TAU + r() * .2, el = (r() - .5) * 1.1, d = 190 + r() * 480; const dir = new V3(Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el));
-    if (dir.z > -.25 && r() < .5) dir.z -= .6; dir.normalize(); const pos = WV.clone().addScaledVector(dir, d); if (pos.distanceTo(OFFER[0]) < 140) pos.addScaledVector(dir, 160); add(pos, 85 + r() * 85, i < 14 ? NAMES[ni++] : null); }
-  for (let i = 0; i < 38; i++) { const a = r() * TAU, el = (r() - .5) * 1.6, d = 1100 + r() * 1400; add(WV.clone().add(new V3(Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el)).multiplyScalar(d)), 60 + r() * 90, null); }
+    OTHERS.push({ sp, halo, pos: pos.clone(), sz, off: r() * 10, label, keep: near && OTHERS.length % 3 === 0 }); };
+  const clearOfPath = p => LAUNCH_PTS.concat([FARM_C]).every(q => q.distanceTo(p) > 150);
+  for (let i = 0, tries = 0; i < 26 && tries < 400; tries++) { const a = r() * TAU, el = (r() - .5) * 1.3, d = 200 + r() * 520; const pos = FARM_C.clone().add(new V3(Math.sin(a) * Math.cos(el), Math.sin(el), Math.cos(a) * Math.cos(el)).multiplyScalar(d));
+    if (!clearOfPath(pos)) continue; add(pos, 90 + r() * 90, i < 14 ? NAMES[ni++] : null, true); i++; }
+  for (let i = 0; i < 26; i++) { const a = r() * TAU, el = (r() - .5) * 1.6, d = 1000 + r() * 900; add(FARM_C.clone().add(new V3(Math.sin(a) * Math.cos(el), Math.sin(el), Math.cos(a) * Math.cos(el)).multiplyScalar(d)), 90 + r() * 110, null, false); }
 }
-function tickWorld() { for (const o of OTHERS) { const [a, b, w] = spinFrame(elapsed + o.off, o.k); setSpinUV(o.A.material.map, a); setSpinUV(o.Bs.material.map, b); o.Bs.material.opacity = w; } }
-const CANDS = [];
-function buildCands() { const used = new Set(S.farms.map(f => f.no)); OFFER.forEach((pos, i) => { const no = 100 + Math.floor(Math.random() * 800); const P = makePlanet(i, no, false); P.no = no; P.group.position.copy(pos); WORLD.add(P.group); CANDS.push(P); }); }
-let ownWorld = [];
-function buildOwnInWorld(skipId) { // your other farms appear in the world, with your farm name
-  ownWorld.forEach(o => WORLD.remove(o.P.group)); ownWorld = [];
-  S.farms.filter(f => f.id !== skipId && f.stage === 'done').slice(0, 4).forEach((f, i) => { const P = makePlanet(f.type, f.no, false); applyFarm(P, f, false); const pos = WV.clone().add(new V3([-150, 160, -120, 130][i], [40, -10, -70, 90][i], -300 - i * 40)); P.group.position.copy(pos); P.group.scale.setScalar(.8); WORLD.add(P.group); ownWorld.push({ P, f, pos }); });
+function tickWorld(dt) {   // no spinning: a gentle sway. While you farm, the others step back.
+  F.dim += ((state === 'farm' ? 1 : 0) - F.dim) * Math.min(1, dt * 1.2); const d = F.dim;
+  for (const o of OTHERS) { const on = o.keep || d < .97; o.sp.visible = o.halo.visible = on; if (!on) continue;
+    const s = o.sz * (1 - .45 * d), op = o.keep ? 1 - .5 * d : 1 - d; o.sp.scale.set(s, s, 1); o.halo.scale.set(s * 1.25, s * 1.25, 1); o.sp.material.opacity = op; o.halo.material.opacity = .2 * op;
+    o.sp.position.copy(o.pos); o.sp.position.y += Math.sin(elapsed * .5 + o.off) * o.sz * .035; o.halo.position.copy(o.sp.position); o.sp.material.rotation = Math.sin(elapsed * .35 + o.off) * .07; }
 }
 
 /* =================================================================== save */
-const SAVE_KEY = 'mirai-no-nogyo-v3', QS = new URLSearchParams(location.search);
+const SAVE_KEY = 'mirai-no-nogyo-v4', QS = new URLSearchParams(location.search);
 if (QS.has('reset')) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 const DEBUG_H = parseFloat(QS.get('h')) || 0;
-let S = null; try { S = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {} if (!S || S.v !== 3) S = { v: 3, farms: [] };
+let S = null; try { S = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {} if (!S || S.v !== 4) S = { v: 4, farm: null, home: { items: {}, ships: 0 } };
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { console.warn(e); } }
-function farmOfP() { return S.farms.find(f => f.id === F.farmId); }
+function farmOfP() { return S.farm; }
 function storeAreas() { const f = farmOfP(); if (!f) return; f.areas = FP.areas.map(A => ({ crop: A.crop, plantedAt: A.plantedAt, harvests: A.harvests || 0 })); save(); }
 function applyFarm(P, f, withPlants) {
-  (f.areas || []).forEach((a, i) => { const A = P.areas[i]; A.crop = a && a.crop; A.plantedAt = a ? a.plantedAt : 0; A.harvests = a ? a.harvests || 0 : 0; if (!A.crop) return; A.cells.forEach(c => c.on = 1); if (withPlants) buildPlants(P, A); repaintArea(P, A); });
-  P.g.drawImage(P.cv, 0, 0); P.tex.needsUpdate = true;
+  (f.areas || []).forEach((a, i) => { const A = P.areas[i]; A.crop = a && ensureCrop(a.crop); A.plantedAt = a ? a.plantedAt : 0; A.harvests = a ? a.harvests || 0 : 0; if (!A.crop) return; A.cells.forEach(c => c.on = 1); if (withPlants) buildPlants(P, A); repaintArea(P, A); });
+  P.tex.needsUpdate = true;
 }
 const fmtLeft = h => { const m = Math.max(0, Math.ceil(h * 60)); return m >= 60 ? `${Math.floor(m / 60)}時間${m % 60 ? (m % 60) + '分' : ''}` : `${m}分`; };
 const fmtClock = ms => { const d = new Date(ms), n = new Date(); return (d.getDate() !== n.getDate() ? '翌 ' : '') + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-function farmStatus(f) { const as = (f.areas || []).filter(a => a && a.crop); if (!as.length) return f.stage === 'done' ? 'なにも植わっていない' : '農場づくりの続きから';
+function farmStatus(f) { const as = (f.areas || []).filter(a => a && a.crop); if (!as.length) return f.stage === 'done' ? 'つぎの種を植えよう' : '農場づくりの続きから';
   const hs = as.map(a => (Date.now() - a.plantedAt) / 3.6e6 + DEBUG_H), ripe = hs.filter(h => h >= H_RIPE).length; return ripe ? `${ripe}エリアで収穫できる！` : `収穫まで あと ${fmtLeft(H_RIPE - Math.max(...hs))}`; }
 
 /* =================================================================== game state */
-const F = { phase: null, farmId: null, area: -1, brush: null, drag: false, last: null, busy: false, cam: 'orbit', spot: null, zoom: 1, ffH: null, ff: null, preview: false, idle: 0, handPts: null, handT: 0, flyers: [], gotN: 0, total: 0 };
-let FP = null;   // the farm planet you are on
+const F = { phase: null, farmId: null, area: -1, brush: null, drag: false, last: null, busy: false, cam: 'orbit', spot: null, zoom: 1, ffH: null, ff: null, preview: false, idle: 0, handPts: null, handT: 0, flyers: [], gotN: 0, total: 0, dim: 0 };
+let FP = null;   // your planet
 const ui = { bub: $('#bub'), msg: $('#bMsg'), sub: $('#bSub'), sheet: $('#sheet'), pins: $('#pins'), chips: $('#chips'), hand: $('#hand'), prog: $('#prog') };
 function say(m, sub = '') { if (ui.msg.textContent !== m) { ui.bub.classList.add('bump'); setTimeout(() => ui.bub.classList.remove('bump'), 260); } ui.msg.textContent = m; ui.sub.textContent = sub; }
 let stampT; function stamp(t, sub = '', ms = 1700) { const s = $('#stamp'); s.innerHTML = t + (sub ? `<small>${sub}</small>` : ''); s.classList.add('on'); clearTimeout(stampT); stampT = setTimeout(() => s.classList.remove('on'), ms); Snd.fanfare(); }
 let toastT; function toast(t, ok) { const e = $('#toast'); e.textContent = t; e.classList.toggle('ok', !!ok); e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200); if (!ok) Snd.nope(); }
 function sheet(html) { if (html == null) { ui.sheet.hidden = true; ui.sheet.innerHTML = ''; return; } ui.sheet.innerHTML = html; ui.sheet.hidden = false; ui.sheet.style.animation = 'none'; void ui.sheet.offsetWidth; ui.sheet.style.animation = ''; }
-const TOPS = ['惑星をえらぶ', '顔と名前', '看板を立てる', '農業計画', '完成'];
+const TOPS = ['顔と名前', '看板を立てる', '農業計画', '収穫', '出荷'];
 function setTop(i) { $('#tStepN').textContent = i < 0 ? 'MY PLANET' : `STEP ${i + 1} / 5`; $('#tStepL').textContent = i < 0 ? (farmOfP() ? farmOfP().name : '') : TOPS[i]; $('#tDots').style.display = i < 0 ? 'none' : ''; document.querySelectorAll('#tDots i').forEach((e, j) => e.className = j < i ? 'done' : j === i ? 'cur' : ''); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 function screenOf(w) { const p = w.clone().project(camera); return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight, front: p.z < 1 }; }
 const facingW = (P, d) => d.clone().applyQuaternion(P.group.quaternion).dot(camera.position.clone().sub(P.group.position).normalize());
 
-/* =================================================================== world: choose a planet */
-function startWorld() {
-  state = 'world'; WORLD.visible = true; CANDS.forEach(P => P.group.visible = true); car.visible = false; trackGroup.visible = false; $('#ride').hidden = true; $('#alt').classList.remove('on'); flash(1, 1600); Snd.whoosh(); Snd.fanfare();
-  F.w = { t: 0, from: camera.position.clone(), fromL: camera.position.clone().add(camera.getWorldDirection(new V3()).multiplyScalar(100)) };
-  setTimeout(() => caption('WELCOME TO THE FARM GALAXY', 'ここでは、たくさんの人が自分の惑星で農業をしている。', 4200), 900);
-  setTimeout(() => { if (state === 'world') pickPhase(); }, 5400);
+/* your planet: built at load, shown once you are in space */
+function buildMyPlanet() {
+  if (FP) scene.remove(FP.group); const f = S.farm, no = f ? f.no : 100 + Math.floor(Math.random() * 800);
+  FP = makePlanet(0, no, true); FP.no = no; FP.group.position.copy(B.c); scene.add(FP.group); FP.group.visible = false; buildPlaza(FP, f); if (f) applyFarm(FP, f, true);
 }
-function pickPhase() {
-  state = 'pick'; $('#ui').hidden = false; setTop(0); say('どの惑星で農業をする？', 'まだ誰も住んでいない「空き惑星」が3つ。タップして見くらべよう');
-  ui.pins.innerHTML = ''; CANDS.forEach((P, i) => { const b = document.createElement('button'); b.className = 'pin'; b.innerHTML = `<i>${'ABC'[i]}</i><span>${PTYPES[P.type].n}</span>`; b.onclick = e => { e.stopPropagation(); candInfo(i); }; ui.pins.appendChild(b); P.pin = b; });
-  ui.pins.querySelectorAll('.wlab').forEach(e => e.remove()); OTHERS.filter(o => o.label).forEach(o => { const e = document.createElement('div'); e.className = 'wlab'; e.textContent = o.label; ui.pins.appendChild(e); o.el = e; });
-  ownWorld.forEach(o => { const e = document.createElement('div'); e.className = 'wlab own'; e.textContent = 'あなたの農場：' + o.f.name; ui.pins.appendChild(e); o.el = e; });
-}
-function candInfo(i) {
-  Snd.pop(); F.look = OFFER[i]; const P = CANDS[i], T = PTYPES[P.type]; CANDS.forEach((Q, j) => Q.pin.classList.toggle('sel', j === i));
-  sheet(`<h3><em>${'ABC'[i]}</em>${T.n} <small>No.${P.no}</small></h3><p>${T.d}</p><div class="stats"><div>おすすめ<b>${T.bonus.map(g => GENRES.find(x => x[0] === g)[1]).join('・')}</b></div><div>エリア<b>4つ</b></div><div>大きさ<b>まるごと</b></div></div>
-    <div class="row"><button class="btn ghost" id="cOther">ほかを見る</button><button class="btn go" id="cOk">この惑星に決める</button></div>`);
-  $('#cOther').onclick = () => { Snd.pop(); sheet(null); F.look = null; CANDS.forEach(Q => Q.pin.classList.remove('sel')); };
-  $('#cOk').onclick = () => chooseCand(i);
-}
-function chooseCand(i) {
-  sheet(null); ui.pins.innerHTML = ''; const C0 = CANDS[i]; B.c.copy(OFFER[i]);
-  const id = 'f' + Date.now().toString(36), farm = { id, type: C0.type, no: C0.no, name: '', face: '', created: Date.now(), stage: 'face', areas: [] }; S.farms.push(farm); S.last = id; save();
-  CANDS.forEach((Q, j) => { if (j !== i) Q.fade = 1; }); WORLD.remove(C0.group);
-  FP = makePlanet(C0.type, C0.no, true); FP.no = C0.no; FP.group.position.copy(B.c); scene.add(FP.group); F.farmId = id; buildPlaza(FP, farm);
-  const d = camera.position.clone().sub(B.c).normalize(); orbit.az = orbit.tAz = Math.atan2(d.x, d.z); orbit.el = orbit.tEl = .25; orbit.dist = orbit.tDist = fitDist() * .95;
-  F.fly = { t: 0, p: camera.position.clone(), q: camera.quaternion.clone() }; state = 'toPlanet'; Snd.whoosh(); say('惑星へ向かっています…', PTYPES[C0.type].n + ' No.' + C0.no);
+function arriveFarm() {   // touch down: a new farmer, or back to your planet
+  let f = S.farm; if (!f) { f = S.farm = { id: 'f' + Date.now().toString(36), type: 0, no: FP.no, name: '', face: '', created: Date.now(), stage: 'face', areas: [], season: 1, cargo: {} }; save(); }
+  F.farmId = f.id; F.face = f.face; state = 'farm'; camC.init = false; $('#ui').hidden = false; ui.pins.innerHTML = '';
+  if (f.stage === 'face') { caption('ARRIVAL', `${PTYPES[0].n} No.${FP.no}。まだ誰もいない、まっさらな惑星。`, 3400); setTimeout(() => { if (S.farm.stage === 'face' && !F.phase) phaseFace(); }, 1600); return; }
+  if (f.stage === 'name') return phaseName(); if (f.stage === 'sign') return phaseSign(); if (f.stage === 'plan') return phasePlan();
+  homeUI(); const ripe = FP.areas.filter(A => A.crop && areaH(A) >= H_RIPE).length; stamp('おかえり！', ripe ? '作物が実っているよ' : farmStatus(f), 2000);
 }
 
 /* =================================================================== arrival: face, name, sign */
 let faceStream = null;
 function phaseFace() {
-  F.phase = 'face'; setTop(1); F.cam = 'orbit'; say('ようこそ、新しい農家さん！', 'まずは、ヘルメットのまどに自分の顔をうつそう');
+  F.phase = 'face'; setTop(0); F.cam = 'orbit'; say('ようこそ、新しい農家さん！', 'まずは、ヘルメットのまどに自分の顔をうつそう');
   $('#face').hidden = false; $('#fShot').hidden = false; $('#fRetake').hidden = $('#fOk').hidden = true; $('#fAvatars').hidden = true; $('#fPrev').hidden = true;
   startFaceCam();
 }
@@ -1008,7 +1059,7 @@ $('#fNoCam').onclick = () => { Snd.pop(); stopFaceCam(); showAvatars(); };
 $('#fOk').onclick = () => { stopFaceCam(); $('#face').hidden = true; const f = farmOfP(); f.face = F.face; f.stage = 'name'; save(); phaseName(); };
 const NAME_IDEAS = ['ひだまり農園', 'ほしぞらファーム', 'ミライ畑', 'そらまめ農場', 'きらきら農園', 'ぽかぽか畑', 'うちゅう菜園', 'にじいろ農場', 'まんまる農園', 'ゆめみ畑', 'こつこつ農場', 'あおぞら農園'];
 function phaseName() {
-  F.phase = 'name'; setTop(1); say('農場の名前を決めよう', 'これがあなたの農場の看板になるよ');
+  F.phase = 'name'; setTop(0); say('農場の名前を決めよう', 'これがあなたの農場の看板になるよ');
   const ideas = [...NAME_IDEAS].sort(() => Math.random() - .5).slice(0, 4);
   sheet(`<h3><em>NAME</em>農場の名前</h3><div class="nameRow"><img src="${F.face}" alt=""><input id="nIn" maxlength="12" placeholder="${ideas[0]}" value="${esc(farmOfP().name || '')}" aria-label="農場の名前"></div><p class="err" id="nErr"></p>
     <div class="chipsel">${ideas.map(n => `<button data-n="${n}">${n}</button>`).join('')}</div><div class="row"><button class="btn go" id="nOk">この名前にする</button></div>`);
@@ -1017,7 +1068,7 @@ function phaseName() {
   $('#nOk').onclick = () => { const v = $('#nIn').value.trim(); if (!v) { $('#nErr').textContent = '名前を入れてね（候補をタップしてもOK）'; Snd.nope(); return; } const f = farmOfP(); f.name = v; f.stage = 'sign'; save(); sheet(null); phaseSign(); };
 }
 function phaseSign() {
-  F.phase = 'sign'; setTop(2); F.cam = 'spot'; F.spot = { d: PLAZA_SIGN, dist: 18, tilt: .95, back: dirUV(.375, .8) };
+  F.phase = 'sign'; setTop(1); F.cam = 'spot'; F.spot = { d: PLAZA_SIGN, dist: 18, tilt: .95, back: dirUV(.375, .8) };
   say('看板を立てて、ここをあなたの農場にしよう！', '北極の広場。光っているところに看板を立てよう');
   sheet(`<div class="row"><button class="btn go" id="sOk">看板を立てる</button></div>`); $('#sOk').onclick = () => { sheet(null); raiseSign(); };
   F.ring = new THREE.Mesh(new THREE.RingGeometry(2.2, 2.7, 48), new THREE.MeshBasicMaterial({ color: LC('#7fd8ff'), transparent: true, side: THREE.DoubleSide, toneMapped: false, depthWrite: false })); F.ring.position.copy(surfL(PLAZA_SIGN, .15)); orient(F.ring, PLAZA_SIGN); F.ring.rotateX(-Math.PI / 2); FP.group.add(F.ring);
@@ -1033,38 +1084,42 @@ function raiseSign() {
 /* =================================================================== planning: 4 areas */
 function areaCenter(i) { return dirUV((i + .5) / 4, .52); }
 function phasePlan() {
-  F.phase = 'plan'; setTop(3); F.cam = 'orbit'; F.area = -1; F.brush = null; sheet(null); hand(null); ui.prog.hidden = true; $('#basket').hidden = true; $('#home').hidden = true; orbit.tDist = fitDist() * 1.05; F.focus = null;
+  F.phase = 'plan'; setTop(2); F.cam = 'orbit'; F.area = -1; F.brush = null; sheet(null); hand(null); ui.prog.hidden = true; $('#basket').hidden = true; $('#home').hidden = true; orbit.tDist = fitDist() * 1.05; F.focus = null;
   const left = FP.areas.filter(A => !A.crop).length;
   if (!left) return phaseDone();
   say('惑星の4つのエリアに、なにを育てるか決めよう', `あと${left}エリア。エリアをタップしてね`); areaPins(true); refreshChips();
 }
 function areaPins(on) { ui.pins.querySelectorAll('.apin').forEach(e => e.remove()); if (!on) return; FP.areas.forEach(A => { const b = document.createElement('button'); b.className = 'pin apin'; b.dataset.i = A.i; b.onclick = e => { e.stopPropagation(); tapArea(A.i); }; ui.pins.appendChild(b); }); refreshPins(); }
-function refreshPins() { ui.pins.querySelectorAll('.apin').forEach(b => { const A = FP.areas[+b.dataset.i]; b.innerHTML = `<i>${A.crop ? `<img src="${THUMB[A.crop]}" alt="">` : A.i + 1}</i><span>${LANDS[A.i].n}${A.crop ? '・' + CROPS[A.crop].n : ''}</span>`; b.classList.toggle('next', F.phase === 'plan' && !A.crop && FP.areas.find(x => !x.crop) === A); }); }
+function refreshPins() { ui.pins.querySelectorAll('.apin').forEach(b => { const A = FP.areas[+b.dataset.i]; b.innerHTML = `<i>${A.crop ? `<img src="${thumbOf(A.crop)}" alt="">` : A.i + 1}</i><span>${LANDS[A.i].n}${A.crop ? '・' + CROPS[A.crop].n : ''}</span>`; b.classList.toggle('next', F.phase === 'plan' && !A.crop && FP.areas.find(x => !x.crop) === A); }); }
 function refreshChips() {
   ui.chips.hidden = false; ui.chips.innerHTML = FP.areas.map(A => { const h = areaH(A), st = !A.crop ? '未定' : h >= H_RIPE ? '収穫OK!' : F.phase === 'home' ? Math.round(h / H_RIPE * 100) + '%' : '植えた';
-    return `<button data-i="${A.i}" class="${A.crop ? 'on' : ''}${A.crop && h >= H_RIPE ? ' ripe' : ''}"><em>${A.i + 1}</em>${A.crop ? `<img src="${THUMB[A.crop]}" alt="">` : '<span class="q">?</span>'}<b>${A.crop ? CROPS[A.crop].n : LANDS[A.i].n}</b><small>${st}</small></button>`; }).join('');
+    return `<button data-i="${A.i}" class="${A.crop ? 'on' : ''}${A.crop && h >= H_RIPE ? ' ripe' : ''}"><em>${A.i + 1}</em>${A.crop ? `<img src="${thumbOf(A.crop)}" alt="">` : '<span class="q">?</span>'}<b>${A.crop ? CROPS[A.crop].n : LANDS[A.i].n}</b><small>${st}</small></button>`; }).join('');
   ui.chips.querySelectorAll('button').forEach(b => b.onclick = () => tapArea(+b.dataset.i));
 }
 function tapArea(i) {
   if (F.busy || F.brush) return; const A = FP.areas[i]; Snd.pop(); F.area = i; F.focus = areaCenter(i); focusDir(areaCenter(i), fitDist() * .78);
   if (F.phase === 'plan' || (F.phase === 'home' && !A.crop)) return picker(i);
-  if (F.phase === 'home' && A.crop) { const h = areaH(A); if (h >= H_RIPE) return startBrush(i, 'harvest');
+  if ((F.phase === 'home' || F.phase === 'harvest') && A.crop) { const h = areaH(A); if (h >= H_RIPE) return startBrush(i, 'harvest');
     sheet(`<h3><em>AREA ${i + 1}</em>${CROPS[A.crop].n}を育てています</h3><p>${LANDS[i].n}・相性 ${starStr(stars(A.crop, i, FP.type))}<br>${h < H_SPROUT ? '苗が根をはっているところ。' : h < H_YOUNG ? '芽がのびてきた！' : 'もうすぐ実る！'}　収穫まで あと ${fmtLeft(H_RIPE - h)}（${fmtClock(A.plantedAt + H_RIPE * 3.6e6 - DEBUG_H * 3.6e6)}ごろ）</p><div class="row"><button class="btn ghost" id="aBack">もどる</button></div>`);
     $('#aBack').onclick = () => { sheet(null); F.focus = null; orbit.tDist = fitDist() * 1.05; homeUI(); }; }
 }
 function picker(i, msg) {
-  const A = FP.areas[i], L = LANDS[i]; let genre = F.pg || L.rec || 'grain', sel = A.crop || null;
-  say(msg || `エリア${i + 1}「${L.n}」になにを育てる？`, `${L.d}${L.rec ? '　おすすめ：' + GENRES.find(g => g[0] === L.rec)[1] : '　どの作物でもOK'}`);
+  const A = FP.areas[i], L = LANDS[i]; let genre = F.pg || L.rec || 'grain', sel = A.crop && !A.crop.includes('+') ? [A.crop] : [], mix = false;
+  say(msg || `エリア${i + 1}「${L.n}」になにを育てる？`, `${L.d}${L.rec ? '　おすすめ：' + GENRES.find(g => g[0] === L.rec)[1] : '　ミックスや宇宙の作物が★3'}`);
   const draw = () => {
+    const key = mix ? (sel.length === 2 ? ensureCrop(sel[0] + '+' + sel[1]) : null) : sel[0] || null;
     sheet(`<h3><em>AREA ${i + 1}</em>${L.n}<button class="x" id="pX" aria-label="とじる">✕</button></h3>
+    <div class="mode"><button id="mOne" class="${mix ? '' : 'on'}">1つ植える</button><button id="mMix" class="${mix ? 'on' : ''}">ミックスする ✦</button></div>
+    ${mix ? `<div class="mixbox">${[0, 1].map(n => sel[n] ? `<div><img src="${thumbOf(sel[n])}" alt=""><b>${CROPS[sel[n]].n}</b></div>` : '<div class="empty">?</div>').join('<i>×</i>')}<i>＝</i>${key ? `<div class="res"><img src="${thumbOf(key)}" alt=""><b>${CROPS[key].n}</b><span class="st">${starStr(stars(key, i, FP.type))}</span></div>` : '<div class="empty res">？</div>'}</div>` : ''}
     <div class="tabs">${GENRES.map(([k, n]) => `<button data-g="${k}" class="${k === genre ? 'on' : ''}${k === L.rec ? ' rec' : ''}">${n}</button>`).join('')}</div>
-    <div class="cards c4">${Object.entries(CROPS).filter(([, c]) => c.g === genre).map(([k, c]) => `<button class="card${sel === k ? ' on' : ''}" data-c="${k}"><img src="${THUMB[k]}" alt=""><b>${c.n}</b><span class="st">${starStr(stars(k, i, FP.type))}</span><small>${c.t}</small></button>`).join('')}</div>
-    <p class="hint">★は、この土地との相性。★が多いほど、たくさんとれる。</p>
-    <div class="row"><button class="btn go" id="pOk" ${sel ? '' : 'style="opacity:.5"'}>${sel ? CROPS[sel].n + 'を植える' : '作物を選んでね'}</button></div>`);
+    <div class="cards c4">${BASE_CROPS.filter(k => CROPS[k].g === genre).map(k => { const c = CROPS[k]; return `<button class="card${sel.includes(k) ? ' on' : ''}" data-c="${k}"><img src="${thumbOf(k)}" alt=""><b>${c.n}</b><span class="st">${mix ? '' : starStr(stars(k, i, FP.type))}</span><small>${c.t}</small></button>`; }).join('')}</div>
+    <p class="hint">${mix ? 'ちがうジャンルからも選べるよ。2つ選ぶと、新しい宇宙の作物ができる。' : '★は、この土地との相性。★が多いほど、たくさんとれる。'}</p>
+    <div class="row"><button class="btn go" id="pOk" ${key ? '' : 'style="opacity:.5"'}>${key ? CROPS[key].n + 'を植える' : mix ? '作物を2つ選んでね' : '作物を選んでね'}</button></div>`);
+    $('#mOne').onclick = () => { mix = false; sel = sel.slice(0, 1); Snd.pop(); draw(); }; $('#mMix').onclick = () => { mix = true; Snd.pop(); draw(); };
     ui.sheet.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { genre = F.pg = b.dataset.g; Snd.pop(); draw(); });
-    ui.sheet.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { sel = b.dataset.c; Snd.pop(); draw(); });
+    ui.sheet.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const k = b.dataset.c; if (!mix) sel = [k]; else if (sel.includes(k)) sel = sel.filter(x => x !== k); else sel = sel.length < 2 ? sel.concat(k) : [sel[0], k]; Snd.pop(); if (mix && sel.length === 2) Snd.fanfare(); draw(); });
     $('#pX').onclick = () => { sheet(null); F.focus = null; orbit.tDist = fitDist() * 1.05; F.phase === 'home' ? homeUI() : phasePlan(); };
-    $('#pOk').onclick = () => { if (!sel) return toast('作物を1つ選んでね'); A.crop = sel; sheet(null); startBrush(i, 'plant'); };
+    $('#pOk').onclick = () => { if (!key) return toast(mix ? '作物を2つ選んでね' : '作物を1つ選んでね'); A.crop = key; sheet(null); startBrush(i, 'plant'); };
   };
   draw();
 }
@@ -1074,7 +1129,7 @@ function startBrush(i, mode) {
   const A = FP.areas[i]; F.brush = { i, mode }; F.area = i; F.idle = 0; F.handSeen = false; areaPins(false); ui.chips.hidden = true; $('#home').hidden = true; sheet(null);
   F.cam = 'spot'; F.spot = { d: areaCenter(i), dist: fitDist() * .55, tilt: .15, back: null };
   if (mode === 'plant') { A.cells.forEach(c => c.on = 0); buildPlants(FP, A); A.plantedAt = 0; say(`なぞって、${CROPS[A.crop].n}の苗を植えよう！`, `エリア${i + 1}を指でなぞると、苗が植わっていくよ`); }
-  else { F.gotN = 0; F.total = A.plants.length; $('#bN').textContent = 0; $('#bT').textContent = F.total; $('#basket').hidden = false; say(`実った${CROPS[A.crop].n}を、なぞって収穫しよう！`, 'エリアを指でなぞってね'); }
+  else { F.gotN = 0; F.total = A.plants.length; $('#bN').textContent = 0; $('#bT').textContent = F.total; $('#basket').hidden = false; say(`実った${CROPS[A.crop].n}を、なぞって収穫しよう！`, `エリア${i + 1}を指でなぞってね`); setTop(3); }
   ui.prog.hidden = false; setProg(0); walkMe(areaCenter(i));
   const c0 = A.cells[CC * 2 + 1].dir, c1 = A.cells[CC * 2 + CC - 2].dir, c2 = A.cells[CC * 7 + CC - 2].dir, c3 = A.cells[CC * 7 + 1].dir; F.handPts = [c0, c1, c3, c2];
 }
@@ -1094,17 +1149,17 @@ function brushAt(d) {
 function finishBrush() {
   F.busy = true; const br = F.brush, A = FP.areas[br.i]; hand(null); let k = 0;
   A.cells.forEach((c, ci) => { const need = br.mode === 'plant' ? !c.on : c.on; if (!need) return; setTimeout(() => { if (br.mode === 'plant') { c.on = 1; c.pop = 1; paintCell(FP, A, c, 0); } else { c.on = 0; paintCell(FP, A, c, 0); A.plants.forEach(pl => { if (pl.ci === ci && !pl.got) { pl.got = 1; F.gotN++; } }); $('#bN').textContent = F.gotN; } }, (k++) * 25); });
-  setTimeout(() => { setProg(1); F.busy = false; F.brush = null; ui.prog.hidden = true;
+  setTimeout(() => { setProg(1); F.brush = null; ui.prog.hidden = true;
     if (br.mode === 'plant') { if (F.preview) { A.plantedAt = 1; A.ffOff = F.ffH || 0; } else A.plantedAt = Date.now() - DEBUG_H * 3.6e6; A.paintedSg = -1; if (!F.preview) storeAreas();
       stamp(`エリア${br.i + 1}  ${CROPS[A.crop].n}`, '植えた！', 1500); greenRoad(br.i); walkMe(PLAZA_ME, 1);
-      setTimeout(() => F.phase === 'plan' ? phasePlan() : homeUI(), 1600); }
-    else { const n = Math.round(A.plants.length * [0, .8, 1.2, 1.6][stars(A.crop, br.i, FP.type)]); stamp(`${n}個 収穫！`, `${CROPS[A.crop].n}・相性 ${starStr(stars(A.crop, br.i, FP.type))}`, 1800);
-      const f = farmOfP(); if (!F.preview) { f.yield = (f.yield || 0) + n; A.harvests = (A.harvests || 0) + 1; f.log = (f.log || []).concat([{ c: A.crop, n, t: Date.now() }]).slice(-20); }
-      const prev = A.crop; A.crop = null; A.plantedAt = 0; clearPlants(FP, A); A.cells.forEach(c => paintCell(FP, A, c, 0)); if (!F.preview) storeAreas(); $('#basket').hidden = true; walkMe(PLAZA_ME, 1);
-      setTimeout(() => { F.phase = 'home'; picker(br.i, `つぎは、エリア${br.i + 1}になにを育てる？（前は${CROPS[prev].n}）`); }, 1900); } }, k * 25 + 400);
+      setTimeout(() => { F.busy = false; F.phase === 'plan' ? phasePlan() : homeUI(); }, 1600); }
+    else { const n = Math.round(A.plants.length / 4 * [0, .8, 1.2, 1.6][stars(A.crop, br.i, FP.type)]); stamp(`${n}個 収穫！`, `${CROPS[A.crop].n}・出荷ボックスへ`, 1800);
+      const f = farmOfP(), cg = cargoOf(); cg[A.crop] = (cg[A.crop] || 0) + n; f.yield = (f.yield || 0) + n; A.harvests = (A.harvests || 0) + 1;
+      A.crop = null; A.plantedAt = 0; clearPlants(FP, A); A.cells.forEach(c => paintCell(FP, A, c, 0)); storeAreas(); $('#basket').hidden = true; walkMe(PLAZA_ME, 1);
+      setTimeout(() => { F.busy = false; afterHarvest(); }, 1900); } }, k * 25 + 400);
 }
 function greenRoad(i) { const r = rng(i + 9); for (let k = 0; k < 30; k++) { const u = (i + (r() < .5 ? 0 : 1)) / 4 + (r() - .5) * .006, v = lerp(AV0, AV1, r()), [x, y] = [u * FP.W, (1 - v) * FP.H]; FP.g.save(); FP.g.translate(x, y); blob(FP.g, FP.W / 400, GREENS[k % GREENS.length], .8); FP.g.restore(); } FP.dirty = true; }
-function fly(A, pl) { const m = new THREE.Mesh(plantGeo(A.crop), PLANT_MAT), w = FP.group.localToWorld(pl.pos.clone()); m.position.copy(w); m.quaternion.copy(FP.group.quaternion).multiply(pl.q); m.scale.setScalar(CROPS[A.crop].f * pl.sc); scene.add(m); F.flyers.push({ m, t: 0, from: w, s0: m.scale.x }); }
+function fly(A, pl) { const m = new THREE.Mesh(plantGeo(A.crop), matOf(A.crop)), w = FP.group.localToWorld(pl.pos.clone()); m.position.copy(w); m.quaternion.copy(FP.group.quaternion).multiply(pl.q); m.scale.setScalar(CROPS[A.crop].f * pl.sc); scene.add(m); F.flyers.push({ m, t: 0, from: w, s0: m.scale.x }); }
 function tickFlyers(dt) {
   if (!F.flyers.length) return; const r = $('#basket').getBoundingClientRect(), t3 = new V3((r.left + 26) / innerWidth * 2 - 1, -((r.top + r.height / 2) / innerHeight) * 2 + 1, .5).unproject(camera), tgt = camera.position.clone().addScaledVector(t3.sub(camera.position).normalize(), 8);
   for (let i = F.flyers.length - 1; i >= 0; i--) { const f = F.flyers[i]; f.t += dt / .8; const k = Math.min(1, f.t); f.m.position.copy(f.from).lerp(tgt, ease(k)).addScaledVector(camera.up, Math.sin(k * Math.PI) * 5); f.m.scale.setScalar(f.s0 * (1 - k * .8)); f.m.rotation.y += dt * 8;
@@ -1129,29 +1184,32 @@ function tickHand(dt) {
   ui.hand.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
 }
 
-/* =================================================================== done: report + license */
+/* =================================================================== done: license, then the first harvest */
 function phaseDone() {
-  F.phase = 'done'; setTop(4); F.cam = 'orbit'; F.focus = null; ui.chips.hidden = true; areaPins(false); sheet(null); orbit.tDist = fitDist() * 1.35; F.spinFast = 1;
-  say('4つのエリアがうまった！', 'この惑星が、明日どんな星になるか見てみよう'); stamp('惑星農場 完成！', '4つのエリアの計画ができた', 2400); walkMe(PLAZA_ME, 1);
+  F.phase = 'done'; setTop(2); F.cam = 'orbit'; F.focus = null; ui.chips.hidden = true; areaPins(false); sheet(null); orbit.tDist = fitDist() * 1.3; F.spinFast = 1;
+  say('4つのエリアがうまった！', 'あなたの惑星の農業計画が完成！'); stamp('惑星農場 完成！', '4つのエリアに苗を植えた', 2400); walkMe(PLAZA_ME, 1);
   const f = farmOfP(); f.stage = 'done'; f.done = f.done || Date.now(); storeAreas();
-  setTimeout(() => { const hs = FP.areas.map(A => areaH(A)), h0 = Math.min(...hs); FP.areas.forEach((A, i) => A.ffOff = h0 - hs[i]); F.ff = { t: 0, dur: 5.5, h0, reveal: true }; F.ffH = h0; $('#ffClock').hidden = false; $('#ffL').textContent = '明日の、あなたの惑星'; Snd.whoosh(); }, 2600);
+  setTimeout(() => { F.spinFast = 0; F.licFirst = f.season === 1; showLicense(F.licFirst); }, 3400);
 }
 function snapPlanet() {   // a picture of your planet for the license
   const c = document.createElement('canvas'), s = 360; c.width = c.height = s; const g = c.getContext('2d'); const cam = camera.clone(); const d = SUN.clone().add(new V3(.25, .55, .2)).normalize();
   cam.position.copy(B.c).addScaledVector(d, fitDist() * 1.1); cam.up.set(0, 1, 0); cam.lookAt(B.c); cam.aspect = 1; cam.fov = 40; cam.updateProjectionMatrix();
-  const w = renderer.domElement.width, h = renderer.domElement.height; renderer.render(scene, cam); const m = Math.min(w, h); g.drawImage(renderer.domElement, (w - m) / 2, (h - m) / 2, m, m, 0, 0, s, s); return c.toDataURL('image/jpeg', .85);
+  const vis = OTHERS.map(o => o.sp.visible); OTHERS.forEach(o => { o.sp.visible = o.halo.visible = false; });
+  const w = renderer.domElement.width, h = renderer.domElement.height; renderer.render(scene, cam); const m = Math.min(w, h); g.drawImage(renderer.domElement, (w - m) / 2, (h - m) / 2, m, m, 0, 0, s, s);
+  OTHERS.forEach((o, i) => { o.sp.visible = o.halo.visible = vis[i]; }); return c.toDataURL('image/jpeg', .85);
 }
-function licenseData() { const f = farmOfP(); return { f, planet: `${PTYPES[f.type].n} No.${f.no}`, no: String(f.no).padStart(4, '0') + '-' + f.id.slice(-4).toUpperCase(), date: (d => `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`)(new Date(f.created)),
+function licenseData() { const f = farmOfP(); return { f, planet: `${PTYPES[0].n} No.${f.no}`, no: String(f.no).padStart(4, '0') + '-' + f.id.slice(-4).toUpperCase(), date: (d => `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`)(new Date(f.created)),
   areas: FP.areas.map(A => ({ i: A.i, crop: A.crop, st: A.crop ? stars(A.crop, A.i, FP.type) : 0, ripeAt: A.plantedAt ? A.plantedAt + (H_RIPE - DEBUG_H) * 3.6e6 : 0 })) }; }
 function showLicense(first, pic) {
-  const L = licenseData(), img = pic || F.licImg || snapPlanet(); F.licImg = img; const ripe = Math.max(...L.areas.map(a => a.ripeAt || 0));
+  const L = licenseData(), img = pic || snapPlanet(); F.licImg = img; const ripe = Math.max(0, ...L.areas.map(a => a.ripeAt || 0));
   $('#licBody').innerHTML = `<div class="lHead"><div class="lFace"><img src="${L.f.face}" alt=""></div><div><small>FARM NAME</small><b>${esc(L.f.name)}</b><small>PLANET</small><span>${L.planet}</span></div><img class="lPlanet" src="${img}" alt="あなたの惑星"></div>
-    <div class="lAreas">${L.areas.map(a => `<div><em>${a.i + 1}</em>${a.crop ? `<img src="${THUMB[a.crop]}" alt="">` : ''}<span><small>${LANDS[a.i].n}</small>${a.crop ? CROPS[a.crop].n : '—'}</span><i>${a.crop ? starStr(a.st) : ''}</i></div>`).join('')}</div>
-    <dl><dt>登録No.</dt><dd>${L.no}</dd><dt>登録日</dt><dd>${L.date}</dd><dt>収穫予定</dt><dd>${ripe ? fmtClock(ripe) + 'ごろ' : '—'}</dd>${L.f.yield ? `<dt>これまでの収穫</dt><dd>${L.f.yield}個</dd>` : ''}</dl>`;
-  $('#licNote').textContent = first ? '右上の星は「明日のすがた」。作物はほんとうの時間で育ちます。明日またQRコードから見に来て、収穫しよう。' : '';
+    <div class="lAreas">${L.areas.map(a => `<div><em>${a.i + 1}</em>${a.crop ? `<img src="${thumbOf(a.crop)}" alt="">` : ''}<span><small>${LANDS[a.i].n}</small>${a.crop ? CROPS[a.crop].n : '—'}</span><i>${a.crop ? starStr(a.st) : ''}</i></div>`).join('')}</div>
+    <dl><dt>登録No.</dt><dd>${L.no}</dd><dt>登録日</dt><dd>${L.date}</dd>${first ? '' : `<dt>収穫予定</dt><dd>${ripe ? fmtClock(ripe) + 'ごろ' : '—'}</dd>`}${S.home.ships ? `<dt>家にとどけた回数</dt><dd>${S.home.ships}回</dd>` : ''}</dl>`;
+  $('#licNote').textContent = first ? 'このあと、宇宙の時間を早送り！ 実ったら収穫して、ロケットで家に出荷しよう。' : '';
+  $('#licClose').textContent = first ? '時間を早送りする' : '惑星をながめる';
   $('#lic').classList.add('on'); Snd.fanfare();
 }
-$('#licClose').onclick = () => { $('#lic').classList.remove('on'); homeUI(); };
+$('#licClose').onclick = () => { $('#lic').classList.remove('on'); if (F.licFirst) { F.licFirst = false; growFF(); } else homeUI(); };
 $('#licSave').onclick = () => saveLicenseImage();
 async function saveLicenseImage() {
   const L = licenseData(), W = 1080, H = 1400, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -1165,43 +1223,97 @@ async function saveLicenseImage() {
   if (face) { g.save(); g.beginPath(); g.arc(250, 420, 150, 0, TAU); g.clip(); g.drawImage(face, 100, 270, 300, 300); g.restore(); } g.lineWidth = 12; g.strokeStyle = '#ff4fa8'; g.beginPath(); g.arc(250, 420, 150, 0, TAU); g.stroke();
   g.textAlign = 'left'; g.fillStyle = '#9fc6e6'; g.font = '400 26px "Orbitron",sans-serif'; g.fillText('FARM NAME', 90, 660); g.fillStyle = '#fff'; g.font = '900 72px "Zen Maru Gothic",sans-serif'; g.fillText(L.f.name, 90, 740);
   g.fillStyle = '#9fc6e6'; g.font = '700 32px "Zen Kaku Gothic New",sans-serif'; g.fillText(L.planet + '　登録No.' + L.no, 90, 800);
-  const th = await Promise.all(L.areas.map(a => a.crop ? load(THUMB[a.crop]) : null));
+  const th = await Promise.all(L.areas.map(a => a.crop ? load(thumbOf(a.crop)) : null));
   L.areas.forEach((a, i) => { const x = 90 + (i % 2) * 460, y = 860 + Math.floor(i / 2) * 210; g.fillStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.roundRect ? g.roundRect(x, y, 440, 190, 28) : g.rect(x, y, 440, 190); g.fill();
     if (th[i]) g.drawImage(th[i], x + 14, y + 30, 130, 130); g.fillStyle = '#9fc6e6'; g.font = '700 26px "Zen Kaku Gothic New",sans-serif'; g.fillText(`エリア${i + 1}・${LANDS[i].n}`, x + 160, y + 60);
     g.fillStyle = '#fff'; g.font = '900 44px "Zen Maru Gothic",sans-serif'; g.fillText(a.crop ? CROPS[a.crop].n : '—', x + 160, y + 120); g.fillStyle = '#ffe14d'; g.font = '700 32px sans-serif'; g.fillText(a.crop ? starStr(a.st) : '', x + 160, y + 165); });
   g.fillStyle = '#d6ecff'; g.font = '700 30px "Zen Kaku Gothic New",sans-serif'; g.textAlign = 'center'; g.fillText(`登録日 ${L.date}　ミライの農業を見にいこう`, W / 2, 1340);
   c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `宇宙農家登録証_${L.f.name}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); toast('画像を保存しました', true); }, 'image/png');
 }
+function growFF() {   // first season: a day on the planet passes in seconds
+  F.phase = 'grow'; setTop(3); $('#home').hidden = true; ui.chips.hidden = true; areaPins(false); sheet(null);
+  const hs = FP.areas.map(A => A.crop ? areaH(A) : 0), h0 = Math.min(...hs); FP.areas.forEach((A, i) => A.ffOff = h0 - hs[i]);
+  F.ff = { t: 0, dur: 8, h0, grow: true }; F.ffH = h0; $('#ffClock').hidden = false; $('#ffL').textContent = '宇宙の時間を早送り'; say('宇宙の時間を早送り！', '昼と夜をくりかえして、作物が育っていく'); orbit.tDist = fitDist() * 1.2; Snd.whoosh();
+}
+function tickFF(dt) {
+  const f = F.ff; f.t += dt; const k = clamp(f.t / f.dur, 0, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, prev = F.ffH; F.ffH = lerp(f.h0, H_RIPE + 1, e); FP.group.rotation.y += (F.ffH - prev) / 24 * TAU;
+  $('#ffT').textContent = '+' + Math.floor(F.ffH - f.h0) + '時間'; $('#ffB').style.width = (k * 100).toFixed(1) + '%';
+  const marks = [[H_SPROUT, '芽がのびた！'], [H_YOUNG, 'ぐんぐん育つ'], [H_RIPE, '実った！']]; f.ms = f.ms || 0; if (f.ms < 3 && F.ffH >= marks[f.ms][0]) { stamp(marks[f.ms][1], '', 1100); f.ms++; }
+  if (k >= 1) { F.ff = null; $('#ffClock').hidden = true; F.ffH = null; FP.areas.forEach(A => { A.ffOff = 0; if (A.crop) { A.plantedAt = Date.now() - (H_RIPE + .6 - DEBUG_H) * 3.6e6; A.paintedSg = -1; } }); storeAreas(); setTimeout(phaseHarvest, 1300); }
+}
+function phaseHarvest() { F.phase = 'harvest'; setTop(3); const A = FP.areas.find(A => A.crop && areaH(A) >= H_RIPE); if (!A) return shipPrompt(); startBrush(A.i, 'harvest'); }
+function afterHarvest() {
+  const nx = FP.areas.find(A => A.crop && areaH(A) >= H_RIPE);
+  if (F.phase === 'harvest') { if (nx) return startBrush(nx.i, 'harvest'); return shipPrompt(); }
+  if (nx) return homeUI(); shipPrompt();
+}
+
+/* =================================================================== shipping: pack the rocket, fly home with it */
+const ROCKET_DIR = dirUV(.62, .945);
+function cargoOf() { const f = farmOfP(); return f.cargo || (f.cargo = {}); }
+function shipPrompt() {
+  F.phase = 'shipask'; setTop(4); F.cam = 'orbit'; F.focus = null; orbit.tDist = fitDist() * 1.05; areaPins(false); ui.chips.hidden = true; $('#home').hidden = true; hand(null);
+  const cargo = cargoOf(), keys = Object.keys(cargo).filter(k => ensureCrop(k)), n = keys.reduce((a, k) => a + cargo[k], 0);
+  say(n ? '出荷ボックスがいっぱい！' : '家に帰ろう', n ? 'ロケットにつんで、家に送ろう。あなたも一緒に帰るよ' : 'つぎに来たとき、また収穫しよう');
+  sheet(`<h3><em>SHIPPING</em>出荷ボックス${n ? `<small>${n}個</small>` : ''}</h3>${n ? `<div class="cargo">${keys.map(k => `<div><img src="${thumbOf(k)}" alt=""><b>${CROPS[k].n}</b><span>×${cargo[k]}</span></div>`).join('')}</div>` : '<p>まだ収穫した作物はないよ。</p>'}
+    <div class="row"><button class="btn ghost" id="sStay">惑星にのこる</button><button class="btn go" id="sGo">ロケットで家に帰る</button></div>`);
+  $('#sGo').onclick = () => { sheet(null); shipStart(); }; $('#sStay').onclick = () => { Snd.pop(); homeUI(); };
+}
+function tileTex(seed, pal, base, n = 4) {   // ANSEA-ish tiles, used for the house and the rocket
+  const T = 512, c = document.createElement('canvas'); c.width = c.height = T; const g = c.getContext('2d'), r = rng(seed); g.fillStyle = base; g.fillRect(0, 0, T, T); const w = T / n, pick = () => pal[Math.floor(r() * pal.length)];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = i * w, y = j * w; g.fillStyle = pick(); g.beginPath(); g.roundRect ? g.roundRect(x + 5, y + 5, w - 10, w - 10, 18) : g.rect(x + 5, y + 5, w - 10, w - 10); g.fill();
+    const kind = Math.floor(r() * 3); g.fillStyle = pick(); if (kind === 0) { g.beginPath(); g.arc(x + w / 2, y + w / 2, w * .3, 0, TAU); g.fill(); g.fillStyle = pick(); g.beginPath(); g.arc(x + w / 2, y + w / 2, w * .15, 0, TAU); g.fill(); }
+    else if (kind === 1) { g.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU - Math.PI / 2, rr = k % 2 ? w * .14 : w * .33; g.lineTo(x + w / 2 + Math.cos(a) * rr, y + w / 2 + Math.sin(a) * rr); } g.fill(); }
+    else { for (let k = 0; k < 3; k++) { g.fillRect(x + w * .2, y + w * (.25 + k * .2), w * .6, w * .09); } }
+    g.fillStyle = '#ffffff'; for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; g.beginPath(); g.arc(x + w / 2 + Math.cos(a) * w * .4, y + w / 2 + Math.sin(a) * w * .4, 3, 0, TAU); g.fill(); } }
+  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 4; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * w, 0); g.lineTo(i * w, T); g.stroke(); g.beginPath(); g.moveTo(0, i * w); g.lineTo(T, i * w); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+const POP = ['#c9a0ff', '#9be15d', '#ffe14d', '#5fd0ff', '#ff7ad0', '#7affc8', '#ffb36a', '#e8f86a', '#a070ff'];
+function buildRocket(face) {
+  const g = new THREE.Group(), tex = tileTex(41, POP, '#5a2a8a', 3); tex.repeat.set(2, 1.5);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.25, 4.6, 28), new THREE.MeshStandardMaterial({ map: tex, roughness: .35, emissive: LC('#ffffff'), emissiveMap: tex, emissiveIntensity: .25 })); body.position.y = 3.1; g.add(body);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.9, 28), mat('#ff4fa8', { roughness: .3 })); nose.position.y = 6.35; g.add(nose);
+  const tip = new THREE.Mesh(CG.ball, mat('#ffe14d')); tip.scale.setScalar(.22); tip.position.y = 7.35; g.add(tip);
+  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU, fin = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.7, 1.2), mat(['#ffe14d', '#5fd0ff', '#9be15d'][i], { roughness: .3 })); fin.position.set(Math.sin(a) * 1.3, 1.25, Math.cos(a) * 1.3); fin.rotation.y = a; g.add(fin); }
+  const noz = new THREE.Mesh(new THREE.CylinderGeometry(.8, .55, .6, 20), mat('#2a2f3a', { metalness: .6, roughness: .3 })); noz.position.y = .55; g.add(noz);
+  const win = new THREE.Mesh(new THREE.CircleGeometry(.5, 32), new THREE.MeshBasicMaterial({ map: faceTex(face || avatarURL(0)), toneMapped: false })); win.position.set(0, 4.3, 1.12); win.rotation.x = -.05; g.add(win);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(.52, .08, 8, 32), mat('#ffffff')); rim.position.copy(win.position); g.add(rim);
+  const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: LC('#ffb36a'), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); flame.scale.set(4, 6, 1); flame.position.y = -.6; g.add(flame); g.userData.flame = flame;
+  return g;
+}
+function crateMesh(k) { const g = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(1.1, .8, 1.1), mat(POP[Math.abs(k.length * 7) % POP.length], { roughness: .4 })); box.position.y = .4; g.add(box);
+  const m = new THREE.Mesh(plantGeo(k), matOf(k)); const bb = new THREE.Box3().setFromObject(m), s = .9 / Math.max(.3, bb.max.y); m.scale.setScalar(s); m.position.y = .8; g.add(m); return g; }
+function shipStart() {
+  F.phase = 'ship'; setTop(4); $('#home').hidden = true; ui.chips.hidden = true; areaPins(false); const f = farmOfP(); F.shipCargo = { ...cargoOf() };
+  const r = buildRocket(f.face); r.position.copy(surfL(ROCKET_DIR, -.1)); orient(r, ROCKET_DIR, .4); r.scale.setScalar(.001); FP.group.add(r);
+  F.cam = 'spot'; F.spot = { d: ROCKET_DIR, dist: 30, tilt: 1.05, back: dirUV(.62, .78) };
+  const keys = Object.keys(F.shipCargo); F.crates = keys.slice(0, 8).map((k, i) => { const m = crateMesh(k); const from = surfL(areaCenter(FP.areas.findIndex(A => A.harvests) >= 0 ? i % 4 : i % 4), 3); m.position.copy(from); orient(m, from.clone().normalize()); FP.group.add(m); return { m, from, t: -.4 - i * .3 }; });
+  F.ship = { t: 0, r, phase: 0, base: r.position.clone() }; say('ロケットに作物をつみこもう', keys.length ? '出荷ボックスがロケットにとんでいく' : ''); Snd.place();
+  walkMe(dirUV(.6, .93));
+}
+function tickShip(dt) {
+  const S2 = F.ship; if (!S2) return; S2.t += dt; const t = S2.t, r = S2.r;
+  if (t < 1.2) r.scale.setScalar(Math.max(.001, elastic(clamp(t / 1, 0, 1))));
+  const dock = surfL(ROCKET_DIR, 2.5);
+  F.crates.forEach(c => { c.t += dt / 1.3; const k = clamp(c.t, 0, 1); if (c.t < 0) return; c.m.position.copy(c.from).lerp(dock, ease(k)).addScaledVector(ROCKET_DIR, Math.sin(k * Math.PI) * 10); c.m.rotation.y += dt * 4; if (k >= 1 && c.m.visible) { c.m.visible = false; Snd.tone(900, .06, 'triangle', .15); burst(FP.group.localToWorld(dock.clone()), '#ffe14d', 10, 4); } });
+  if (t > 3.4 && FP.me && FP.me.visible) { FP.me.visible = false; burst(surfW(dirUV(.6, .93), 2), '#ffffff', 16, 4); say('あなたもロケットに乗りこんだ！', 'いざ、地球の家へ'); }
+  if (t > 4 && S2.phase === 0) { S2.phase = 1; [3, 2, 1].forEach((n, i) => setTimeout(() => { pop(String(n), 700); Snd.tone(440, .15, 'triangle', .3); }, i * 750)); setTimeout(() => { pop('発射！', 800); Snd.boom(); Snd.whoosh(); S2.phase = 2; S2.lt = 0; }, 2250); }
+  if (S2.phase >= 2) { S2.lt += dt; const h = S2.lt * S2.lt * 9; r.position.copy(S2.base).addScaledVector(ROCKET_DIR, h); r.userData.flame.material.opacity = Math.min(1, S2.lt * 3); r.userData.flame.scale.set(4 + Math.random(), 6 + Math.random() * 3, 1);
+    if (Math.random() < .6) burst(r.getWorldPosition(new V3()), Math.random() < .5 ? '#ffb36a' : '#ffffff', 6, 4);
+    F.cam = 'rocket';
+    if (S2.lt > 3 && S2.phase === 2) { S2.phase = 3; flash(1, 1400); setTimeout(homecoming, 350); } }
+}
 
 /* =================================================================== home: your planet over time */
 function homeUI() {
   F.phase = 'home'; F.brush = null; setTop(-1); F.cam = 'orbit'; F.focus = null; orbit.tDist = fitDist() * 1.05; sheet(null); hand(null); ui.prog.hidden = true; $('#basket').hidden = true; areaPins(true); refreshChips();
-  const f = farmOfP(), ripe = FP.areas.filter(A => A.crop && areaH(A) >= H_RIPE).length, empty = FP.areas.filter(A => !A.crop).length;
-  say(F.preview ? '早送りの未来（ためし）' : ripe ? '収穫の時期！' : empty ? 'あいているエリアがあるよ' : 'あなたの惑星は、育っています',
-    F.preview ? '収穫してみよう。「いまにもどる」で本当の惑星にもどるよ' : ripe ? `${ripe}エリアで作物が実っている。エリアをタップして収穫しよう` : empty ? 'エリアをタップして、作物を植えよう' : farmStatus(f) + '。また見に来てね');
-  $('#home').hidden = false; $('#hFF').hidden = F.preview || !FP.areas.some(A => A.crop && areaH(A) < H_RIPE); $('#hNow').hidden = !F.preview; $('#hLic').hidden = F.preview;
+  const f = farmOfP(), ripe = FP.areas.filter(A => A.crop && areaH(A) >= H_RIPE).length, empty = FP.areas.filter(A => !A.crop).length, cargoN = Object.values(cargoOf()).reduce((a, b) => a + b, 0);
+  say(ripe ? '収穫の時期！' : empty ? 'あいているエリアに、種を植えよう' : 'あなたの惑星は、育っています', ripe ? `${ripe}エリアで作物が実っている。タップして収穫しよう` : empty ? 'エリアをタップ。2つの作物をミックスすることもできるよ' : farmStatus(f) + '。家に帰って、また見に来てね');
+  $('#home').hidden = false; $('#hHome').textContent = cargoN ? `出荷して家に帰る（${cargoN}個）` : '家に帰る';
 }
-$('#hLic').onclick = () => { Snd.pop(); $('#home').hidden = true; showLicense(false); };
-$('#hNew').onclick = () => { Snd.pop(); location.href = location.pathname + '?go'; };
-$('#hFF').onclick = () => { Snd.whoosh(); $('#ffL').textContent = 'TIME LAPSE'; F.preview = true; $('#home').hidden = true; const hs = FP.areas.map(A => A.crop ? areaH(A) : null), h0 = Math.min(...hs.filter(h => h != null)); F.ff = { t: 0, dur: 8, h0 }; FP.areas.forEach((A, i) => A.ffOff = A.crop ? h0 - hs[i] : 0); F.ffH = h0; $('#ffClock').hidden = false; say('時間を早送り！', '昼と夜をくりかえして、作物が育っていく'); orbit.tDist = fitDist() * 1.2; };
-$('#hNow').onclick = () => { Snd.pop(); location.href = location.pathname + '?farm=' + F.farmId + (DEBUG_H ? '&h=' + DEBUG_H : ''); };
-function tickFF(dt) {
-  const f = F.ff; f.t += dt; const k = clamp(f.t / f.dur, 0, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, prev = F.ffH; F.ffH = lerp(f.h0, H_RIPE + 1, e); FP.group.rotation.y += (F.ffH - prev) / 24 * TAU;
-  $('#ffT').textContent = '+' + Math.floor(F.ffH - f.h0) + '時間'; $('#ffB').style.width = (k * 100).toFixed(1) + '%';
-  if (k >= 1 && f.reveal) { F.ff = null; $('#ffClock').hidden = true; F.spinFast = 0; stamp('明日には、こうなる！', '作物は、ほんとうの時間で育つ', 1800); setTimeout(() => { F.licImg = snapPlanet(); F.ffH = null; FP.areas.forEach(A => { A.paintedSg = -1; A.ffOff = 0; }); showLicense(true, F.licImg); }, 2000); return; }
-  if (k >= 1) { F.ff = null; $('#ffClock').hidden = true; stamp('実った！', '早送りの未来', 1400); setTimeout(homeUI, 1200); }
-}
-
-/* =================================================================== enter a farm (new or saved) */
-function openFarm(f, direct) {
-  F.farmId = f.id; S.last = f.id; save(); F.preview = false; F.ffH = null;
-  if (direct) { B.c.copy(OFFER[0]); FP = makePlanet(f.type, f.no, true); FP.no = f.no; FP.group.position.copy(B.c); scene.add(FP.group); buildPlaza(FP, f); WORLD.visible = true; CANDS.forEach(P => P.group.visible = false);
-    const d = new V3(.3, .25, 1).normalize(); orbit.az = orbit.tAz = Math.atan2(d.x, d.z); orbit.el = orbit.tEl = .25; orbit.dist = 260; orbit.tDist = fitDist() * 1.05; camera.position.copy(orbitPos()); camera.lookAt(B.c); }
-  applyFarm(FP, f, true); state = 'farm'; $('#ui').hidden = false; F.cam = 'orbit'; ui.pins.innerHTML = '';
-  if (f.stage === 'face') return phaseFace(); if (f.stage === 'name') { F.face = f.face; return phaseName(); } if (f.stage === 'sign') { F.face = f.face; return phaseSign(); }
-  if (f.stage === 'plan') return phasePlan();
-  homeUI(); const ripe = FP.areas.filter(A => A.crop && areaH(A) >= H_RIPE).length; if (direct) stamp('おかえり！', ripe ? '作物が実っているよ' : farmStatus(f), 2000);
-}
+$('#hLic').onclick = () => { Snd.pop(); $('#home').hidden = true; F.licFirst = false; showLicense(false); };
+$('#hHome').onclick = () => { Snd.pop(); shipPrompt(); };
 
 /* =================================================================== camera for planet views */
 const camC = { p: new V3(), l: new V3(), u: new V3(0, 1, 0), init: false };
@@ -1211,13 +1323,14 @@ function orbitPos() { const ce = Math.cos(orbit.el); return B.c.clone().add(new 
 function updateFarmCam(dt) {
   if (!camC.init) { camC.p.copy(camera.position); camC.l.copy(B.c); camC.u.copy(camera.up); camC.init = true; }
   let goal;
-  if (F.cam === 'spot' && F.spot) { const s = F.spot, n = s.d; let back, upv;
+  if (F.cam === 'rocket' && F.ship) { const rw = F.ship.r.getWorldPosition(new V3()), n = ROCKET_DIR.clone().applyQuaternion(FP.group.quaternion), sd = new V3().crossVectors(n, UP).normalize(); goal = { p: rw.clone().addScaledVector(n, -3).addScaledVector(sd, 26).addScaledVector(new V3().crossVectors(sd, n), 6), l: rw.clone().addScaledVector(n, 3), u: n }; }
+  else if (F.cam === 'spot' && F.spot) { const s = F.spot, n = s.d; let back, upv;
     if (s.back) { back = s.back.clone().sub(n); back.addScaledVector(n, -back.dot(n)).normalize(); upv = n.clone(); } else { back = UP.clone().addScaledVector(n, -n.y).normalize(); upv = back.clone(); }
     const ctr = surfL(n), p = ctr.clone().addScaledVector(n, s.dist * F.zoom * Math.cos(s.tilt)).addScaledVector(back, s.dist * F.zoom * Math.sin(s.tilt));
     goal = { p: FP.group.localToWorld(p), l: FP.group.localToWorld(ctr), u: upv.applyQuaternion(FP.group.quaternion) }; }
   else { if (performance.now() - lastDrag > 4000 && !F.focus && !F.brush) orbit.tAz += dt * (F.spinFast ? .35 : .05); orbit.az += (orbit.tAz - orbit.az) * Math.min(1, dt * 4); orbit.el += (orbit.tEl - orbit.el) * Math.min(1, dt * 4); orbit.dist += (orbit.tDist - orbit.dist) * Math.min(1, dt * 3);
     goal = { p: orbitPos(), l: B.c.clone(), u: UP.clone() }; }
-  const k = 1 - Math.exp(-dt * (F.cam === 'spot' ? 2.6 : 7)); { const rel = camC.p.clone().sub(B.c), grel = goal.p.clone().sub(B.c), len = lerp(rel.length(), grel.length(), k), q = new THREE.Quaternion().setFromUnitVectors(rel.clone().normalize(), grel.clone().normalize()); rel.normalize().applyQuaternion(new THREE.Quaternion().slerp(q, k)).multiplyScalar(Math.max(len, B.R + 6)); camC.p.copy(B.c).add(rel); } camC.l.lerp(goal.l, k); camC.u.lerp(goal.u, k).normalize();
+  const k = 1 - Math.exp(-dt * (F.cam === 'spot' ? 2.6 : F.cam === 'rocket' ? 4 : 7)); { const rel = camC.p.clone().sub(B.c), grel = goal.p.clone().sub(B.c), len = lerp(rel.length(), grel.length(), k), q = new THREE.Quaternion().setFromUnitVectors(rel.clone().normalize(), grel.clone().normalize()); rel.normalize().applyQuaternion(new THREE.Quaternion().slerp(q, k)).multiplyScalar(Math.max(len, B.R + 6)); camC.p.copy(B.c).add(rel); } camC.l.lerp(goal.l, k); camC.u.lerp(goal.u, k).normalize();
   camera.position.copy(camC.p); camera.up.copy(camC.u); camera.lookAt(camC.l); camera.fov += (50 - camera.fov) * Math.min(1, dt * 2); camera.updateProjectionMatrix();
 }
 
@@ -1234,7 +1347,8 @@ function brushMove(x, y) { const d = hitPlanet(x, y); if (!d) return; const L = 
 cv.addEventListener('pointermove', e => {
   if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId), dx = e.clientX - px, dy = e.clientY - py; pts.set(e.pointerId, [e.clientX, e.clientY]); if (downAt) downAt.moved += Math.abs(dx) + Math.abs(dy);
   if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) { if (F.cam === 'spot') F.zoom = clamp(F.zoom * pinch0 / d, .6, 1.6); else orbit.tDist = clamp(orbit.tDist * pinch0 / d, 48, 260); } pinch0 = d; return; }
-  if (state === 'ride' || state === 'arReady' || state === 'pick' || state === 'world') { yaw = clamp(yaw - dx * .004, -2.4, 2.4); pitch = clamp(pitch - dy * .004, -1.1, 1.1); lastDrag = performance.now(); }
+  if (state === 'ride' || state === 'arReady' || state === 'launch') { yaw = clamp(yaw - dx * .004, -2.4, 2.4); pitch = clamp(pitch - dy * .004, -1.1, 1.1); lastDrag = performance.now(); }
+  if (state === 'room' && R) { R.yaw = clamp(R.yaw - dx * .004, -1.6, 1.6); R.pitch = clamp(R.pitch - dy * .003, -.6, .6); lastDrag = performance.now(); }
   if (state === 'farm') { if (F.drag) { F.idle = 0; brushMove(e.clientX, e.clientY); return; } if (F.cam === 'orbit') { orbit.tAz -= dx * .006; orbit.tEl = clamp(orbit.tEl + dy * .005, -1.3, 1.3); lastDrag = performance.now(); F.focus = null; } }
 });
 const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (downAt && downAt.moved < 10 && performance.now() - downAt.t < 450) tap(e.clientX, e.clientY); if (!pts.size) { downAt = null; F.drag = false; F.last = null; } };
@@ -1245,23 +1359,152 @@ function tap(x, y) {
   if (state === 'farm' && F.phase === 'sign' && !ui.sheet.hidden) { const d = hitPlanet(x, y); if (d && d.dot(PLAZA_SIGN) > Math.cos(4 / B.R)) { sheet(null); raiseSign(); } }
 }
 
-/* =================================================================== the ride */
-let broke = false, tunDone = false, arMode = false;
-const camImg = $('#camImg'); let viewEl = camImg;
+/* =================================================================== your house (where every ride starts and every delivery ends) */
+const GY = groundY(0, 2), HX = 8, HZ0 = -8, HZ1 = 14, HH = 10, HOLE_Y = 3.2, HOLE_R = 3.4;
+const HOUSE = new THREE.Group(); scene.add(HOUSE); const ROOM = { spin: [], slots: [], items: {}, tv: null, clock: null };
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
+function buildHouse() {
+  const cz = (HZ0 + HZ1) / 2, L = HZ1 - HZ0, r = rng(31);
+  const wA = tileTex(5, POP, '#5a2a8a', 4); wA.repeat.set(L / 5, HH / 5);
+  const wB = tileTex(9, ['#ffe14d', '#ff7ad0', '#5fd0ff', '#9be15d', '#ffffff'], '#ff4fa8', 4); wB.repeat.set(L / 5, HH / 5);
+  const wBack = tileTex(13, POP, '#1a6a8a', 5); wBack.repeat.set(16 / 6, HH / 6);
+  const floorT = canvasTex(256, 256, (g, w) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? '#fff3e0' : '#ff7ad0'; g.fillRect(i * 32, j * 32, 32, 32); } }); floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(4, 5.5);
+  const ceilT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#20104a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { g.fillStyle = POP[i % POP.length]; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 4, 0, TAU); g.fill(); } });
+  const bm = t => new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, toneMapped: false }), inv = new THREE.MeshBasicMaterial({ visible: false });
+  const room = new THREE.Mesh(new THREE.BoxGeometry(2 * HX, HH, L), [bm(wB), bm(wA), bm(ceilT), bm(floorT), bm(wBack), inv]); room.position.set(0, GY + HH / 2, cz); HOUSE.add(room);
+  // front wall with the round exit
+  const sh = new THREE.Shape(); sh.moveTo(-HX, 0); sh.lineTo(HX, 0); sh.lineTo(HX, HH); sh.lineTo(-HX, HH); sh.closePath(); const hole = new THREE.Path(); hole.absarc(0, HOLE_Y, HOLE_R, 0, TAU, true); sh.holes.push(hole);
+  const fg = new THREE.ShapeGeometry(sh, 48), fT = tileTex(17, POP, '#2a5ad0', 4); fT.repeat.set(.25, .25);
+  const fIn = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ map: fT, toneMapped: false })); fIn.position.set(0, GY, HZ0 + .02); HOUSE.add(fIn);
+  const eT = tileTex(23, ['#ffffff', '#ffe14d', '#9be15d', '#5fd0ff', '#c9a0ff'], '#ff9ad0', 3), eTs = eT.clone(); eTs.needsUpdate = true; eTs.repeat.set(.2, .2); eT.repeat.set(3, 2);
+  const fOut = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ map: eTs, roughness: .6 })); fOut.position.set(0, GY, HZ0 - .32); fOut.rotation.y = Math.PI; HOUSE.add(fOut);
+  const em = new THREE.MeshStandardMaterial({ map: eT, roughness: .6 }), outer = new THREE.Mesh(new THREE.BoxGeometry(2 * HX + .6, HH + .3, L + .6), [em, em, em, inv, em, inv]); outer.position.set(0, GY + (HH + .3) / 2, cz); HOUSE.add(outer);
+  const tri = new THREE.Shape(); tri.moveTo(-HX - 1.4, 0); tri.lineTo(HX + 1.4, 0); tri.lineTo(0, 6); tri.closePath(); const roofT = tileTex(29, ['#ffe14d', '#ffffff', '#5fd0ff'], '#ff4fa8', 3); roofT.repeat.set(.15, .15);
+  const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: L + 2.4, bevelEnabled: false }), new THREE.MeshStandardMaterial({ map: roofT, roughness: .5 })); roof.position.set(0, GY + HH + .3, HZ0 - 1.2); HOUSE.add(roof);
+  const chim = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 4, 16), new THREE.MeshStandardMaterial({ map: floorT, roughness: .5 })); chim.position.set(4.6, GY + HH + 4, 9); HOUSE.add(chim);
+  const bigBerry = CROP.strawberry(); bigBerry.scale.setScalar(4.2); bigBerry.position.set(4.6, GY + HH + 6, 9); HOUSE.add(bigBerry); ROOM.spin.push([bigBerry, .4]);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(HOLE_R + .05, .38, 12, 56), new THREE.MeshBasicMaterial({ color: LC('#ff4fa8'), toneMapped: false })); ring.position.set(0, GY + HOLE_Y, HZ0 - .15); HOUSE.add(ring);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 1.7), new THREE.MeshBasicMaterial({ map: canvasTex(900, 170, (g, w, h) => { g.fillStyle = '#ffe14d'; g.beginPath(); g.roundRect ? g.roundRect(4, 4, w - 8, h - 8, 40) : g.rect(4, 4, w - 8, h - 8); g.fill(); g.fillStyle = '#3a1a4a'; g.textAlign = 'center'; g.font = '400 30px "Orbitron",sans-serif'; g.fillText('PLANET FARM EXPRESS', w / 2, 58); g.font = '900 64px "Zen Maru Gothic",sans-serif'; g.fillText('→ うちゅう ゆき', w / 2, 140); }), transparent: true, toneMapped: false }));
+  sign.position.set(0, GY + 8.3, HZ0 + .06); HOUSE.add(sign);
+  // the station the coaster leaves from
+  const plat = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1, L - .2), new THREE.MeshStandardMaterial({ map: floorT, roughness: .5 })); plat.position.set(0, GY + .45, cz); HOUSE.add(plat);
+  // the shelf where deliveries from your planet are kept
+  const wood = mat('#ffffff', { roughness: .4 }), pink = mat('#ff4fa8', { roughness: .4 });
+  for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.5, .14, 15.9), k % 2 ? pink : wood); b.position.set(-7.2, GY + 1 + k * 2.05, 4); HOUSE.add(b); }
+  for (let j = 0; j <= 6; j++) { const d = new THREE.Mesh(new THREE.BoxGeometry(1.5, 6.15, .14), wood); d.position.set(-7.2, GY + 4.08, 11.95 - j * 2.65); HOUSE.add(d); }
+  for (let k = 0; k < 3; k++) for (let j = 0; j < 6; j++) ROOM.slots.push(new V3(-7.15, GY + 1.07 + k * 2.05, 11.95 - (j + .5) * 2.65));
+  const shelfSign = new THREE.Mesh(new THREE.PlaneGeometry(7, 1.2), new THREE.MeshBasicMaterial({ map: canvasTex(700, 120, (g, w, h) => { g.fillStyle = '#ff4fa8'; g.beginPath(); g.roundRect ? g.roundRect(3, 3, w - 6, h - 6, 30) : g.rect(3, 3, w - 6, h - 6); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '900 64px "Zen Maru Gothic",sans-serif'; g.fillText('うちゅう農園ずかん', w / 2, 84); }), transparent: true, toneMapped: false }));
+  shelfSign.position.set(-7.95 + .02, GY + 8.4, 4); shelfSign.rotation.y = Math.PI / 2; HOUSE.add(shelfSign);
+  // a table for the delivery crates
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, .25, 32), new THREE.MeshStandardMaterial({ map: floorT, roughness: .4 })); top.position.set(4, GY + 1.6, 8); HOUSE.add(top);
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(.25, .5, 1.5, 12), pink); leg.position.set(4, GY + .75, 8); HOUSE.add(leg);
+  // posters of planets, a TV with static, a clock that runs too fast, things hanging from the ceiling
+  ['rice', 'fruit', 'corn', 'crystal'].forEach((k, i) => { if (!IMG[k]) return; const t = new THREE.Texture(IMG[k]); t.encoding = THREE.sRGBEncoding; t.needsUpdate = true; const fr = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), mat(POP[i * 2], { roughness: .5 })); fr.position.set(7.97, GY + 5.6, 11 - i * 4.7); fr.rotation.y = -Math.PI / 2; HOUSE.add(fr);
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 3.1), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false })); pic.position.set(7.93, GY + 5.6, 11 - i * 4.7); pic.rotation.y = -Math.PI / 2; HOUSE.add(pic); });
+  const tvc = document.createElement('canvas'); tvc.width = 128; tvc.height = 80; const tvt = new THREE.CanvasTexture(tvc); ROOM.tv = { c: tvc, g: tvc.getContext('2d'), t: tvt, acc: 0 };
+  const tv = new THREE.Group(), tvb = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2, .6), mat('#ffe14d', { roughness: .3 })); tv.add(tvb); const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.5), new THREE.MeshBasicMaterial({ map: tvt, toneMapped: false })); scr.position.z = .31; tv.add(scr);
+  for (const x of [-.6, .6]) { const an = new THREE.Mesh(CG.cyl, mat('#2a2f3a')); an.scale.set(.04, 1.2, .04); an.position.set(x * .5, 1.4, 0); an.rotation.z = x; tv.add(an); } tv.position.set(5.4, GY + 2.7, 13.2); tv.rotation.y = Math.PI; HOUSE.add(tv);
+  const clk = new THREE.Group(), face = new THREE.Mesh(new THREE.CircleGeometry(1.5, 40), mat('#fff3e0')); clk.add(face); const rim = new THREE.Mesh(new THREE.TorusGeometry(1.5, .14, 8, 40), mat('#5fd0ff')); clk.add(rim);
+  const hands = [new THREE.Mesh(new THREE.BoxGeometry(.12, 1.2, .05), mat('#3a1a4a')), new THREE.Mesh(new THREE.BoxGeometry(.08, 1.4, .05), mat('#ff4fa8'))]; hands.forEach(hd => { hd.geometry.translate(0, .55, .04); clk.add(hd); }); ROOM.clock = hands;
+  clk.position.set(-3.5, GY + 6.6, HZ1 - .05); clk.rotation.y = Math.PI; HOUSE.add(clk);
+  const shapes = [new THREE.SphereGeometry(.7, 20, 14), new THREE.TorusGeometry(.6, .22, 12, 28), new THREE.ConeGeometry(.6, 1.3, 5), new THREE.IcosahedronGeometry(.75, 0), new THREE.TorusKnotGeometry(.45, .14, 64, 8)];
+  for (let i = 0; i < 16; i++) { const x = (r() < .5 ? -1 : 1) * (2.6 + r() * 3.6), y = GY + 5.6 + r() * 3.4, z = -6 + r() * 19; const m = new THREE.Mesh(shapes[i % shapes.length], new THREE.MeshStandardMaterial({ color: LC(POP[i % POP.length]), roughness: .25, emissive: LC(POP[(i + 3) % POP.length]), emissiveIntensity: .25 }));
+    m.position.set(x, y, z); m.scale.setScalar(.8 + r() * .9); HOUSE.add(m); ROOM.spin.push([m, .3 + r()]); const str = new THREE.Mesh(CG.cyl, mat('#ffffff')); const len = GY + HH - y; str.scale.set(.02, len, .02); str.position.set(x, y + len / 2, z); HOUSE.add(str); }
+  const bits = [], col = [], bg = new THREE.SphereGeometry(1, 12, 8);
+  for (let k = 0; k < 90; k++) { const side = k % 3, s = .25 + r() * .5; let p; if (side === 0) p = [7.9, GY + 1 + r() * 8, HZ0 + r() * L]; else if (side === 1) p = [-HX + 1 + r() * 14, GY + HH - .05, HZ0 + r() * L]; else p = [-HX + r() * 2 * HX, GY + .5 + r() * 9, HZ1 - .05];
+    if (side === 0 && p[1] > GY + 3.4 && p[1] < GY + 7.8) p[1] = GY + 8.6 + r(); dummy.position.set(...p); dummy.scale.setScalar(s); dummy.quaternion.identity(); dummy.updateMatrix(); bits.push(dummy.matrix.clone()); col.push(POP[Math.floor(r() * POP.length)]); }
+  const im = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ roughness: .2, emissive: LC('#401060'), emissiveIntensity: .35 }), bits.length); bits.forEach((mm, i) => { im.setMatrixAt(i, mm); im.setColorAt(i, LC(col[i])); }); HOUSE.add(im);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), mat('#5fd0ff', { roughness: .9 })); rug.rotation.x = -Math.PI / 2; rug.position.set(4, GY + .02, 8); HOUSE.add(rug);
+}
+function labelSprite(text) { const t = canvasTex(256, 64, (g, w, h) => { g.fillStyle = 'rgba(20,10,40,.75)'; g.beginPath(); g.roundRect ? g.roundRect(2, 2, w - 4, h - 4, 26) : g.rect(2, 2, w - 4, h - 4); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '900 30px "Zen Maru Gothic",sans-serif'; g.fillText(text, w / 2, 43); });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false })); s.scale.set(2.2, .55, 1); return s; }
+function refreshShelf(hideKeys = []) {
+  Object.values(ROOM.items).forEach(o => { HOUSE.remove(o.g); }); ROOM.items = {};
+  Object.entries(S.home.items).filter(([k]) => ensureCrop(k)).slice(-ROOM.slots.length).forEach(([k, n], i) => { const g = new THREE.Group(), m = new THREE.Mesh(plantGeo(k), matOf(k)), bb = new THREE.Box3().setFromObject(m), sc = 1.35 / Math.max(.4, bb.max.y);
+    m.scale.setScalar(sc); m.rotation.y = Math.PI / 2; g.add(m); const lb = labelSprite(`${CROPS[k].n} ×${n}`); lb.position.set(.55, 1.65, 0); g.add(lb); g.position.copy(ROOM.slots[i]); HOUSE.add(g); g.visible = !hideKeys.includes(k); ROOM.items[k] = { g, m, slot: ROOM.slots[i] }; });
+}
+function tickRoomDeco(dt) {
+  ROOM.spin.forEach(([m, s]) => { m.rotation.y += dt * s; m.rotation.x = Math.sin(elapsed * s) * .2; });
+  if (ROOM.clock) { ROOM.clock[0].rotation.z -= dt * .8; ROOM.clock[1].rotation.z -= dt * 6; }
+  const tv = ROOM.tv; if (tv && (tv.acc += dt) > .08) { tv.acc = 0; const g = tv.g, w = 128, h = 80; const id = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const v = Math.random() * 255; id.data.set([v, v * .7 + 60, 255 - v * .5, 255], i * 4); } g.putImageData(id, 0, 0); g.fillStyle = '#ff4fa8'; g.font = '900 18px sans-serif'; g.fillText('ON AIR', 6, 22); tv.t.needsUpdate = true; }
+}
+
+/* =================================================================== homecoming: the rocket lands by the house, the crops go on the shelf */
+const LAND = new V3(14, GY, -20); let E = null, R = null;
+function homecoming() {
+  state = 'earth'; $('#ui').hidden = true; FP.group.visible = false; WORLD.visible = false; F.ship = null; F.cam = 'orbit'; trackGroup.visible = true; car.visible = true; s = S_START; placeRig(S_START); setWorld(true);
+  const f = farmOfP(); E = { t: 0, r: buildRocket(f.face), stage: 0 }; E.r.position.copy(LAND).add(new V3(0, 170, 0)); E.r.userData.flame.material.opacity = 1; scene.add(E.r);
+  camera.up.set(0, 1, 0); camera.position.set(-20, 6, -50); camera.fov = 55; camera.updateProjectionMatrix(); caption('EARTH', 'ただいま、地球。', 2600); Snd.whoosh();
+  const cargo = F.shipCargo || {}; E.cargo = cargo; E.newKeys = Object.keys(cargo).filter(k => !S.home.items[k]); Object.entries(cargo).forEach(([k, n]) => S.home.items[k] = (S.home.items[k] || 0) + n); S.home.ships++; f.cargo = {}; f.season = (f.season || 1) + 1; save();
+}
+function tickEarth(dt) {
+  E.t += dt; const k = clamp(E.t / 3.4, 0, 1), p = LAND.clone().add(new V3(0, 170 * Math.pow(1 - k, 2.3), 0)); E.r.position.copy(p);
+  if (k < 1 && Math.random() < .5) burst(p.clone().add(new V3(0, -.5, 0)), Math.random() < .5 ? '#ffb36a' : '#ffffff', 5, 3);
+  const look = p.clone().lerp(new V3(4, 4, -6), .35 + .3 * k); camera.lookAt(look);
+  if (k >= 1 && E.stage === 0) { E.stage = 1; Snd.boom(); for (let i = 0; i < 3; i++) burst(LAND.clone().add(new V3((Math.random() - .5) * 4, .5, (Math.random() - .5) * 4)), '#ffffff', 30, 7); E.r.userData.flame.material.opacity = 0; }
+  if (E.t > 4.8 && E.stage === 1) { E.stage = 2; flash(1, 900); setTimeout(enterRoom, 250); }
+}
+function enterRoom() {
+  state = 'room'; R = { t: 0, yaw: 0, pitch: 0, fly: [] }; const cargo = E.cargo, keys = Object.keys(cargo).filter(k => ensureCrop(k)); refreshShelf(keys); E.r.visible = false;
+  camera.position.set(3.6, GY + 3.6, 12.8); camera.fov = 62; camera.updateProjectionMatrix();
+  keys.forEach((k, i) => { const it = ROOM.items[k]; if (!it) return; const crate = crateMesh(k); crate.position.set(4 + Math.cos(i * 1.7) * .9, GY + 1.75, 8 + Math.sin(i * 1.7) * .9); HOUSE.add(crate); crate.scale.setScalar(.001);
+    R.fly.push({ k, crate, it, t: -1 - i * .45 }); });
+  stamp('おかえり！', keys.length ? 'あなたの惑星から、作物がとどいた' : 'あなたの家に帰ってきた', 2400); Snd.fanfare();
+  setTimeout(showReport, 2600 + keys.length * 450);
+}
+function tickRoom(dt) {
+  R.t += dt; const target = R.t < 2.6 ? new V3(4, GY + 1.8, 8) : new V3(-7, GY + 3.6, 5); R.look = (R.look || target.clone()).lerp(target, Math.min(1, dt * 1.4));
+  camera.up.set(0, 1, 0); camera.lookAt(R.look); camera.rotateY(R.yaw); camera.rotateX(R.pitch); if (performance.now() - lastDrag > 2500) { R.yaw *= Math.pow(.4, dt); R.pitch *= Math.pow(.4, dt); }
+  R.fly.forEach(f => { f.t += dt; if (f.t < 0) { f.crate.scale.setScalar(Math.max(.001, elastic(clamp(f.t + 1, 0, 1)))); return; }
+    if (!f.m) { f.m = f.it.m.clone(); f.m.scale.copy(f.it.m.scale); HOUSE.add(f.m); f.from = f.crate.position.clone().add(new V3(0, .8, 0)); f.to = f.it.slot.clone(); HOUSE.remove(f.crate); burst(f.from.clone(), '#ffe14d', 16, 4); Snd.tone(700, .08, 'triangle', .2); }
+    const k = clamp(f.t / 1.1, 0, 1); if (f.m.parent) { f.m.position.copy(f.from).lerp(f.to, ease(k)).add(new V3(0, Math.sin(k * Math.PI) * 3, 0)); f.m.rotation.y += dt * 6; }
+    if (k >= 1 && f.m.parent) { HOUSE.remove(f.m); f.it.g.visible = true; burst(f.to.clone().add(new V3(0, .8, 0)), '#ffffff', 12, 3); Snd.tone(1100, .1, 'triangle', .2); } });
+}
+function showReport() {
+  const cargo = E ? E.cargo : {}, keys = Object.keys(cargo).filter(k => ensureCrop(k)), owned = Object.keys(S.home.items).filter(k => !k.includes('+')).length, mixes = Object.keys(S.home.items).filter(k => k.includes('+')).length, total = keys.reduce((a, k) => a + cargo[k], 0);
+  $('#repList').innerHTML = keys.length ? keys.map(k => `<div><img src="${thumbOf(k)}" alt="">${E.newKeys.includes(k) ? '<em>NEW</em>' : ''}<b>${CROPS[k].n}</b><span>×${cargo[k]}</span></div>`).join('') : '<p>今回は、おとどけものはなし。惑星の作物が実ったら、また出荷しよう。</p>';
+  $('#repSum').innerHTML = `${total ? `今回とどいた作物：<b>${total}個</b><br>` : ''}うちゅう農園ずかん：<b>${owned} / ${BASE_CROPS.length}種</b>${mixes ? `＋ミックス <b>${mixes}種</b>` : ''}<br>家にとどいた回数：${S.home.ships}回`;
+  $('#repNext').textContent = S.farm && (S.farm.areas || []).some(a => a && a.crop) ? `惑星の畑は、いまも育っている。${farmStatus(S.farm)}` : 'つぎは、ちがう作物やミックスに挑戦してみよう。惑星の畑が、あなたを待っているよ。';
+  $('#rep').classList.add('on'); Snd.fanfare();
+}
+$('#repGo').onclick = () => { $('#rep').classList.remove('on'); $('#roomBtns').hidden = true; readyRide(); };
+$('#repLook').onclick = () => { $('#rep').classList.remove('on'); $('#roomBtns').hidden = false; };
+$('#rbGo').onclick = () => { $('#roomBtns').hidden = true; readyRide(); };
+$('#rbRep').onclick = () => { $('#roomBtns').hidden = true; showReport(); };
+
+/* =================================================================== the ride: house -> up -> off the rails -> your planet */
+let tunDone = false;
 function setWorld(on) { sky.visible = on; earth.visible = on; earthScene.visible = on; }
 function readyRide() {
-  $('#title').classList.remove('in'); $('#title').classList.add('off'); setTimeout(() => $('#title').hidden = true, 800);
-  state = 'arReady'; s = S_START; vel = 0; yaw = 0; pitch = 0; arMode = true; viewEl.classList.add('act'); document.body.classList.add('ar'); setWorld(false);
-  const vt = new THREE.Texture(camImg); vt.encoding = THREE.sRGBEncoding; vt.needsUpdate = true; const a = camImg.naturalWidth / camImg.naturalHeight || 1.5;
-  if (a > 1) { vt.repeat.set(1 / a, 1); vt.offset.set((1 - 1 / a) / 2, 0); } else { vt.repeat.set(1, a); vt.offset.set(0, (1 - a) / 2); }
-  camPatch.material.map = vt; camPatch.material.color.set(0xffffff); camPatch.material.needsUpdate = true;
+  if (!$('#title').hidden) { $('#title').classList.remove('in'); $('#title').classList.add('off'); setTimeout(() => $('#title').hidden = true, 800); }
+  state = 'arReady'; s = S_START; vel = 0; yaw = 0; pitch = 0; tunDone = false; atmosDone = false; setWorld(true); WORLD.visible = false; if (FP) FP.group.visible = false; trackGroup.visible = true; car.visible = true; $('#ui').hidden = true; F.phase = null;
+  pop(S.home.ships ? 'いってきます！' : 'あなたの家から、出発！', 1400);
   let n = 3; const tick = () => { if (n > 0) { pop(String(n), 700); Snd.tone(440, .15, 'triangle', .3); n--; setTimeout(tick, 800); } else { pop('GO！', 800); Snd.tone(880, .3, 'triangle', .35); startRide(); } };
-  setTimeout(tick, 900);
+  setTimeout(tick, 1700);
 }
 $('#go').onclick = () => { Snd.init(); readyRide(); };
 function startRide() { $('#ride').hidden = false; state = 'ride'; s = S_START; vel = 0; $('#alt').classList.add('on'); const h = $('#rideHint'); h.textContent = 'ドラッグでまわりを見わたせます'; h.style.opacity = 1; setTimeout(() => h.style.opacity = 0, 5000); }
-function breakout() { if (broke) return; broke = true; document.body.classList.add('away'); flash(.75, 1000); setWorld(true); Snd.whoosh(); }
-$('#skip').onclick = e => { e.stopPropagation(); if (state !== 'ride') return; breakout(); tunDone = true; startWorld(); };
+$('#skip').onclick = e => { e.stopPropagation(); if (state !== 'ride') return; s = TOTAL - 1; };
+function startLaunch() {
+  state = 'launch'; tunDone = true; const end = frameAt(TOTAL), d = new V3(-.35, .12, .93).normalize(); orbit.az = orbit.tAz = Math.atan2(d.x, d.z); orbit.el = orbit.tEl = Math.asin(d.y); orbit.dist = orbit.tDist = fitDist() * 1.05;
+  const pts = [end.p.clone(), end.p.clone().addScaledVector(end.t, 70), LAUNCH_PTS[2], LAUNCH_PTS[3], orbitPos()]; F.L = { t: 0, curve: new THREE.CatmullRomCurve3(pts, false, 'centripetal') };
+  WORLD.visible = true; FP.group.visible = true; flash(1, 1500); Snd.whoosh(); Snd.boom(); shake = .8; $('#alt').classList.remove('on'); $('#ride').hidden = true;
+  setTimeout(() => caption('WELCOME TO THE FARM GALAXY', 'たくさんの人が、自分の惑星で農業をしている。', 3800), 800);
+}
+function tickLaunch(dt) {
+  const L = F.L; L.t = Math.min(1, L.t + dt / 7.5); const k = .5 - .5 * Math.cos(L.t * Math.PI), p = L.curve.getPointAt(k), tg = L.curve.getTangentAt(Math.min(.999, k)), u = UP.clone().addScaledVector(tg, -UP.dot(tg)).normalize();
+  rig.position.copy(p); rig.quaternion.setFromRotationMatrix(lookM.makeBasis(new V3().crossVectors(u, tg), u, tg)); eye.position.set(0, 1.95, -.35); eye.getWorldPosition(camera.position);
+  camera.quaternion.copy(rig.quaternion); camera.rotateY(Math.PI + yaw); camera.rotateX(pitch);
+  const lq = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(camera.position, B.c, UP)); camera.quaternion.slerp(lq, smooth(.55, .95, L.t));
+  if (shake > 0) { camera.position.add(tmpV.set(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(shake * .4)); shake = Math.max(0, shake - dt); }
+  const fov = 50 + Math.sin(L.t * Math.PI) * 32; camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix();
+  updStreaks(dt, 40 + Math.sin(L.t * Math.PI) * 200, 1); car.visible = L.t < .92; if (performance.now() - lastDrag > 1500) { yaw *= Math.pow(.2, dt); pitch *= Math.pow(.2, dt); }
+  if (L.t >= 1) { car.visible = false; streaks.material.opacity = 0; arriveFarm(); }
+}
+function goFarmNow() {
+  Snd.init(); Snd.whoosh(); $('#title').classList.add('off'); setTimeout(() => $('#title').hidden = true, 800); setWorld(true); WORLD.visible = true; FP.group.visible = true; trackGroup.visible = false; car.visible = false;
+  const d = new V3(-.35, .12, .93).normalize(); orbit.az = orbit.tAz = Math.atan2(d.x, d.z); orbit.el = orbit.tEl = Math.asin(d.y); orbit.dist = 300; orbit.tDist = fitDist() * 1.05; camera.position.copy(orbitPos()); camera.up.set(0, 1, 0); camera.lookAt(B.c); arriveFarm();
+}
 
 /* =================================================================== per-frame */
 const tmpV = new V3(), lookM = new THREE.Matrix4();
@@ -1271,21 +1514,20 @@ function update(dt) {
   const cl = earth.getObjectByName('clouds'); if (cl) cl.rotation.y += dt * .004;
   if (state === 'title') document.querySelectorAll('#tp canvas').forEach(c => { const k = c.dataset.k; if (SPIN[k]) drawSpin(c.getContext('2d'), SPIN[k], elapsed, k); });
   fill.intensity += ((WORLD.visible || state === 'farm' ? 1.1 : 0) - fill.intensity) * Math.min(1, dt * 2);
-  if (WORLD.visible) { tickWorld(); CANDS.forEach(P => { if (P.fade) { P.fade = Math.max(0, P.fade - dt * .8); P.group.scale.setScalar(Math.max(.001, P.fade)); if (!P.fade) P.group.visible = false; } else P.group.rotation.y += dt * .06; }); ownWorld.forEach(o => o.P.group.rotation.y += dt * .05); }
+  if (WORLD.visible) tickWorld(dt);
+  const nearHouse = state === 'arReady' || state === 'room' || state === 'earth' || (state === 'ride' && s < 300); HOUSE.visible = state !== 'farm' && state !== 'launch'; if (nearHouse) tickRoomDeco(dt);
 
   if (state === 'ride') {
     const vt = vTarget(s); vel += (vt - vel) * Math.min(1, dt * (vt > vel ? 1.2 : 2.2)); if (vel < .4 && s < TOTAL - 2) vel = Math.max(vel, .4);
     s = Math.min(TOTAL - .01, s + vel * dt);
     if (s > S_LIFT0 && s < S_LIFT1) { clackAcc += vel * dt; if (clackAcc > 1.2) { clackAcc = 0; Snd.clack(); } }
-    if (!atmosDone && s > S_ATMOS) { atmosDone = true; flash(.6, 900); shake = 1; caption('KÁRMÁN LINE ─ 100 km', '大気圏を突破。ここから先は宇宙。'); Snd.boom(); }
-    if (!broke && s > S_BREAK) breakout();
-    if (!tunDone && s > S_TUN1) { tunDone = true; shake = .6; startWorld(); }
-    if (state === 'ride') $('#altV').textContent = (Math.max(0, camera.position.y) * 100 / 330).toFixed(1) + ' km';
+    if (!atmosDone && s > S_ATMOS) { atmosDone = true; flash(.5, 900); caption('KÁRMÁN LINE ─ 100 km', '大気圏を突破。ここから先は宇宙。'); Snd.boom(); }
+    $('#altV').textContent = (Math.max(0, camera.position.y) * 100 / 330).toFixed(1) + ' km';
+    if (!tunDone && s >= TOTAL - .8) startLaunch();
   }
   for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.t += dt; const p = b.pts.geometry.attributes.position; for (let k = 0; k < b.v.length; k++) { p.setXYZ(k, p.getX(k) + b.v[k].x * dt, p.getY(k) + b.v[k].y * dt, p.getZ(k) + b.v[k].z * dt); b.v[k].multiplyScalar(Math.pow(.25, dt)); } p.needsUpdate = true; b.pts.material.opacity = 1 - b.t; if (b.t > 1) { scene.remove(b.pts); bursts.splice(i, 1); } }
 
   const alt = camera.position.distanceTo(EARTH_C) - EARTH_R, space = state === 'title' ? 1 : smooth(160, 430, alt);
-  if (tunnelGlow) tunnelGlow.scale.setScalar(70 + Math.sin(elapsed * 5) * 8);
   skyMat.uniforms.uSpace.value = space; skyMat.uniforms.uUp.value.copy(camera.position).sub(EARTH_C).normalize(); skyMat.uniforms.uDip.value = Math.sqrt(Math.max(0, 1 - (EARTH_R / (EARTH_R + Math.max(0, alt))) ** 2));
   if (earthHalo) { earthHalo.material.uniforms.uO.value = smooth(160, 420, alt); earthHalo.visible = alt > 140; }
   if (earthMat) earthMat.uniforms.uTime.value = elapsed;
@@ -1293,42 +1535,32 @@ function update(dt) {
   if (cl) cl.visible = alt > 220;
   hemi.intensity = lerp(1.0, .42, space); hemi.color.copy(LC('#eaf3ff')).lerp(LC('#a9bce0'), space); sky.position.copy(camera.position);
 
+  if (state === 'title' || state === 'loading') { placeRig(S_START); const a = elapsed * .05 + .4; camera.position.set(Math.sin(a) * 230, 816, -1300 + Math.cos(a) * 230); camera.lookAt(0, 760, -1300); return; }
+  if (state === 'launch') { tickLaunch(dt); $('#fx').style.opacity = 0; return; }
+  if (state === 'earth') { placeRig(S_START); tickEarth(dt); streaks.material.opacity = 0; return; }
+  if (state === 'room') { placeRig(S_START); tickRoom(dt); streaks.material.opacity = 0; return; }
   const f = placeRig(s);
-  if (state === 'title' || state === 'loading') { const a = elapsed * .05 + .4; camera.position.set(Math.sin(a) * 230, 816, -1300 + Math.cos(a) * 230); camera.lookAt(0, 760, -1300); return; }
   if (state === 'ride' || state === 'arReady') {
-    let wantYaw = 0, wantPitch = 0; if (performance.now() - lastDrag > 1800) { yaw += (wantYaw - yaw) * Math.min(1, dt * 1.2); pitch += (wantPitch - pitch) * Math.min(1, dt * 1.2); }
-    const bob = smooth(330, 600, f.p.y) * (1 - smooth(TOTAL - 400, TOTAL - 150, s)); eye.position.set(Math.sin(elapsed * .9) * .15 * bob, 1.95 + Math.sin(elapsed * 1.3) * .2 * bob, -.35);
+    if (performance.now() - lastDrag > 1800) { yaw += (0 - yaw) * Math.min(1, dt * 1.2); pitch += (0 - pitch) * Math.min(1, dt * 1.2); }
+    const bob = smooth(330, 600, f.p.y); eye.position.set(Math.sin(elapsed * .9) * .15 * bob, 1.95 + Math.sin(elapsed * 1.3) * .2 * bob, -.35);
     eye.getWorldPosition(camera.position); camera.quaternion.copy(rig.quaternion); camera.rotateY(Math.PI + yaw); camera.rotateX(pitch); camera.rotateZ(Math.sin(elapsed * .7) * .04 * bob);
-    if (arMode && !broke) { const fw = camera.getWorldDirection(tmpV), pa = Math.asin(clamp(fw.y, -1, 1)), ya = Math.atan2(fw.x, -fw.z), vf = camera.fov * Math.PI / 180, hy = clamp(camera.position.y / 64, 0, 1), sc = 1 - hy * .45;
-      viewEl.style.transform = `translate(${(-ya / (vf * camera.aspect) * 100).toFixed(2)}vw, ${Math.min(pa / vf * 100, 34 + hy * 20).toFixed(2)}vh) scale(${sc.toFixed(3)})`; viewEl.style.borderRadius = (hy * 50).toFixed(1) + '%'; }
     if (shake > 0) { camera.position.add(tmpV.set(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(shake * .35)); shake = Math.max(0, shake - dt * 1.5); }
     const fov = 70 + clamp((vel - 45) * .32, -4, 28); camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix();
     $('#fx').style.opacity = clamp((vel - 70) / 60, 0, .9); updStreaks(dt, vel, space); return;
   }
-  if (state === 'world' || state === 'pick') {   // the farm galaxy opens up
-    if (state === 'world') F.w.t = Math.min(1, F.w.t + dt / 5); const k = state === 'world' ? ease(F.w.t) : 1, cen = OFFER[0].clone().add(OFFER[1]).add(OFFER[2]).multiplyScalar(1 / 3);
-    camera.position.copy(F.w.from).lerp(WV, k); const tgt = F.w.fromL.clone().lerp(F.look || cen, k); camera.up.set(0, 1, 0); camera.lookAt(tgt); camera.rotateY(-yaw * .5); camera.rotateX(pitch * .5);
-    if (performance.now() - lastDrag > 2500) { yaw *= Math.pow(.3, dt); pitch *= Math.pow(.3, dt); }
-    const portrait = camera.aspect < 1; camera.fov += ((portrait ? 64 : 50) - camera.fov) * Math.min(1, dt * 2); camera.updateProjectionMatrix(); updStreaks(dt, lerp(120, 0, k), 1); $('#fx').style.opacity = 0;
-    if (state === 'pick') { CANDS.forEach(P => { if (!P.pin) return; const sp = screenOf(P.group.position.clone().add(new V3(0, B.R + 6, 0))); P.pin.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px) translate(-50%,-100%)`; });
-      [...OTHERS.filter(o => o.el), ...ownWorld.filter(o => o.el)].forEach(o => { const sp = screenOf(o.pos || o.P.group.position), on = sp.front && sp.x > -50 && sp.x < innerWidth + 50; o.el.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px) translate(-50%,-50%)`; o.el.style.opacity = on ? '' : 0; }); }
-    return;
-  }
   streaks.material.opacity = 0; $('#fx').style.opacity = 0;
-  if (state === 'toPlanet') { F.fly.t = Math.min(1, F.fly.t + dt / 3.6); const k = ease(F.fly.t), to = orbitPos(); camera.position.copy(F.fly.p).lerp(to, k); const lq = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(to, B.c, UP)); camera.quaternion.copy(F.fly.q).slerp(lq, k); camera.fov += (50 - camera.fov) * Math.min(1, dt * 2); camera.updateProjectionMatrix();
-    if (F.fly.t >= 1) { state = 'farm'; camC.init = false; caption('ARRIVAL', `${PTYPES[FP.type].n} No.${FP.no} に到着。ここが、あなたの農場になる。`, 3600); setTimeout(() => { const f = farmOfP(); if (f && f.stage === 'face' && !F.phase) phaseFace(); }, 1500); } return; }
   if (state === 'farm' && FP) {
-    updateFarmCam(dt); if (F.ff) tickFF(dt); updatePlants(FP, dt); tickMe(dt); tickFlyers(dt); tickHand(dt);
+    updateFarmCam(dt); if (F.ff) tickFF(dt); updatePlants(FP, dt); tickMe(dt); tickFlyers(dt); tickHand(dt); tickShip(dt);
     if (F.phase === 'sign' && F.ring) F.ring.material.opacity = .5 + Math.sin(elapsed * 5) * .4;
     if (ui.pins.children.length) ui.pins.querySelectorAll('.apin').forEach(b => { const i = +b.dataset.i, d = areaCenter(i), sp = screenOf(surfW(d, 3)), fa = facingW(FP, d); b.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px) translate(-50%,-50%)`; b.style.opacity = fa > .2 ? 1 : 0; b.style.pointerEvents = fa > .2 ? 'auto' : 'none'; });
     if (FP.dirty && (!FP.lastUp || elapsed - FP.lastUp > .1)) { FP.tex.needsUpdate = true; FP.dirty = false; FP.lastUp = elapsed; }
-    if (F.phase === 'home' && !F.preview && (!F.lastHome || elapsed - F.lastHome > 30)) { F.lastHome = elapsed; refreshChips(); }
+    if (F.phase === 'home' && (!F.lastHome || elapsed - F.lastHome > 30)) { F.lastHome = elapsed; refreshChips(); }
   }
 }
 function updStreaks(dt, v, space) {
   const so = clamp((v - 22) / 60, 0, 1); streaks.material.opacity = so * .6; streaks.material.color.copy(space > .5 ? LC('#cfe8ff') : LC('#ffffff')); const len = clamp(v * .05, .3, 7);
   for (let i = 0; i < NSTR; i++) { const q = strSeed[i]; q[2] -= v * dt; if (q[2] < -6) { q[2] += 96; q[0] = (Math.random() - .5) * 34; q[1] = (Math.random() - .3) * 22; if (Math.abs(q[0]) < 3 && Math.abs(q[1] - 1.5) < 2.5) q[0] += 6; } strPos.set([q[0], q[1], q[2], q[0], q[1], q[2] + len], i * 6); }
-  strGeo.attributes.position.needsUpdate = true; if (state === 'world' || state === 'pick') { rig.position.copy(camera.position); rig.quaternion.copy(camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(UP, Math.PI)); }
+  strGeo.attributes.position.needsUpdate = true;
 }
 let last = performance.now();
 function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); if (state !== 'title') renderer.render(scene, camera); requestAnimationFrame(loop); }
@@ -1338,29 +1570,29 @@ const lbar = $('#lbar'), lmsg = $('#lmsg');
 const step = (pct, msg) => new Promise(r => { lbar.style.width = pct + '%'; if (msg) lmsg.textContent = msg; requestAnimationFrame(() => setTimeout(r, 0)); });
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 function titleUI() {
-  const list = S.farms.filter(f => f.name);
-  if (!list.length) return;
-  $('#tb > p').hidden = true; $('#go').classList.add('sub'); $('#go').lastChild.textContent = '新しい惑星をさがしに行く';
-  $('#myList').hidden = false; $('#myList').innerHTML = '<small>わたしの惑星</small>' + list.slice(-3).reverse().map(f => `<button data-id="${f.id}"><img src="${f.face}" alt=""><span><b>${esc(f.name)}</b><i>${PTYPES[f.type].n}・${farmStatus(f)}</i></span></button>`).join('');
-  $('#myList').querySelectorAll('button').forEach(b => b.onclick = () => { Snd.init(); Snd.whoosh(); $('#title').classList.add('off'); setTimeout(() => $('#title').hidden = true, 800); setWorld(true); openFarm(S.farms.find(f => f.id === b.dataset.id), true); });
+  const f = S.farm; if (!f || !f.name) return;
+  $('#tb > p').hidden = true; $('#myList').hidden = false;
+  $('#myList').innerHTML = `<small>わたしの惑星</small><button id="myGo"><img src="${f.face}" alt=""><span><b>${esc(f.name)}</b><i>${PTYPES[0].n}・${farmStatus(f)}</i></span></button>`;
+  $('#myGo').onclick = goFarmNow; $('#go').lastChild.textContent = '家から、宇宙へ出発する';
 }
 (async () => {
   await step(4, '惑星を集めています');
-  let n = 0; await Promise.all([...PL.map(P => P.key), 'barren'].map(async k => { const [a, b] = await Promise.all([loadImg(`assets/${k}.webp`), loadImg(`assets/${k}_spin.webp`)]); IMG[k] = a; SPIN[k] = b; n++; lbar.style.width = (4 + n * 6) + '%'; }));
+  let n = 0; await Promise.all([...PL.map(P => P.key)].map(async k => { const [a, b] = await Promise.all([loadImg(`assets/${k}.webp`), loadImg(`assets/${k}_spin.webp`)]); IMG[k] = a; SPIN[k] = b; n++; lbar.style.width = (4 + n * 7) + '%'; }));
   await step(55, '地球をつくっています'); buildEarth(); buildFlare();
-  await step(66, 'レールをしいています'); buildTrack(); buildEarthScenery(); buildTunnel();
-  await step(78, '作物の種をそろえています'); try { makeThumbs(); } catch (e) { console.warn(e); }
-  await step(88, '宇宙の農場を用意しています'); buildWorld(); buildCands(); buildOwnInWorld(null);
+  await step(64, 'レールをしいています'); buildTrack(); buildEarthScenery();
+  await step(72, 'あなたの家をつくっています'); buildHouse();
+  await step(80, '作物の種をそろえています'); try { makeThumbs(); } catch (e) { console.warn(e); }
+  await step(90, '宇宙の農場を用意しています'); buildWorld(); buildMyPlanet(); refreshShelf();
   try { await Promise.race([document.fonts.load('900 40px "Zen Maru Gothic"'), new Promise(r => setTimeout(r, 2000))]); } catch (e) {}
   await step(100, 'しゅっぱつ準備OK');
   state = 'title'; placeRig(S_START); requestAnimationFrame(loop);
   const TP = [['corn', 24, 5, 16], ['crystal', 8, 29, 14], ['vegetable', 46, 10, 15], ['fruit', 58, 25, 11], ['rice', 75, 2, 20], ['carrot', 74, 31, 15], ['strawberry', 34, 33, 9]];
   $('#tp').innerHTML = TP.map(([k, x, y, w], i) => `<canvas width="320" height="320" data-k="${k}" style="--x:${x}%;--y:${y}%;--w:${w}vmax;--t:${7 + i % 4 * 2}s;--dx:${(i % 2 ? 1 : -1) * (6 + i)}px;--dy:${8 + i * 2}px"></canvas>`).join('');
   titleUI(); $('#load').classList.add('off'); $('#title').hidden = false; requestAnimationFrame(() => $('#title').classList.add('in'));
-  const fid = QS.get('farm'), fq = fid && S.farms.find(f => f.id === fid); if (fq) { $('#title').hidden = true; setWorld(true); openFarm(fq, true); } else if (QS.has('go')) readyRide();
+  if (QS.has('go')) readyRide(); else if (QS.has('farm') && S.farm && S.farm.name) goFarmNow();
 })().catch(err => { lmsg.textContent = '読みこみ中に問題が起きました'; console.error(err); });
 
-window.__game = { get state() { return state; }, get s() { return s; }, S_BREAK, S_TUN1, TOTAL, setS: v => { s = v; }, F, S, get FP() { return FP; }, CROPS, startWorld, pickPhase, candInfo, chooseCand, setFace, avatarURL, phaseName, raiseSign, phasePlan, tapArea, picker, startBrush, brushAt, finishBrush, phaseDone, homeUI, openFarm, areaCenter, surfW, screenOf, THUMB, orbit, readyRide, skip: () => $('#skip').click() };
+window.__game = { get state() { return state; }, get s() { return s; }, TOTAL, setS: v => { s = v; }, F, S, get FP() { return FP; }, CROPS, ensureCrop, thumbOf, setFace, avatarURL, phaseName, raiseSign, phasePlan, tapArea, picker, startBrush, brushAt, finishBrush, phaseDone, homeUI, areaCenter, surfW, screenOf, orbit, readyRide, startLaunch, goFarmNow, shipPrompt, shipStart, homecoming, showReport, growFF, skip: () => $('#skip').click() };
 }
 </script>
 </body>
