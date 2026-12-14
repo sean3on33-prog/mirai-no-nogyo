@@ -76,6 +76,8 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
   <div id="tc"><small>ミライの農業を見にいこう</small><h1>宇宙農家募集中</h1></div>
   <div id="tb">
     <p>いま見えている景色から、宇宙へ。<br>まだ誰も耕していない星へ向かいます。</p>
+    <p id="tStat" hidden></p>
+    <button class="line" id="goFarm" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg>わたしの農場へ</button>
     <button class="line" id="go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>カメラで出発する</button>
     <button class="line sub" id="go2">カメラなしで見る</button>
   </div>
@@ -129,52 +131,165 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
   <div class="cin" id="readyT" style="font-size:13px;text-align:center;text-shadow:0 0 10px #000,0 0 3px #000"></div>
   <button class="line" id="start"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>出発する</button>
 </div>
-<div id="arrive" hidden><button class="line" id="toFarm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg>農業をはじめる</button></div>
+<div id="arrive" hidden><button class="line" id="toFarm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg><span id="toFarmT">農業をはじめる</span></button></div>
 
 <style>
-#farm{position:fixed;inset:0;z-index:12;pointer-events:none}
-#farm .top{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-#lv{font-size:20px}
-#lv .bar{width:110px;height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin-left:4px}
-#lv .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#52e08a,#f7f04a);transition:width .6s}
-.sprI{width:28px;height:28px;flex:none;background:radial-gradient(ellipse 30% 22% at 30% 40%,#6bd13a 95%,transparent),radial-gradient(ellipse 30% 22% at 70% 40%,#6bd13a 95%,transparent),linear-gradient(#3fa34d,#3fa34d) 50% 100%/12% 60% no-repeat}
-#fhint{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);font-size:16px;white-space:nowrap;transition:opacity .4s}
-#tools{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
-#crops,#bar{display:flex;gap:8px;padding:8px;border-radius:44px;background:rgba(30,6,46,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:auto;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
-.tool{position:relative;width:62px;height:62px;flex:none;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);transition:transform .2s,background .2s}
-.tool svg{width:30px;height:30px}
-.tool img{width:46px;height:46px;object-fit:contain}
-.tool span{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:10.5px;font-weight:900;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.9)}
-.tool.cur{background:rgba(255,79,168,.85);box-shadow:0 0 0 3px #fff,0 0 22px rgba(255,79,168,.9);transform:translateY(-3px)}
-.tool.lock{opacity:.3;pointer-events:none}
-#done{background:var(--rainbow);background-size:200% 100%;animation:grad 3s linear infinite,bob 1.2s ease-in-out infinite;box-shadow:0 0 0 3px #fff,0 0 24px #fff}
-@media (max-width:600px){#fhint{top:calc(58px + env(safe-area-inset-top));white-space:normal;text-align:center;max-width:90vw}.tool{width:52px;height:52px}.tool svg{width:25px;height:25px}.tool img{width:38px;height:38px}.tool span{font-size:9.5px}#fhint{font-size:13px}#lv{font-size:16px}#lv .bar{width:70px}}
+#farm{position:fixed;inset:0;z-index:12;pointer-events:none;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif}
+#fTop{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) calc(74px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#fStep{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.2em;color:#bfeaff;text-shadow:0 0 8px rgba(0,0,0,.8)}
+#fStep b{font:700 12px/1 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.14em;color:#fff}
+#fDots{display:flex;gap:5px;width:min(320px,62vw)}
+#fDots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .5s,box-shadow .5s}
+#fDots i.done{background:#9cff6a}
+#fDots i.cur{background:#7fd8ff;box-shadow:0 0 10px #7fd8ff}
+#fBub{display:flex;align-items:center;gap:10px;max-width:min(460px,calc(100vw - 30px));padding:9px 16px 9px 9px;border-radius:22px;background:rgba(8,14,34,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 24px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+#fBub.bump{transform:scale(1.04)}
+#fBub .nav{width:38px;height:38px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#bff4ff 13% 40%,#3a9ad8 70%,#173a70);box-shadow:0 0 0 2px #fff,0 0 14px rgba(127,216,255,.8);position:relative}
+#fBub .nav::before,#fBub .nav::after{content:"";position:absolute;top:15px;width:6px;height:9px;border-radius:3px;background:#082040;animation:blink 4s infinite}
+#fBub .nav::before{left:10px}#fBub .nav::after{right:10px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#fBub b{display:block;font-size:16px;line-height:1.35;font-weight:900}
+#fBub small{display:block;font:500 12px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;color:#cfe9ff;margin-top:2px}
+#fBub small:empty{display:none}
+#fMode{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(132px + env(safe-area-inset-top));padding:5px 12px;border-radius:14px;font:500 11px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.08em;background:rgba(255,79,168,.85);box-shadow:0 0 16px rgba(255,79,168,.6)}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.pin i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:400 18px/1 "Orbitron",system-ui,sans-serif;font-style:normal;background:rgba(10,30,60,.55);box-shadow:0 0 0 2px #7fd8ff,0 0 22px rgba(127,216,255,.9);position:relative}
+.pin i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #7fd8ff;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(1.6);opacity:0}}
+.pin span{font:700 12px/1 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.1em;padding:5px 10px;border-radius:12px;background:rgba(8,14,34,.7);white-space:nowrap}
+.pin.sel i{background:#7fd8ff;color:#06203a}
+.plab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:3px 9px 3px 3px;border-radius:16px;background:rgba(8,14,34,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font:700 12px/1 "Zen Kaku Gothic New",system-ui,sans-serif;white-space:nowrap;transition:box-shadow .3s}
+.plab em{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#0a2040;font:400 12px/1 "Orbitron",system-ui,sans-serif;font-style:normal}
+.plab img{width:22px;height:22px;object-fit:contain}
+.plab.cur{box-shadow:0 0 0 2px #7fd8ff,0 0 16px #7fd8ff}
+.plab.ok em{background:#9cff6a}
+#hand{position:absolute;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;opacity:0;transition:opacity .4s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+#hand.on{opacity:1}
+#hand .tap{position:absolute;left:8px;top:0;width:24px;height:24px;margin:-6px;border-radius:50%;border:2px solid #fff;opacity:0}
+#hand.press .tap{animation:ping .7s ease-out}
+#hand b{position:absolute;left:36px;top:40px;font:700 11px/1 "Zen Kaku Gothic New",system-ui,sans-serif;padding:4px 8px;border-radius:10px;background:#7fd8ff;color:#06203a;white-space:nowrap}
+#trail{position:absolute;inset:0;width:100%;height:100%}
+#bag{position:absolute;left:0;top:0;width:46px;height:46px;margin:-56px 0 0 -23px;opacity:0;transition:opacity .2s}
+#bag.on{opacity:1}
+.sheet{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100vw - 16px));transform:translate(-50%,0);padding:14px;border-radius:24px;background:rgba(8,12,30,.74);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 10px 40px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto;animation:up .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+.sheet h3{margin:0 0 4px;font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.sheet h3 em{font:400 11px/1 "Orbitron",system-ui,sans-serif;font-style:normal;letter-spacing:.2em;color:#7fd8ff}
+.sheet p{margin:0 0 10px;font:500 13px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;color:#d6ecff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.stats div{padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center;font:500 11px/1.3 "Zen Kaku Gothic New",system-ui,sans-serif;color:#cfe9ff}
+.stats b{display:block;font-size:15px;letter-spacing:.1em;color:#ffe14d;margin-top:3px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{height:50px;padding:0 24px;border-radius:25px;border:0;cursor:pointer;font:900 16px/1 "Zen Maru Gothic",system-ui,sans-serif;letter-spacing:.08em;color:#06203a;background:linear-gradient(180deg,#bff4ff,#7fd8ff);box-shadow:0 0 0 2px #fff,0 0 24px rgba(127,216,255,.7);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.btn.go{background:linear-gradient(180deg,#d8ff9c,#9cff6a);box-shadow:0 0 0 2px #fff,0 0 24px rgba(156,255,106,.7);animation:bob 1.4s ease-in-out infinite}
+.btn:focus-visible,.card:focus-visible,.pin:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cards{display:grid;gap:8px;margin:0 0 12px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 9px;border:0;border-radius:16px;cursor:pointer;color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s,background .2s;font:inherit}
+.card img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.35))}
+.card svg{width:40px;height:40px;margin:6px 0}
+.card b{font-size:13.5px;font-weight:900}
+.card small{font:500 10.5px/1.35 "Zen Kaku Gothic New",system-ui,sans-serif;color:#bcd8f0;text-align:center}
+.card .tag{font:700 10px/1 "Zen Kaku Gothic New",system-ui,sans-serif;padding:3px 7px;border-radius:8px;background:rgba(127,216,255,.18);color:#bff4ff}
+.card.on{background:rgba(127,216,255,.2);box-shadow:0 0 0 2px #7fd8ff,0 0 18px rgba(127,216,255,.6);transform:translateY(-2px)}
+.card.on::after{content:"";position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:#9cff6a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%2306203a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+#fRedo{position:absolute;left:calc(12px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));pointer-events:auto;height:38px;padding:0 16px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+#fRedo svg{width:15px;height:15px}
+#prog{position:absolute;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;pointer-events:none}
+#prog div{width:64px;padding:6px 0 7px;border-radius:14px;background:rgba(8,14,34,.66);text-align:center;font:700 11px/1 "Zen Kaku Gothic New",system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#prog div i{display:block;height:5px;margin:6px 8px 0;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+#prog div i u{display:block;height:100%;width:0;background:#9cff6a;transition:width .2s}
+#prog div.cur{box-shadow:0 0 0 2px #7fd8ff,0 0 12px rgba(127,216,255,.6)}
+#hold{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto}
+#hold .ring{position:relative;width:150px;height:150px}
+#hold .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#holdBtn{position:absolute;left:23px;top:23px;width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#06203a;font:900 14px/1 "Zen Maru Gothic",system-ui,sans-serif;background:radial-gradient(circle at 40% 30%,#ffffff,#bff4ff 45%,#5cc4ff);box-shadow:0 0 0 3px #fff,0 0 30px rgba(127,216,255,.8);touch-action:none;transition:transform .15s}
+#holdBtn.down{transform:scale(.92)}
+#holdBtn svg{width:30px;height:30px}
+#hold .lbl{font:700 12px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;text-align:center;text-shadow:0 0 8px #000}
+#hold .chg{pointer-events:auto;font-size:11px;height:30px;padding:0 12px}
+#basket{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:26px;background:rgba(8,14,34,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);font:400 18px/1 "Orbitron",system-ui,sans-serif;transition:transform .2s}
+#basket.bump{transform:scale(1.15)}
+#basket svg{width:34px;height:34px}
+#basket small{font-size:11px;opacity:.7}
+#ffClock{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;text-shadow:0 0 20px rgba(0,0,0,.8)}
+#ffClock b{display:block;font:400 clamp(44px,12vw,84px)/1 "Orbitron",system-ui,sans-serif;letter-spacing:.06em}
+#ffClock span{font:500 13px/2 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.3em;color:#bff4ff}
+#ffClock i{display:block;width:180px;height:4px;margin:10px auto 0;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+#ffClock i u{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd8ff,#9cff6a,#ffe14d)}
+#stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0;pointer-events:none;white-space:nowrap;font-size:clamp(34px,9vw,64px);transition:transform .5s cubic-bezier(.2,1.8,.4,1),opacity .25s}
+#stamp.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+#stamp small{display:block;font:700 .3em/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:.14em;text-align:center}
+#toast{position:absolute;left:50%;bottom:calc(210px + env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;padding:8px 16px;border-radius:18px;background:rgba(255,79,168,.9);font:700 13px/1.4 "Zen Kaku Gothic New",system-ui,sans-serif;white-space:nowrap;transition:opacity .3s,transform .3s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.ok{background:rgba(60,170,90,.92)}
+.tl{display:flex;justify-content:space-between;position:relative;margin:6px 4px 14px}
+.tl::before{content:"";position:absolute;left:14px;right:14px;top:12px;height:3px;background:rgba(255,255,255,.18)}
+.tl .bar{position:absolute;left:14px;top:12px;height:3px;background:linear-gradient(90deg,#9cff6a,#7fd8ff);width:0}
+.ms{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:25%;font:700 11px/1.3 "Zen Kaku Gothic New",system-ui,sans-serif;color:#cfe9ff;text-align:center}
+.ms i{width:27px;height:27px;border-radius:50%;background:#14203d;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ms.on i{background:#9cff6a;box-shadow:0 0 12px #9cff6a}
+.ms b{font:400 10.5px/1 "Orbitron",system-ui,sans-serif;color:#fff;letter-spacing:.04em}
+.cd{font:400 26px/1.1 "Orbitron",system-ui,sans-serif;letter-spacing:.06em;text-align:center;margin:0 0 12px}
+.cd small{display:block;font:500 11px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.2em;color:#bff4ff}
+.mini{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.mini .cd{margin:0;font-size:20px;text-align:left}
+@media (max-width:420px){.cards.c3 .card img{width:44px;height:44px}.card b{font-size:12.5px}#fBub b{font-size:15px}}
+@media (min-width:900px){.sheet{bottom:22px}}
 </style>
 <section id="farm" hidden>
-  <div class="top"><div class="pill" id="lv"><span class="sprI"></span><b id="lvT">Lv.1</b><span class="bar"><b id="lvB"></b></span></div></div>
-  <div class="pill" id="fhint"></div>
-  <div id="tools">
-    <div id="crops" hidden></div>
-    <div id="bar"></div>
+  <div id="pins"></div>
+  <svg id="trail"></svg>
+  <div id="fTop">
+    <div id="fStep" class="hud"><span id="fStepN">STEP 1 / 7</span><b id="fStepL">農地を決める</b></div>
+    <div id="fDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="fBub"><span class="nav" aria-hidden="true"></span><div><b id="fMsg"></b><small id="fSub"></small></div></div>
   </div>
+  <div id="fMode" hidden>早送りの未来を体験中</div>
+  <div id="hand" aria-hidden="true"><span class="tap"></span><svg viewBox="0 0 48 48"><path d="M17 26V9.5a3.2 3.2 0 016.4 0V22l.2-3.6a3.2 3.2 0 016.3.2l.1 2.2.3-1.5a3.1 3.1 0 016.1.6l-.1 2.8.4-.9a2.9 2.9 0 015.4 1.9l-2.2 11.2C39 41 35.5 44 31 44h-6.2c-3.1 0-6-1.5-7.8-4.1l-6.6-9.3a3.1 3.1 0 014.7-4L17 29" fill="#fff" stroke="#0a2040" stroke-width="2.2" stroke-linejoin="round"/></svg><b id="handL">なぞる</b></div>
+  <svg id="bag" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14c0-3 3-5 10-5s10 2 10 5l-2 3 4 20c1 5-4 8-12 8s-13-3-12-8l4-20z" fill="#f2d7a6" stroke="#6a4024" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 17h18" stroke="#6a4024" stroke-width="2.2"/><circle cx="24" cy="31" r="6" fill="#9cff6a" stroke="#2f7a2a" stroke-width="2"/><path d="M24 34v-5m0 0c0-2 2-3 3-3m-3 3c0-2-2-3-3-3" stroke="#2f7a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+  <div id="prog" hidden></div>
+  <div id="hold" hidden>
+    <div class="lbl" id="holdL">長押しで水やり</div>
+    <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12"/><circle id="hZone" cx="75" cy="75" r="66" fill="none" stroke="#9cff6a" stroke-width="12" opacity=".9"/><circle id="hFill" cx="75" cy="75" r="66" fill="none" stroke="#7fd8ff" stroke-width="6" stroke-linecap="round"/></svg>
+      <button id="holdBtn" aria-label="長押しで水をやる"><svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.8 6 7.8 6 10.8a6 6 0 01-12 0C6 10.8 8.5 7.8 12 3z" fill="#3aa8f0" stroke="#06203a" stroke-width="1.6" stroke-linejoin="round"/></svg>長押し</button></div>
+    <button class="line sub chg" id="holdChg">水やりの方法を選びなおす</button>
+  </div>
+  <div id="basket" hidden><svg viewBox="0 0 48 48"><path d="M6 20h36l-4 20a4 4 0 01-4 3H14a4 4 0 01-4-3z" fill="#ffd23f" stroke="#7a4a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 20l6-11M34 20l-6-11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M12 28h24M14 35h20" stroke="#7a4a10" stroke-width="2"/></svg><span><b id="bN">0</b><small> / <span id="bT">0</span></small></span></div>
+  <div id="ffClock" hidden><span id="ffL">TIME LAPSE</span><b id="ffT">+0h</b><i><u id="ffB"></u></i></div>
+  <div id="sheet" class="sheet" hidden></div>
+  <button class="line sub" id="fRedo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 108-8H7M7 4L4 7l3 3"/></svg>やり直す</button>
+  <div id="stamp" class="candy"></div>
+  <div id="toast"></div>
 </section>
 
 <style>
-#fin{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(circle at 50% 45%,rgba(255,79,168,.25),rgba(14,4,22,.78) 70%);opacity:0;pointer-events:none;transition:opacity .8s}
-#fin.on{opacity:1;pointer-events:auto}
-#fin h2{margin:0;font-size:clamp(30px,6.4vw,66px);line-height:1.15;text-align:center}
-#stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-#stats .pill{flex-direction:column;gap:2px;padding:10px 18px;font-size:13px;align-items:center}
-#stats .pill b{font-size:28px}
-#fin .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-#fin .ghost{background:rgba(255,255,255,.15);animation:none}
+#cert{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(127,216,255,.2),rgba(4,6,18,.82) 70%);opacity:0;pointer-events:none;transition:opacity .8s}
+#cert.on{opacity:1;pointer-events:auto}
+#cert .paper{width:min(440px,100%);padding:22px 20px 18px;border-radius:26px;background:rgba(10,16,38,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 6px rgba(127,216,255,.12),0 20px 60px rgba(0,0,0,.6);text-align:center;transform:scale(.9);transition:transform .7s cubic-bezier(.2,1.5,.4,1)}
+#cert.on .paper{transform:scale(1)}
+#cert .seal{font:400 10px/1 "Orbitron",system-ui,sans-serif;letter-spacing:.4em;color:#7fd8ff}
+#cert h2{margin:10px 0 2px;font-size:clamp(30px,8vw,42px);line-height:1.15}
+#cert .who{margin:0 0 14px;font:500 12px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;color:#d6ecff}
+#cert dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);text-align:left;font:500 12.5px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif}
+#cert dt{color:#9fc6e6}
+#cert dd{margin:0;font-weight:700}
+#cert .crops{display:flex;gap:6px;flex-wrap:wrap}
+#cert .crops span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 2px;border-radius:12px;background:rgba(255,255,255,.1)}
+#cert .crops img{width:22px;height:22px;object-fit:contain}
+#cert .note{margin:0 0 14px;font:500 12px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;color:#ffd0ec}
 </style>
-<section id="fin" aria-live="polite">
-  <h2 class="candy">わたしの宇宙農場<br>かんせい！</h2>
-  <div id="stats"></div>
-  <p style="margin:0;font-weight:900;text-align:center;text-shadow:0 2px 6px #000">とれた作物はロケットで地球へ。</p>
-  <div class="row"><button class="big ghost" id="look">ながめる</button><button class="big" id="again">もういちど</button></div>
-</section>
+<section id="cert" aria-live="polite"><div class="paper">
+  <div class="seal">SPACE FARMER CERTIFICATE</div>
+  <h2 class="candy">宇宙農家<br>認定証</h2>
+  <p class="who">あなたを、未開拓惑星の宇宙農家に認定します。</p>
+  <dl id="certDl"></dl>
+  <p class="note" id="certNote" hidden></p>
+  <div class="row" id="certBtns"></div>
+</div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -559,7 +674,8 @@ let bMesh, bCanvas, bCtx, bTex, HMAP = null, HW = 0, HH = 0, rocks = [], texDirt
 function uvOf(d) { let u = Math.atan2(d.z, -d.x) / TAU; if (u < 0) u += 1; return [u, 1 - Math.acos(clamp(d.y, -1, 1)) / Math.PI]; }
 function hAt(d) { if (!HMAP) return .4; const [u, v] = uvOf(d), x = u * HW - .5, y = (1 - v) * HH - .5, x0 = Math.floor(x), y0 = clamp(Math.floor(y), 0, HH - 2), fx = x - x0, fy = clamp(y - y0, 0, 1);
   const g = (xx, yy) => HMAP[yy * HW + ((xx % HW) + HW) % HW]; return lerp(lerp(g(x0, y0), g(x0 + 1, y0), fx), lerp(g(x0, y0 + 1), g(x0 + 1, y0 + 1), fx), fy); }
-const radAt = d => B.R * (.9 + .25 * hAt(d));
+const radAt0 = d => B.R * (.9 + .25 * hAt(d));
+const radAt = d => { let r = radAt0(d); for (const f of flats) { const w = 1 - smooth(f.in, f.out, angDist(d, f.dir)); if (w > 0) r = lerp(r, f.r, w); } return r; };
 const surfL = (d, lift = 0) => d.clone().multiplyScalar(radAt(d) + lift);
 const surf = (d, lift = 0) => barren.localToWorld(surfL(d, lift));
 function buildBarren(colorImg, heightImg, rockData) {
@@ -617,184 +733,619 @@ const CROP = {
   corn: () => { const g = new THREE.Group(); g.add(part(CG.cyl, CM.g1, [0, .6, 0], [.04, 1.2, .04])); g.add(part(CG.ball, CM.g2, [.18, .5, 0], [.28, .03, .07], [0, 0, -.5])); g.add(part(CG.ball, CM.g2, [-.18, .75, 0], [.28, .03, .07], [0, 0, .5])); g.add(part(CG.ball, CM.yellow, [.1, .85, .05], [.07, .17, .07], [0, 0, -.35])); g.add(part(CG.cone, CM.gold, [0, 1.28, 0], [.08, .18, .08])); return g; }
 };
 
-/* =================================================================== farm objects */
-const placed = []; // {type, dir, ...}
-const growers = [], movers = [], greeners = [];
-const FARM = { fields: 0, planted: 0, water: 0, house: 0, machine: 0, kinds: new Set() };
+/* =================================================================== farm: shared helpers */
 function orient(obj, dir, spin = 0) { obj.quaternion.setFromUnitVectors(UP, dir); obj.rotateY(spin); }
 function angDist(a, b) { return Math.acos(clamp(a.dot(b), -1, 1)) * B.R; }
-function nearest(dir, types) { let best = null, bd = 1e9; for (const o of placed) if (!types || types.includes(o.type)) { const d = angDist(dir, o.dir); if (d < bd) { bd = d; best = o; } } return [best, bd]; }
-function makeField(dir) {
-  const ang = Math.random() * Math.PI;
-  paint(dir, 3.6, (g, r) => { blob(g, r * 1.35, 'rgba(140,200,90,.85)'); g.save(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip(); g.fillStyle = '#6a4228'; g.fillRect(-r, -r, 2 * r, 2 * r); g.rotate(ang); g.strokeStyle = '#4a2c18'; g.lineWidth = Math.max(1.5, r * .09); for (let k = -r; k < r; k += r * .22) { g.beginPath(); g.moveTo(k, -r); g.lineTo(k, r); g.stroke(); } g.restore(); g.lineWidth = Math.max(2, r * .1); g.strokeStyle = '#fff2c0'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); });
-  hideRocksNear(dir, 4.6); poof(surf(dir, .5), '#e8c9a0');
-  const o = { type: 'field', dir, ang, crop: null, plants: [] }; placed.push(o); FARM.fields++; return o;
+function setOnSurface(obj, dir, footR, spin = 0) { let r = 0; for (let k = 0; k < 8; k++) r = Math.max(r, radAt(offsetDir(dir, k / 8 * TAU, footR))); r = Math.max(r, radAt(dir)); obj.position.copy(dir).multiplyScalar(r - .2); orient(obj, dir, spin); }
+function poof(pos, color, n = 26, sp = 5) { burst(pos, color, n, sp); }
+const greeners = [];
+function mergeGroup(g) {   // one mesh per plant model (vertex colours), so a field is a handful of draw calls
+  g.updateMatrixWorld(true); const P = [], N = [], C = [];
+  g.traverse(o => { if (!o.isMesh) return; const geo = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()); geo.applyMatrix4(o.matrixWorld);
+    const p = geo.attributes.position, n = geo.attributes.normal, c = o.material.color; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); C.push(c.r, c.g, c.b); } });
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return out;
 }
-function plantField(o, key) {
-  o.crop = key; FARM.planted++; FARM.kinds.add(key);
-  const [a, b] = tangentFrame(o.dir), ca = Math.cos(o.ang), sa = Math.sin(o.ang); let n = 0;
-  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
-    const u = i * .78 + (Math.random() - .5) * .12, v = j * .55; if (u * u + v * v > 2.9 * 2.9) continue;
-    const ru = u * ca - v * sa, rv = u * sa + v * ca, d = o.dir.clone().addScaledVector(a, ru / B.R).addScaledVector(b, rv / B.R).normalize();
-    const p = CROP[key](); p.position.copy(surfL(d)); orient(p, d, Math.random() * TAU); const sc = (key === 'corn' || key === 'fruit' ? 1.15 : 1) * (.85 + Math.random() * .3); p.scale.setScalar(.001); barren.add(p);
-    growers.push({ obj: p, sc, t: -n * .035 - .2, dur: 1.3 }); o.plants.push(p); n++;
+const SPROUT = () => { const g = new THREE.Group(); g.add(part(CG.cyl, CM.g1, [0, .2, 0], [.035, .4, .035])); g.add(part(CG.ball, CM.g2, [.14, .42, 0], [.16, .045, .08], [0, 0, .45])); g.add(part(CG.ball, CM.g2, [-.14, .42, 0], [.16, .045, .08], [0, 0, -.45])); return g; };
+const PLANT_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 });
+const GEO = {}; function plantGeo(k) { if (!GEO[k]) GEO[k] = mergeGroup(k === 'sprout' ? SPROUT() : CROP[k]()); return GEO[k]; }
+
+/* =================================================================== farm: data */
+const STEPS = [['site', '農地を決める'], ['till', '土を耕す'], ['choose', '種を選ぶ'], ['sow', '種をまく'], ['water', '水やり・水の管理'], ['wait', '成長を待つ'], ['harvest', '収穫']];
+const CROPS = { rice: { n: 'お米', w: 2, seed: '#fff3c4', f: 1.6 }, vegetable: { n: 'やさい', w: 1, seed: '#e9f0b0', f: 1.75 }, fruit: { n: 'フルーツ', w: 1, seed: '#f2c48a', f: 1.5 },
+  strawberry: { n: 'イチゴ', w: 0, seed: '#ffd2d2', f: 2.3 }, carrot: { n: 'ニンジン', w: 0, seed: '#ffc98a', f: 2 }, corn: { n: 'トウモロコシ', w: 1, seed: '#ffe46a', f: 1.45 } };
+const WL = ['少なめ', 'ふつう', 'たっぷり'];
+const SVG = {
+  can: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M12 18h20v18a4 4 0 01-4 4H16a4 4 0 01-4-4z" fill="#ff7ab0"/><path d="M32 24l10-8M17 18c0-6 10-6 10 0"/><path d="M42 16l2 3M40 21l3 3" stroke="#7fd8ff"/></svg>',
+  sprinkler: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M24 44V22" /><circle cx="24" cy="20" r="4" fill="#ffd23f"/><path d="M10 14c4-6 24-6 28 0M6 24c3-8 33-8 36 0" stroke="#7fd8ff" stroke-dasharray="2 5"/><path d="M16 44h16"/></svg>',
+  drip: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 18h40M4 32h40" stroke="#7fd8ff"/><path d="M14 22c2 3 2 5 0 6-2-1-2-3 0-6zM34 36c2 3 2 5 0 6-2-1-2-3 0-6z" fill="#7fd8ff" stroke="none"/><circle cx="8" cy="10" r="5" fill="#3aa8f0"/></svg>',
+  comet: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M6 6l18 14M10 4l16 13M4 12l17 11" stroke="#7fd8ff" stroke-linecap="round"/><path d="M30 18l9 3 3 9-6 8-10-1-5-8 2-8z" fill="#bff4ff"/></svg>',
+  dome: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 38a18 18 0 0136 0z" fill="rgba(191,244,255,.35)"/><path d="M24 20v18M13 25l6 13M35 25l-6 13" stroke="#ff7ab0"/><path d="M3 39h42"/><path d="M20 34c0-3 2-5 4-5s4 2 4 5" stroke="#9cff6a"/></svg>',
+  solar: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M8 30l6-14h26l-6 14z" fill="#2f5fd0"/><path d="M11 23h26M20 16l-4 14M30 16l-4 14"/><path d="M22 30v10M16 40h12"/><circle cx="40" cy="8" r="4" fill="#ffe14d" stroke="none"/></svg>',
+  drone: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><ellipse cx="24" cy="24" rx="8" ry="5" fill="#fff"/><circle cx="24" cy="24" r="2" fill="#7fd8ff" stroke="none"/><path d="M16 21l-6-5M32 21l6-5M16 27l-6 5M32 27l6 5"/><path d="M4 14h12M32 14h12M4 34h12M32 34h12" stroke="#ff7ab0"/></svg>' };
+const WATER = { can: { n: 'じょうろ', d: 'ていねいに、少しずつ', rate: .18, wide: 0 }, sprinkler: { n: 'スプリンクラー', d: '畑じゅうに、いっきにまく', rate: .26, wide: 0 },
+  drip: { n: '点滴チューブ', d: '根もとにだけ。水のムダなし', rate: .18, wide: .1 }, comet: { n: '氷彗星の水', d: '宇宙の氷をとかして使う', rate: .22, wide: .04 } };
+const EXTRA = { dome: { n: '温室ドーム', d: '夜の寒さから作物を守る' }, solar: { n: 'ソーラーパネル', d: '恒星の光で電気をつくる' }, drone: { n: '見守りドローン', d: '空から畑をチェック' } };
+const SITE_INFO = [{ n: '平原', d: 'ひろくて、日当たりバツグン。', st: [3, 1, 2] }, { n: '川のそば', d: '水をはこびやすい、うるおった土地。', st: [2, 3, 2] }, { n: 'クレーターの中', d: '風が弱く、夜もあたたかい。', st: [1, 2, 3] }];
+const FR0 = 1.8, FR1 = 6.2, FSPAN = 112 * Math.PI / 180, FCEN = [210, 90, -30].map(d => d * Math.PI / 180), ROWS = [2.5, 3.5, 4.5, 5.5], FIELD_R = 7.2;
+const H_SPROUT = 3, H_YOUNG = 10, H_RIPE = 18;
+const CW = 32, CH = 16;   // till cells per plot
+
+/* =================================================================== farm: save */
+const SAVE_KEY = 'mirai-no-nogyo-farm-v1', QS = new URLSearchParams(location.search);
+if (QS.has('reset')) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+const DEBUG_H = parseFloat(QS.get('h')) || 0;
+let S = null; try { S = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { S = null; }
+if (!S || S.v !== 1) S = { v: 1, cands: null, site: null, step: 'site', crops: [null, null, null], water: null, extras: [], plantedAt: 0, harvests: 0, total: 0 };
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+const realH = () => S.plantedAt ? (Date.now() - S.plantedAt) / 3.6e6 + DEBUG_H : 0;
+function fmtLeft(h) { const m = Math.max(0, Math.ceil(h * 60)); return m >= 60 ? `${Math.floor(m / 60)}時間${m % 60 ? (m % 60) + '分' : ''}` : `${m}分`; }
+function fmtClock(ms) { const d = new Date(ms), now = new Date(), day = d.getDate() !== now.getDate() ? '翌 ' : ''; return day + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+
+/* =================================================================== farm: state */
+const F = { step: null, site: null, cands: [], pins: [], plots: [], hub: null, tractor: null, water: null, extras: {}, cur: 0, h: 0, mode: 'real', busy: false,
+  cam: 'orbit', yaw: 0, zoom: 1, holding: false, gauge: 0, zone: [.45, .65], over: false, ff: null, harvested: 0, total: 0, idle: 0, handT: 0, handPath: null, lastPt: null, drag: false, flyers: [] };
+
+/* =================================================================== farm: planet surface tools */
+const flats = [];
+function flattenAt(dir) {
+  let sum = 0, n = 0; for (let k = 0; k < 24; k++) { const d = offsetDir(dir, k / 24 * TAU, (k % 3 + 1) * 2.4); sum += radAt(d); n++; } sum += radAt(dir) * 4; n += 4;
+  flats.push({ dir: dir.clone(), r: sum / n + .05, in: FIELD_R + 1.2, out: FIELD_R + 5 });
+  const p = bMesh.geometry.attributes.position, d = new V3(), lim = Math.cos((FIELD_R + 5.5) / B.R);
+  for (let i = 0; i < p.count; i++) { d.set(p.getX(i), p.getY(i), p.getZ(i)).normalize(); if (d.dot(dir) < lim) continue; d.multiplyScalar(radAt(d)); p.setXYZ(i, d.x, d.y, d.z); }
+  p.needsUpdate = true; bMesh.geometry.computeVertexNormals(); bMesh.geometry.computeBoundingSphere();
+  hideRocksNear(dir, FIELD_R + 3.5);
+}
+function siteFrame(n) { const [a, b] = tangentFrame(n); return { n: n.clone(), R: a.clone().negate(), F: b.clone().negate() }; }
+function fieldDir(x, y, s = F.site) { return s.n.clone().addScaledVector(s.R, x / B.R).addScaledVector(s.F, y / B.R).normalize(); }
+function fieldXY(d, s = F.site) { const dn = d.dot(s.n); if (dn < .6) return null; return { x: d.dot(s.R) / dn * B.R, y: d.dot(s.F) / dn * B.R }; }
+const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+function plotAt(x, y, pad = 0) { const r = Math.hypot(x, y), th = Math.atan2(y, x); if (r < FR0 - pad || r > FR1 + pad) return null;
+  for (let k = 0; k < 3; k++) { const dt = wrapA(th - FCEN[k]); if (Math.abs(dt) <= FSPAN / 2 + pad / Math.max(r, 1)) return { k, r, th, u: clamp(dt / FSPAN + .5, 0, 1), v: clamp((r - FR0) / (FR1 - FR0), 0, 1) }; } return null; }
+const polarXY = (k, u, v) => { const th = FCEN[k] - FSPAN / 2 + u * FSPAN, r = lerp(FR0, FR1, v); return [r * Math.cos(th), r * Math.sin(th)]; };
+function screenOf(local) { const w = barren.localToWorld(local.clone()), p = w.clone().project(camera); return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight, front: p.z < 1, w }; }
+function facing(localDir) { const w = localDir.clone().applyQuaternion(barren.quaternion), c = camera.position.clone().sub(B.c).normalize(); return w.dot(c); }
+
+/* candidate sites: flat-ish places, far from the docking pad and from each other */
+function pickCands() {
+  const pts = [], N = 700, view = barren.worldToLocal(camera.position.clone()).normalize();
+  for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; pts.push(new V3(Math.cos(a) * r, y, Math.sin(a) * r)); }
+  const sc = pts.map(d => { if (angDist(d, B.padDir) < 17 || Math.abs(d.y) > .8) return null; let m = 0, v = 0; const hs = []; for (let k = 0; k < 16; k++) hs.push(radAt(offsetDir(d, k / 16 * TAU, (k % 2 ? 3.5 : 6.5)))); hs.push(radAt(d));
+    hs.forEach(h => m += h); m /= hs.length; hs.forEach(h => v += (h - m) ** 2); return { d, m, score: v / hs.length - Math.max(0, d.dot(view)) * .6 }; }).filter(Boolean).sort((a, b) => a.score - b.score);
+  const out = []; for (const c of sc) { if (out.every(o => angDist(o.d, c.d) > 24)) out.push(c); if (out.length === 3) break; }
+  out.sort((a, b) => b.m - a.m);   // highest = plain, middle = river, lowest = crater
+  return out.map(o => o.d);
+}
+function decorateCands() {
+  // river near the 2nd site, a soft crater rim around the 3rd
+  const rv = F.cands[1], r = rng(7); let d = offsetDir(rv, 0, 16), ang = 2.2;
+  for (let i = 0; i < 140; i++) { const [a, b] = tangentFrame(d); ang += (r() - .5) * .5; const step = .45; const nd = d.clone().addScaledVector(a, Math.cos(ang) * step / B.R).addScaledVector(b, Math.sin(ang) * step / B.R).normalize();
+    if (angDist(nd, rv) < FIELD_R + 2.2) { ang += 1.2; continue; } d = nd; paint(d, 1.15, (c, rr) => blob(c, rr, '#3fb4ff', .95)); if (i % 3 === 0) paint(offsetDir(d, r() * TAU, 1.3), .9, (c, rr) => blob(c, rr, GREENS[i % GREENS.length], .8)); }
+  paint(F.cands[2], FIELD_R + 3, (c, rr) => { c.lineWidth = rr * .12; c.strokeStyle = 'rgba(70,40,30,.55)'; c.beginPath(); c.arc(0, 0, rr * .9, 0, TAU); c.stroke(); c.lineWidth = rr * .05; c.strokeStyle = 'rgba(255,220,180,.35)'; c.beginPath(); c.arc(0, 0, rr * .97, 0, TAU); c.stroke(); });
+  paint(F.cands[0], FIELD_R + 1.5, (c, rr) => blob(c, rr, 'rgba(240,200,140,.35)'));
+}
+
+/* =================================================================== farm: building the field */
+const SOIL = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), r = rng(5); g.fillStyle = '#6b4127'; g.fillRect(0, 0, 512, 256);
+  ROWS.forEach(R => { const y = (1 - (R - FR0) / (FR1 - FR0)) * 256, gr = g.createLinearGradient(0, y - 30, 0, y + 30); gr.addColorStop(0, '#4a2a17'); gr.addColorStop(.42, '#93603a'); gr.addColorStop(.5, '#a8744a'); gr.addColorStop(.58, '#93603a'); gr.addColorStop(1, '#4a2a17'); g.fillStyle = gr; g.fillRect(0, y - 30, 512, 60); });
+  for (let i = 0; i < 2600; i++) { g.fillStyle = r() < .5 ? 'rgba(40,20,8,.5)' : 'rgba(190,140,90,.45)'; g.fillRect(r() * 512, r() * 256, 1 + r() * 2.5, 1 + r() * 2); } return c; })();
+function plotMesh(k) {
+  const NA = 30, NR = 10, pos = [], nor = [], uv = [], idx = [];
+  for (let j = 0; j <= NR; j++) for (let i = 0; i <= NA; i++) { const [x, y] = polarXY(k, i / NA, j / NR), d = fieldDir(x, y), p = surfL(d, .08); pos.push(p.x, p.y, p.z); nor.push(d.x, d.y, d.z); uv.push(i / NA, j / NR); }
+  for (let j = 0; j < NR; j++) for (let i = 0; i < NA; i++) { const a = j * (NA + 1) + i, b = a + 1, c = a + NA + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const cv2 = document.createElement('canvas'); cv2.width = 512; cv2.height = 256; const tex = new THREE.CanvasTexture(cv2); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .95, emissive: new THREE.Color(1, 1, 1), emissiveMap: tex, emissiveIntensity: 0, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  m.renderOrder = 2; barren.add(m);
+  const cells = []; for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) cells.push(polarXY(k, (i + .5) / CW, (j + .5) / CH));
+  const segs = ROWS.map(R => new Uint8Array(Math.max(4, Math.round(R * FSPAN / .9))));
+  return { k, mesh: m, cv: cv2, g: cv2.getContext('2d'), tex, till: new Uint8Array(CW * CH), cells, segs, crop: null, wet: 0, dirty: true, plants: [], ims: null, done: { till: 0, sow: 0 } };
+}
+function drawPlot(p) {
+  const g = p.g, W = 512, H = 256; g.clearRect(0, 0, W, H);
+  let tilled = 0; for (let i = 0; i < p.till.length; i++) tilled += p.till[i];
+  g.fillStyle = 'rgba(255,236,200,.10)'; g.fillRect(0, 0, W, H);
+  if (tilled === p.till.length) g.drawImage(SOIL, 0, 0);
+  else if (tilled) for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) if (p.till[j * CW + i]) { const x = i * W / CW, y = (CH - 1 - j) * H / CH; g.drawImage(SOIL, x - 3, y - 3, W / CW + 6, H / CH + 6, x - 3, y - 3, W / CW + 6, H / CH + 6); }
+  if (p.wet > 0) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(28,14,40,${(.42 * p.wet).toFixed(3)})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
+  if (S.water === 'drip' && F.water) ROWS.forEach(R => { const y = (1 - (R - FR0) / (FR1 - FR0)) * H + 9; g.strokeStyle = 'rgba(127,216,255,.85)'; g.lineWidth = 3; g.beginPath(); g.moveTo(4, y); g.lineTo(W - 4, y); g.stroke(); });
+  const seed = p.crop ? CROPS[p.crop].seed : '#fff';
+  ROWS.forEach((R, ri) => { const y = (1 - (R - FR0) / (FR1 - FR0)) * H, sg = p.segs[ri], n = sg.length, w = W / n;
+    for (let s = 0; s < n; s++) { const x0 = s * w;
+      if (sg[s]) { g.fillStyle = seed; for (let q = 0; q < 3; q++) { g.beginPath(); g.arc(x0 + w * (q + .5) / 3, y + Math.sin(s * 3 + q) * 2, 4.2, 0, TAU); g.fill(); } }
+      else if (F.step === 'sow' && p.crop && p.k === F.cur) { g.strokeStyle = '#4fe0ff'; g.lineWidth = 11; g.setLineDash([18, 10]); g.beginPath(); g.moveTo(x0 + 4, y); g.lineTo(x0 + w - 4, y); g.stroke(); g.setLineDash([]); } } });
+  g.lineWidth = 5; g.strokeStyle = tilled === p.till.length ? 'rgba(255,240,200,.55)' : 'rgba(255,255,255,.95)'; if (tilled < p.till.length) g.setLineDash([18, 12]); g.strokeRect(3, 3, W - 6, H - 6); g.setLineDash([]);
+  p.tex.needsUpdate = true; p.dirty = false;
+}
+function buildHub() {
+  const g = new THREE.Group(), s = F.site;
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.6, .4, 6), mat('#ffffff', { roughness: .35 })); base.position.y = .1; g.add(base);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, .12, 6), mat('#7fd8ff', { emissive: LC('#3ab0ff'), emissiveIntensity: .7 })); ring.position.y = .32; g.add(ring);
+  g.position.copy(surfL(s.n, -.05)); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(s.R, s.n, new V3().crossVectors(s.R, s.n))); barren.add(g); return g;
+}
+function buildField(anim) {
+  const s = F.site; flattenAt(s.n);
+  paint(s.n, FIELD_R + .6, (c, r) => { blob(c, r * 1.08, 'rgba(178,130,92,.75)'); c.lineWidth = r * .045; c.strokeStyle = 'rgba(255,244,220,.95)'; c.beginPath(); c.arc(0, 0, r * .94, 0, TAU); c.stroke(); });
+  F.plots = [0, 1, 2].map(plotMesh); F.plots.forEach(drawPlot); F.hub = buildHub();
+  if (anim) { F.plots.forEach((p, i) => { p.mesh.scale.setScalar(.001); growers.push({ obj: p.mesh, sc: 1, t: -i * .15, dur: 1.1 }); }); poof(surf(s.n, 1), '#fff3c4', 40, 8); }
+  greeners.push({ dir: s.n, r0: FIELD_R + .4, rMax: FIELD_R + 3, r: FIELD_R + .4, rate: 6, acc: 0, flowers: .2 });
+}
+const growers = [];
+
+/* tractor (drives where your finger goes) */
+function buildTractor() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(CG.ball, mat('#ffd23f', { roughness: .3 })); body.scale.set(.9, .6, 1.3); body.position.y = 1; g.add(body);
+  const cab = new THREE.Mesh(CG.ball, new THREE.MeshStandardMaterial({ color: LC('#ff9ad0'), transparent: true, opacity: .75, roughness: .1 })); cab.scale.set(.6, .55, .6); cab.position.set(0, 1.55, -.3); g.add(cab);
+  for (const [x, z, r] of [[-.85, .7, .45], [.85, .7, .45], [-.9, -.6, .6], [.9, -.6, .6]]) { const w = new THREE.Mesh(CG.cyl, mat('#4a1a6a')); w.scale.set(r, .3, r); w.rotation.z = Math.PI / 2; w.position.set(x, r, z); g.add(w); }
+  const chim = new THREE.Mesh(CG.cyl, mat('#ffffff')); chim.scale.set(.1, .5, .1); chim.position.set(.3, 1.6, .7); g.add(chim);
+  const rake = new THREE.Mesh(new THREE.BoxGeometry(2.4, .25, .35), mat('#ff4fa8')); rake.position.set(0, .3, -1.45); g.add(rake);
+  for (let i = -2; i <= 2; i++) { const t = new THREE.Mesh(CG.cone, mat('#ffffff')); t.scale.set(.09, .35, .09); t.rotation.x = Math.PI; t.position.set(i * .5, .08, -1.45); g.add(t); }
+  g.scale.setScalar(1.05); barren.add(g);
+  return { obj: g, x: 0, y: 0, tx: 0, ty: 0, hd: FCEN[0], acc: 0, snd: 0 };
+}
+function placeOnField(obj, x, y, hd, lift = 0) {
+  const d = fieldDir(x, y), s = F.site; obj.position.copy(d).multiplyScalar(radAt(d) + lift);
+  const fw = s.R.clone().multiplyScalar(Math.cos(hd)).addScaledVector(s.F, Math.sin(hd)); fw.addScaledVector(d, -fw.dot(d)).normalize(); const xx = new V3().crossVectors(d, fw);
+  obj.quaternion.setFromRotationMatrix(lookM.makeBasis(xx, d, fw));
+}
+
+/* plants: one InstancedMesh per plot for sprouts and one for the crop */
+function seedPlants(p) {
+  const r = rng(101 + p.k * 17); p.plants = [];
+  ROWS.forEach(R => { const n = Math.max(3, Math.round(R * FSPAN / 1.02)); for (let j = 0; j < n; j++) { const u = (j + .5) / n, [x, y] = polarXY(p.k, u, (R - FR0) / (FR1 - FR0)), d = fieldDir(x, y);
+    const q = new THREE.Quaternion().setFromUnitVectors(UP, d).multiply(new THREE.Quaternion().setFromAxisAngle(UP, r() * TAU));
+    p.plants.push({ x, y, pos: surfL(d, .05), q, delay: r() * 1.2, ph: r() * TAU, sc: .85 + r() * .3, got: false }); } });
+  if (p.ims) { barren.remove(p.ims[0]); barren.remove(p.ims[1]); }
+  const a = new THREE.InstancedMesh(plantGeo('sprout'), PLANT_MAT, p.plants.length), b = new THREE.InstancedMesh(plantGeo(p.crop), PLANT_MAT, p.plants.length);
+  for (const im of [a, b]) { im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); barren.add(im); }
+  p.ims = [a, b];
+}
+const Z0 = new THREE.Matrix4().makeScale(0, 0, 0), swayQ = new THREE.Quaternion(), XAX = new V3(1, 0, 0);
+function updatePlants() {
+  const h = F.h;
+  for (const p of F.plots) { if (!p.ims) continue; const [a, b] = p.ims, f = CROPS[p.crop].f;
+    p.plants.forEach((pl, i) => { const hi = h - pl.delay;
+      const ss = smooth(2.2, 3.6, hi) * (1 - smooth(8.5, 10.5, hi)) * 1.1;
+      if (ss > .002) { dummy.position.copy(pl.pos); dummy.quaternion.copy(pl.q); dummy.scale.setScalar(ss * pl.sc); dummy.updateMatrix(); a.setMatrixAt(i, dummy.matrix); } else a.setMatrixAt(i, Z0);
+      let cs = pl.got ? 0 : smooth(8.4, 10, hi) * lerp(.35, 1, smooth(9, H_RIPE, hi)) * f * pl.sc;
+      if (pl.pop) cs *= 1 + Math.sin(Math.min(1, pl.pop) * Math.PI) * .25;
+      if (cs > .002) { dummy.position.copy(pl.pos); dummy.quaternion.copy(pl.q); if (hi >= H_RIPE) dummy.quaternion.multiply(swayQ.setFromAxisAngle(XAX, Math.sin(elapsed * 2.2 + pl.ph) * .07)); dummy.scale.setScalar(cs); dummy.updateMatrix(); b.setMatrixAt(i, dummy.matrix); } else b.setMatrixAt(i, Z0); });
+    a.instanceMatrix.needsUpdate = true; b.instanceMatrix.needsUpdate = true; }
+}
+
+/* water equipment + particles */
+const NP = 700, pPos = new Float32Array(NP * 3), pVel = [], pLife = new Float32Array(NP);
+for (let i = 0; i < NP; i++) pVel.push(new V3());
+const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const drops = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: LC('#a8ecff'), size: .26, transparent: true, opacity: .9, depthWrite: false, toneMapped: false })); drops.frustumCulled = false; barren.add(drops);
+let pNext = 0;
+function emit(p, v, life = 2) { const i = pNext = (pNext + 1) % NP; pPos.set([p.x, p.y, p.z], i * 3); pVel[i].copy(v); pLife[i] = life; }
+function tickDrops(dt) {
+  const tp = new V3();
+  for (let i = 0; i < NP; i++) { if (pLife[i] <= 0) continue; pLife[i] -= dt; tp.set(pPos[i * 3], pPos[i * 3 + 1], pPos[i * 3 + 2]); const L = tp.length(); pVel[i].addScaledVector(tp, -14 * dt / L); tp.addScaledVector(pVel[i], dt);
+    if (pLife[i] <= 0 || tp.length() < radAt(tp.clone().normalize()) + .05) { pLife[i] = 0; tp.set(0, 0, 0); } pPos.set([tp.x, tp.y, tp.z], i * 3); }
+  pGeo.attributes.position.needsUpdate = true;
+}
+function buildWater(kind) {
+  if (F.water) barren.remove(F.water.obj);
+  const s = F.site, g = new THREE.Group(), W = { kind, obj: g, t: 0 };
+  if (kind === 'can') {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.55, .65, 1.1, 20), mat('#ff7ab0', { roughness: .3 })); g.add(body);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.35, .55, .25, 20), mat('#ffffff')); cap.position.y = .65; g.add(cap);
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(.08, .12, 1.4, 8), mat('#ffffff')); sp.position.set(0, .25, .9); sp.rotation.x = 1.0; g.add(sp);
+    const rose = new THREE.Mesh(new THREE.CylinderGeometry(.22, .12, .14, 12), mat('#ffd23f')); rose.position.set(0, .6, 1.5); rose.rotation.x = 1.0; g.add(rose);
+    const hd = new THREE.Mesh(new THREE.TorusGeometry(.42, .08, 6, 16, Math.PI), mat('#ffffff')); hd.position.set(0, .7, -.2); hd.rotation.y = Math.PI / 2; g.add(hd);
+    W.tip = new V3(0, .6, 1.6);
+  } else if (kind === 'sprinkler') {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 2.4, 10), mat('#ffffff')); post.position.y = 1.2; g.add(post);
+    const head = new THREE.Group(); head.position.y = 2.5; g.add(head); W.head = head;
+    head.add(new THREE.Mesh(new THREE.SphereGeometry(.32, 14, 10), mat('#ffd23f', { roughness: .25 })));
+    for (let i = 0; i < 3; i++) { const a = i / 3 * TAU, arm = new THREE.Mesh(CG.cyl, mat('#7fd8ff')); arm.scale.set(.07, 1, .07); arm.rotation.z = Math.PI / 2; arm.rotation.y = a; arm.position.set(Math.cos(a) * .5, 0, -Math.sin(a) * .5); head.add(arm); }
+  } else if (kind === 'drip') {
+    const tank = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ color: LC('#7fd8ff'), transparent: true, opacity: .75, roughness: .1 })); tank.scale.set(.9, 1.1, .9); tank.position.y = 1.3; g.add(tank);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(.93, .93, .2, 20), mat('#ff4fa8')); band.position.y = 1.3; g.add(band);
+  } else {
+    const ice = new THREE.Mesh(new THREE.IcosahedronGeometry(.95, 1), new THREE.MeshStandardMaterial({ color: LC('#dff8ff'), emissive: LC('#3ab0ff'), emissiveIntensity: .55, roughness: .15, flatShading: true })); g.add(ice); W.ice = ice;
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: LC('#9fe8ff'), transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); glow.scale.set(4.5, 4.5, 1); g.add(glow);
+    W.drop = 0;
   }
-  greeners.push({ dir: o.dir, r0: 3.2, rMax: 8, r: 3.2, rate: 5, acc: 0, flowers: .25 });
-  Snd.place();
+  F.water = W; barren.add(g); placeWater(0); poof(surf(s.n, 2), '#bff4ff', 30, 6); Snd.place(); F.plots.forEach(p => p.dirty = true);
 }
-function makeWater(dir) {
-  const g = new THREE.Group();
-  const pond = new THREE.Mesh(new THREE.CircleGeometry(2.1, 40), new THREE.MeshStandardMaterial({ color: LC('#3fc0ff'), roughness: .08, metalness: .2, emissive: LC('#0a5aa0'), emissiveIntensity: .35 })); pond.rotation.x = -Math.PI / 2; pond.position.y = .35; g.add(pond);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(2.15, .16, 8, 40), mat('#ffffff')); rim.rotation.x = Math.PI / 2; rim.position.y = .38; g.add(rim);
-  const tw = new THREE.Group(); tw.position.set(2.6, 0, -.8); g.add(tw);
-  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; const l = new THREE.Mesh(new THREE.CylinderGeometry(.07, .09, 3.2, 6), mat('#ff9ad0')); l.position.set(Math.cos(a) * .55, 1.5, Math.sin(a) * .55); l.rotation.set(Math.sin(a) * .15, 0, -Math.cos(a) * .15); tw.add(l); }
-  const tank = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), mat('#8fe0ff', { roughness: .3 })); tank.position.y = 3.6; tank.scale.set(1, .85, 1); tw.add(tank);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, .22, 20), mat('#ff4fa8')); band.position.y = 3.6; tw.add(band);
-  const fn = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(60 * 3), 3)), new THREE.PointsMaterial({ color: LC('#bff4ff'), size: .22, transparent: true, depthWrite: false, toneMapped: false })); fn.frustumCulled = false; g.add(fn);
-  setOnSurface(g, dir, 2.2); barren.add(g); hideRocksNear(dir, 3.6);
-  paint(dir, 2.6, (c, r) => blob(c, r * 1.2, 'rgba(90,190,255,.9)'));
-  greeners.push({ dir, r0: 2.4, rMax: 15, r: 2.4, rate: 10, acc: 0, flowers: .35 });
-  const o = { type: 'water', dir, obj: g, fn, t0: performance.now() }; placed.push(o); movers.push({ fountain: o }); FARM.water++; poof(surf(dir, 1), '#bff4ff'); Snd.place(); return o;
+function placeWater(dt) {
+  const W = F.water; if (!W) return; W.t += dt; const on = F.holding;
+  if (W.kind === 'can') { const a = on ? W.t * .9 : -.4, r = on ? 4 : 1.6, h = on ? 3.2 : 1.6; placeOnField(W.obj, Math.cos(a) * r, Math.sin(a) * r, a + Math.PI / 2, h); W.obj.rotateX(on ? .5 : 0); }
+  else if (W.kind === 'comet') { W.drop = Math.min(1, W.drop + dt * .8); placeOnField(W.obj, 0, 0, W.t * .3, lerp(40, on ? 6.5 : 2.6, ease(W.drop)) + Math.sin(W.t * 1.5) * .3); W.ice.rotation.y += dt * (on ? 3 : .6); W.ice.rotation.x += dt * .3;
+    const sc = on ? 1 - F.gauge * .35 : 1 - F.gauge * .35; W.ice.scale.setScalar(Math.max(.5, sc)); }
+  else { placeOnField(W.obj, 0, 0, 0, 0); if (W.head) W.head.rotation.y += dt * (on ? 9 : .4); }
 }
-function makeHouse(dir) {
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.6, .5, 8), mat('#ffffff')); base.position.y = .1; g.add(base);
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.3, 28, 14, 0, TAU, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: LC('#e8fbff'), roughness: .05, metalness: .1, transparent: true, opacity: .35, depthWrite: false })); dome.position.y = .35; g.add(dome);
-  for (let i = 0; i < 4; i++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(2.3, .07, 6, 32, Math.PI), mat(['#ff4fa8', '#ffd23f', '#52e08a', '#3ac8ff'][i])); rib.position.y = .35; rib.rotation.y = i / 4 * Math.PI; g.add(rib); }
-  const glow = new THREE.MeshStandardMaterial({ color: LC('#9cff6a'), emissive: LC('#6aff3a'), emissiveIntensity: .7 });
-  for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, rr = i % 3 ? 1.3 : .4; const p = new THREE.Mesh(CG.ico, glow); p.position.set(Math.cos(a) * rr, .75, Math.sin(a) * rr); p.scale.setScalar(.32 + Math.random() * .15); g.add(p); }
-  const light = new THREE.PointLight(LC('#c0ff8a'), .9, 9); light.position.y = 1.5; g.add(light);
-  setOnSurface(g, dir, 2.6); barren.add(g); hideRocksNear(dir, 3.4);
-  paint(dir, 2.9, (c, r) => blob(c, r * 1.1, 'rgba(255,255,255,.85)'));
-  greeners.push({ dir, r0: 3, rMax: 10, r: 3, rate: 6, acc: 0, flowers: .45 });
-  const o = { type: 'house', dir, obj: g }; placed.push(o); FARM.house++; poof(surf(dir, 1), '#ffffff'); Snd.place(); return o;
+function emitWater(dt) {
+  const W = F.water, s = F.site, n = s.n; let k = Math.round(dt * 140);
+  const L = (x, y, h) => fieldDir(x, y).multiplyScalar(radAt(fieldDir(x, y)) + h);
+  for (let i = 0; i < k; i++) {
+    if (W.kind === 'can') { const tip = W.tip.clone().applyQuaternion(W.obj.quaternion).multiplyScalar(.95).add(W.obj.position); const v = new V3((Math.random() - .5), (Math.random() - .5), (Math.random() - .5)).multiplyScalar(1.4).addScaledVector(n, -1); emit(tip, v, 1.2); }
+    else if (W.kind === 'sprinkler') { const a = W.head.rotation.y + Math.floor(Math.random() * 3) / 3 * TAU + (Math.random() - .5) * .3, sp = 3.4 + Math.random() * 3.6; const head = L(0, 0, 2.5); const out = s.R.clone().multiplyScalar(Math.cos(-a)).addScaledVector(s.F, Math.sin(-a)); emit(head, out.multiplyScalar(sp).addScaledVector(n, 5.5), 2); }
+    else if (W.kind === 'drip') { const p = F.plots[Math.floor(Math.random() * 3)], R = ROWS[Math.floor(Math.random() * 4)], [x, y] = polarXY(p.k, Math.random(), (R - FR0) / (FR1 - FR0)); emit(L(x, y, .12), n.clone().multiplyScalar(1.2 + Math.random()), .35); }
+    else { const r = Math.sqrt(Math.random()) * 6.3, a = Math.random() * TAU; emit(L(r * Math.cos(a), r * Math.sin(a), 7 + Math.random() * 2), n.clone().multiplyScalar(-6), 1.6); }
+  }
 }
-function makeMachine(dir) {
-  const isDrone = FARM.machine % 2 === 1, g = new THREE.Group();
-  if (!isDrone) {
-    const body = new THREE.Mesh(CG.ball, mat('#ffd23f', { roughness: .3 })); body.scale.set(.9, .6, 1.3); body.position.y = 1; g.add(body);
-    const cab = new THREE.Mesh(CG.ball, new THREE.MeshStandardMaterial({ color: LC('#ff9ad0'), transparent: true, opacity: .7, roughness: .1 })); cab.scale.set(.6, .55, .6); cab.position.set(0, 1.55, -.3); g.add(cab);
-    for (const [x, z, r] of [[-.85, .7, .45], [.85, .7, .45], [-.9, -.6, .6], [.9, -.6, .6]]) { const w = new THREE.Mesh(CG.cyl, mat('#4a1a6a')); w.scale.set(r, .3, r); w.rotation.z = Math.PI / 2; w.position.set(x, r, z); g.add(w); }
-    const chim = new THREE.Mesh(CG.cyl, mat('#ffffff')); chim.scale.set(.1, .5, .1); chim.position.set(.3, 1.6, .7); g.add(chim);
+
+/* extra equipment */
+function buildExtra(key) {
+  const s = F.site, g = new THREE.Group();
+  if (key === 'dome') {
+    const dm = new THREE.Mesh(new THREE.SphereGeometry(FIELD_R + .5, 48, 16, 0, TAU, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: LC('#e8fbff'), roughness: .05, metalness: .1, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide })); g.add(dm);
+    for (let i = 0; i < 6; i++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(FIELD_R + .5, .09, 6, 48, Math.PI), mat(['#ff4fa8', '#ffd23f', '#52e08a', '#3ac8ff', '#c9a0ff', '#ffffff'][i], { emissive: LC('#ffffff'), emissiveIntensity: .15 })); rib.rotation.y = i / 6 * Math.PI; g.add(rib); }
+    g.position.copy(surfL(s.n, -.2)); orient(g, s.n);
+  } else if (key === 'solar') {
+    const th = 150 * Math.PI / 180, cx = Math.cos(th) * 9.6, cy = Math.sin(th) * 9.6;
+    for (let i = -1; i <= 1; i++) for (let j = 0; j < 2; j++) { const u = new THREE.Group(); const pnl = new THREE.Mesh(new THREE.BoxGeometry(1.5, .08, 1), new THREE.MeshStandardMaterial({ color: LC('#2346b8'), metalness: .5, roughness: .2, emissive: LC('#1a3aa0'), emissiveIntensity: .25 })); pnl.position.y = .9; pnl.rotation.x = -.5; u.add(pnl);
+      const leg = new THREE.Mesh(CG.cyl, mat('#ffffff')); leg.scale.set(.06, .9, .06); leg.position.y = .45; u.add(leg); const t = th + Math.PI / 2; placeOnField(u, cx + Math.cos(t) * i * 1.7 + Math.cos(th) * j * 1.3, cy + Math.sin(t) * i * 1.7 + Math.sin(th) * j * 1.3, th + Math.PI, 0); g.add(u); }
   } else {
     const body = new THREE.Mesh(CG.ball, mat('#ffffff', { roughness: .3 })); body.scale.set(.7, .3, .7); g.add(body);
     const eye = new THREE.Mesh(CG.ball, new THREE.MeshBasicMaterial({ color: LC('#7ff8ff'), toneMapped: false })); eye.scale.setScalar(.18); eye.position.set(0, 0, .62); g.add(eye);
     const rots = []; for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + Math.PI / 4, arm = new THREE.Mesh(CG.cyl, mat('#ff4fa8')); arm.scale.set(.06, 1, .06); arm.rotation.z = Math.PI / 2; arm.rotation.y = a; arm.position.set(Math.cos(a) * .55, 0, -Math.sin(a) * .55); g.add(arm);
       const rot = new THREE.Mesh(CG.cyl, new THREE.MeshStandardMaterial({ color: LC('#ffffff'), transparent: true, opacity: .55 })); rot.scale.set(.55, .02, .1); rot.position.set(Math.cos(a) * 1.05, .18, -Math.sin(a) * 1.05); g.add(rot); rots.push(rot); }
-    g.userData.rots = rots;
-    const mist = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(50 * 3), 3)), new THREE.PointsMaterial({ color: LC('#bff4ff'), size: .2, transparent: true, opacity: .8, depthWrite: false, toneMapped: false })); mist.frustumCulled = false; g.add(mist); g.userData.mist = mist;
+    g.userData.rots = rots; g.userData.drone = true;
   }
-  g.scale.setScalar(.95); barren.add(g);
-  const m = { type: 'machine', drone: isDrone, obj: g, dir: dir.clone(), target: null, fwd: null, t: Math.random() * 10, acc: 0 };
-  placed.push({ type: 'machine', dir: m.dir, mover: m }); movers.push({ machine: m }); FARM.machine++; poof(surf(dir, 1), '#fff3a0'); Snd.place(); return m;
+  barren.add(g); g.scale.setScalar(.001); growers.push({ obj: g, sc: 1, t: 0, dur: 1 }); return g;
 }
-function setOnSurface(obj, dir, footR) { let r = 0; for (let k = 0; k < 8; k++) r = Math.max(r, radAt(offsetDir(dir, k / 8 * TAU, footR))); r = Math.max(r, radAt(dir)); obj.position.copy(dir).multiplyScalar(r - .2); orient(obj, dir, Math.random() * TAU); }
-function poof(pos, color) { burst(pos, color, 26, 5); }
+function setExtra(key, on) {
+  if (on && !F.extras[key]) { F.extras[key] = buildExtra(key); Snd.place(); poof(surf(F.site.n, 3), '#ffffff', 30, 6); }
+  if (!on && F.extras[key]) { barren.remove(F.extras[key]); delete F.extras[key]; Snd.pop(); }
+}
+
+/* =================================================================== farm: camera */
+const camC = { p: new V3(), l: new V3(), u: new V3(0, 1, 0), init: false };
+function siteGoal() {
+  const s = F.site, portrait = camera.aspect < 1, vf = 25 * Math.PI / 180, hf = Math.atan(Math.tan(vf) * camera.aspect);
+  let dist = Math.max(7.9 / Math.tan(hf), (portrait ? 8.6 : 10.8) / Math.tan(vf)) * F.zoom; if (F.ff) dist *= lerp(1, 2.3, Math.sin(clamp(F.ff.t / F.ff.dur, 0, 1) * Math.PI));
+  const tilt = portrait ? .62 : .72, back = s.F.clone().negate().applyAxisAngle(s.n, F.yaw);
+  const ctr = surfL(s.n).addScaledVector(back, portrait ? 2.4 : 1.2);
+  const p = ctr.clone().addScaledVector(s.n, dist * Math.cos(tilt)).addScaledVector(back, dist * Math.sin(tilt));
+  return { p: barren.localToWorld(p), l: barren.localToWorld(ctr), u: s.n.clone().applyQuaternion(barren.quaternion) };
+}
+function updateFarmCam(dt) {
+  if (!camC.init) { camC.p.copy(camera.position); camC.l.copy(camera.getWorldDirection(new V3()).multiplyScalar(50).add(camera.position)); camC.u.copy(camera.up); camC.init = true; }
+  const dr = barren.rotation.y - (F.lastRot ?? barren.rotation.y); F.lastRot = barren.rotation.y;
+  if (dr && F.cam === 'site') { for (const v of [camC.p, camC.l]) v.sub(B.c).applyAxisAngle(UP, dr).add(B.c); camC.u.applyAxisAngle(UP, dr); }
+  let goal;
+  if (F.cam === 'site' && F.site) goal = siteGoal();
+  else { if (performance.now() - lastDrag > 5000 && !F.focus) orbit.tAz += dt * .05; orbit.az += (orbit.tAz - orbit.az) * Math.min(1, dt * 4); orbit.el += (orbit.tEl - orbit.el) * Math.min(1, dt * 4); orbit.dist += (orbit.tDist - orbit.dist) * Math.min(1, dt * 3);
+    goal = { p: orbitPos(), l: B.c.clone(), u: UP.clone() }; }
+  const k = 1 - Math.exp(-dt * (F.cam === 'site' ? 2.6 : 6));
+  camC.p.lerp(goal.p, k); camC.l.lerp(goal.l, k); camC.u.lerp(goal.u, k).normalize();
+  camera.position.copy(camC.p); camera.up.copy(camC.u); camera.lookAt(camC.l); camera.fov += (50 - camera.fov) * Math.min(1, dt * 2); camera.updateProjectionMatrix();
+}
+function focusDir(localDir, dist) { const d = localDir.clone().applyQuaternion(barren.quaternion); orbit.tAz = Math.atan2(d.x, d.z); orbit.tEl = clamp(Math.asin(d.y), -1.2, 1.2); while (orbit.tAz - orbit.az > Math.PI) orbit.tAz -= TAU; while (orbit.tAz - orbit.az < -Math.PI) orbit.tAz += TAU; orbit.tDist = dist || fitDist() * .75; }
+
+/* =================================================================== farm: UI helpers */
+const ui = { msg: $('#fMsg'), sub: $('#fSub'), sheet: $('#sheet'), redo: $('#fRedo'), pins: $('#pins'), hand: $('#hand'), prog: $('#prog') };
+function say(m, sub = '') { if (ui.msg.textContent !== m) { $('#fBub').classList.add('bump'); setTimeout(() => $('#fBub').classList.remove('bump'), 260); } ui.msg.textContent = m; ui.sub.textContent = sub; }
+let stampT; function stamp(t, sub = '', ms = 1500) { const s = $('#stamp'); s.innerHTML = t + (sub ? `<small>${sub}</small>` : ''); s.classList.add('on'); clearTimeout(stampT); stampT = setTimeout(() => s.classList.remove('on'), ms); Snd.fanfare(); }
+let toastT; function toast(t, ok) { const e = $('#toast'); e.textContent = t; e.classList.toggle('ok', !!ok); e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200); if (!ok) Snd.nope(); }
+function sheet(html) { if (html == null) { ui.sheet.hidden = true; ui.sheet.innerHTML = ''; return; } ui.sheet.innerHTML = html; ui.sheet.hidden = false; ui.sheet.style.animation = 'none'; void ui.sheet.offsetWidth; ui.sheet.style.animation = ''; }
+const imgOf = k => IMG[k] ? IMG[k].src : '';
+function setTop(i) { $('#fStepN').textContent = `STEP ${i + 1} / 7`; $('#fStepL').textContent = STEPS[i][1]; document.querySelectorAll('#fDots i').forEach((e, j) => { e.className = j < i ? 'done' : j === i ? 'cur' : ''; }); }
+function redo(fn) { if (!fn) { ui.redo.hidden = true; return; } ui.redo.hidden = false; ui.redo.onclick = () => { Snd.pop(); fn(); }; }
+function showProg(on) { ui.prog.hidden = !on; if (on) ui.prog.innerHTML = F.plots.map((p, i) => `<div data-i="${i}">区画${i + 1}<i><u></u></i></div>`).join(''); }
+function setProg(i, f, cur) { const d = ui.prog.children[i]; if (!d) return; d.querySelector('u').style.width = Math.round(f * 100) + '%'; d.classList.toggle('cur', !!cur); }
+/* plot labels */
+function plotLabels(on) { ui.pins.querySelectorAll('.plab').forEach(e => e.remove()); if (!on) return; F.plots.forEach((p, i) => { const e = document.createElement('div'); e.className = 'plab'; e.dataset.i = i; ui.pins.appendChild(e); }); refreshLabels(); }
+function refreshLabels() { ui.pins.querySelectorAll('.plab').forEach(e => { const p = F.plots[+e.dataset.i]; e.innerHTML = `<em>${p.k + 1}</em>${p.crop ? `<img src="${imgOf(p.crop)}" alt="">${CROPS[p.crop].n}` : '区画' + (p.k + 1)}`; e.classList.toggle('cur', F.step === 'choose' && F.cur === p.k); }); }
+/* the ghost hand that shows how to move */
+function handPath(pts, label) { F.handPath = pts; F.handT = 0; $('#handL').textContent = label || ''; ui.hand.classList.toggle('on', !!pts); }
+function tickHand(dt) {
+  if (!F.handPath) { ui.hand.classList.remove('on'); return; }
+  F.idle += dt; const show = F.idle > (F.handSeen ? 5 : 0); ui.hand.classList.toggle('on', show && !F.drag); if (!show) return;
+  F.handT += dt; const P = F.handPath, per = 2.6, t = (F.handT % per) / per, segN = P.length - 1, f = Math.min(segN - 1e-4, ease(Math.min(1, t * 1.15)) * segN), i = Math.floor(f), w = f - i;
+  const x = lerp(P[i][0], P[i + 1][0], w), y = lerp(P[i][1], P[i + 1][1], w), sp = screenOf(surfL(fieldDir(x, y), .3));
+  ui.hand.style.transform = `translate(${sp.x.toFixed(1)}px,${sp.y.toFixed(1)}px)`;
+  ui.hand.classList.toggle('press', t < .08);
+}
+
+/* =================================================================== farm: steps */
+function go(step) {
+  F.step = step; F.idle = 0; F.handSeen = false; handPath(null); sheet(null); redo(null); showProg(false); $('#hold').hidden = true; $('#basket').hidden = true;
+  const si = STEPS.findIndex(s => s[0] === step); setTop(si); F.plots.forEach(p => { p.mesh.material.emissiveIntensity = 0; p.dirty = true; });
+  if (F.mode === 'real' && step !== 'harvest') { S.step = step; save(); }
+  ({ site: stepSite, till: stepTill, choose: stepChoose, sow: stepSow, water: stepWater, wait: stepWait, harvest: stepHarvest })[step]();
+}
+
+/* 1 ─ choose where */
+function stepSite() {
+  F.cam = 'orbit'; F.focus = null; orbit.tDist = fitDist() * 1.05;
+  say('まずは農地を選んでみよう！', '光っている3つの場所から、ひとつタップ。指で惑星を回せるよ');
+  ui.pins.innerHTML = ''; F.pins = F.cands.map((d, i) => { const b = document.createElement('button'); b.className = 'pin'; b.innerHTML = `<i>${'ABC'[i]}</i><span>${SITE_INFO[i].n}</span>`; b.onclick = e => { e.stopPropagation(); pickSite(i); }; ui.pins.appendChild(b);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(FIELD_R - .4, FIELD_R + .3, 64), new THREE.MeshBasicMaterial({ color: LC('#7fd8ff'), transparent: true, opacity: .9, depthTest: false, side: THREE.DoubleSide, toneMapped: false }));
+    ring.position.copy(surfL(d, 1.2)); orient(ring, d); ring.rotateX(-Math.PI / 2); ring.renderOrder = 5; barren.add(ring); return { b, ring, d }; });
+  F.sel = -1;
+}
+function pickSite(i) {
+  F.sel = i; Snd.pop(); F.focus = F.cands[i]; focusDir(F.cands[i], fitDist() * .72); F.pins.forEach((p, j) => p.b.classList.toggle('sel', j === i));
+  const I = SITE_INFO[i], st = ['日当たり', '水の近さ', '風よけ'];
+  say(`「${I.n}」はどうかな？`, 'よければ「ここにする」。ほかの場所もタップで見くらべられるよ');
+  sheet(`<h3><em>${'ABC'[i]}</em>${I.n}</h3><p>${I.d}</p><div class="stats">${st.map((t, j) => `<div>${t}<b>${'★'.repeat(I.st[j])}${'☆'.repeat(3 - I.st[j])}</b></div>`).join('')}</div><div class="row"><button class="btn ghost" id="sOther">ほかを見る</button><button class="btn go" id="sOk">ここにする</button></div>`);
+  $('#sOther').onclick = () => { Snd.pop(); sheet(null); F.focus = null; F.pins.forEach(p => p.b.classList.remove('sel')); orbit.tDist = fitDist() * 1.05; say('まずは農地を選んでみよう！', '光っている3つの場所から、ひとつタップ'); };
+  $('#sOk').onclick = () => confirmSite(i);
+}
+function confirmSite(i) {
+  sheet(null); F.pins.forEach(p => { p.b.remove(); barren.remove(p.ring); }); F.pins = [];
+  S.site = i; F.site = siteFrame(F.cands[i]); F.focus = null; buildField(true); save();
+  stamp('農地けってい！', SITE_INFO[i].n + 'に、円い畑をつくろう'); F.cam = 'site'; F.yaw = 0;
+  setTimeout(() => go('till'), 1900);
+}
+function applyCandsAndSite() {   // used when coming back with a save
+  F.cands = S.cands.map(a => new V3(...a)); decorateCands();
+  if (S.site != null) { F.site = siteFrame(F.cands[S.site]); buildField(false); }
+}
+
+/* 2 ─ till */
+function stepTill() {
+  F.cam = 'site'; say('土を耕して、畑を準備しよう！', 'トラクターを指で動かして、3つの区画をなぞろう');
+  if (!F.tractor) F.tractor = buildTractor(); const T = F.tractor; T.x = T.tx = 0; T.y = T.ty = 0; T.obj.visible = true; placeOnField(T.obj, 0, 0, T.hd);
+  showProg(true); F.cur = 0; F.plots.forEach((p, i) => setProg(i, tillFrac(p), i === 0));
+  const c = FCEN[0], R = 4.1; handPath([[0, 0], [R * Math.cos(c - .75), R * Math.sin(c - .75)], [R * Math.cos(c + .75), R * Math.sin(c + .75)], [5.4 * Math.cos(c + .2), 5.4 * Math.sin(c + .2)], [5.4 * Math.cos(c - .75), 5.4 * Math.sin(c - .75)]], 'ドラッグ');
+  redo(() => { F.plots.forEach(p => { p.till.fill(0); p.done.till = 0; p.dirty = true; }); F.plots.forEach((p, i) => setProg(i, 0, i === 0)); toast('耕すところから、やり直し', true); });
+}
+const tillFrac = p => { let n = 0; for (let i = 0; i < p.till.length; i++) n += p.till[i]; return n / p.till.length; };
+function tillAt(x, y) {
+  let hit = false; const R2 = 1.25 * 1.25;
+  for (const p of F.plots) { if (p.done.till) continue; let ch = 0; for (let i = 0; i < p.cells.length; i++) { if (p.till[i]) continue; const c = p.cells[i]; if ((c[0] - x) ** 2 + (c[1] - y) ** 2 < R2) { p.till[i] = 1; ch++; } }
+    if (ch) { hit = true; p.dirty = true; const f = tillFrac(p); setProg(p.k, f, true); if (f > .86) { p.till.fill(1); p.done.till = 1; setProg(p.k, 1, false); Snd.place(); poof(surf(fieldDir(...polarXY(p.k, .5, .5)), 1), '#d8a46a', 40, 7); toast(`区画${p.k + 1} 耕せた！`, true); } } }
+  if (F.plots.every(p => p.done.till) && F.step === 'till' && !F.busy) { F.busy = true; handPath(null); setTimeout(() => { F.busy = false; F.tractor.obj.visible = false; stamp('耕せた！', 'ふかふかの土になった'); greeners.push({ dir: F.site.n, r0: FIELD_R + .5, rMax: FIELD_R + 5, r: FIELD_R + .5, rate: 7, acc: 0, flowers: .2 }); setTimeout(() => go('choose'), 1500); }, 500); }
+  return hit;
+}
+function tickTractor(dt) {
+  const T = F.tractor; if (!T || !T.obj.visible) return; const dx = T.tx - T.x, dy = T.ty - T.y, d = Math.hypot(dx, dy);
+  if (d > .05) { const step = Math.min(d, 11 * dt); T.x += dx / d * step; T.y += dy / d * step; const want = Math.atan2(dy, dx); T.hd += wrapA(want - T.hd) * Math.min(1, dt * 10);
+    T.acc += step; T.snd += dt; if (T.snd > .11) { T.snd = 0; Snd.noise(.09, 160 + Math.random() * 60, .16); }
+    if (T.acc > .45) { T.acc = 0; tillAt(T.x - Math.cos(T.hd) * .9, T.y - Math.sin(T.hd) * .9); if (Math.random() < .5) burst(surf(fieldDir(T.x, T.y), .4), '#c89060', 4, 2.5); } }
+  placeOnField(T.obj, T.x, T.y, T.hd, Math.abs(Math.sin(elapsed * 30)) * .04 * (d > .05 ? 1 : 0));
+}
+
+/* 3 ─ choose seeds for each plot */
+function stepChoose() {
+  F.cam = 'site'; F.cur = F.plots.findIndex(p => !p.crop); if (F.cur < 0) F.cur = 0; plotLabels(true); seedSheet();
+  redo(() => { F.plots.forEach(p => p.crop = null); F.cur = 0; refreshLabels(); seedSheet(); toast('種えらびを、やり直し', true); });
+}
+function seedSheet() {
+  const all = F.plots.every(p => p.crop), k = F.cur;
+  say(all ? 'これでいい？' : 'どの種をまく？', all ? '区画をタップすると、種を変えられるよ' : `区画${k + 1}にまく種を選ぼう`);
+  F.plots.forEach(p => p.mesh.material.emissiveIntensity = 0); refreshLabels();
+  sheet(`<h3><em>PLOT ${k + 1}</em>${all ? '3つの区画がきまった' : `区画${k + 1}の種`}</h3><div class="cards c3">${Object.keys(CROPS).map(c => `<button class="card${F.plots[k].crop === c ? ' on' : ''}" data-c="${c}"><img src="${imgOf(c)}" alt=""><b>${CROPS[c].n}</b><span class="tag">水 ${WL[CROPS[c].w]}</span></button>`).join('')}</div>
+    <div class="row"><button class="btn${all ? ' go' : ''}" id="cOk" ${all ? '' : 'style="opacity:.5"'}>${all ? 'この種でまく' : `のこり ${F.plots.filter(p => !p.crop).length} 区画`}</button></div>`);
+  ui.sheet.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    F.plots[k].crop = b.dataset.c; Snd.pop(); poof(surf(fieldDir(...polarXY(k, .5, .5)), 1.5), CROPS[b.dataset.c].seed, 22, 5); refreshLabels();
+    const nx = F.plots.findIndex(p => !p.crop); if (nx >= 0) { F.cur = nx; } seedSheet(); });
+  $('#cOk').onclick = () => { if (!F.plots.every(p => p.crop)) return toast('まだ種が決まっていない区画があるよ'); S.crops = F.plots.map(p => p.crop); go('sow'); };
+}
+function tapPlot(x, y) { const pa = plotAt(x, y, .6); if (!pa) return false; if (F.step === 'choose') { F.cur = pa.k; Snd.pop(); seedSheet(); return true; } return false; }
+
+/* 4 ─ sow */
+function stepSow() {
+  F.cam = 'site'; plotLabels(true); showProg(true); F.cur = F.plots.findIndex(p => !p.done.sow); if (F.cur < 0) F.cur = 0; sowGuide();
+  redo(() => { F.plots.forEach(p => { p.segs.forEach(s => s.fill(0)); p.done.sow = 0; p.dirty = true; if (p.ims) { barren.remove(p.ims[0]); barren.remove(p.ims[1]); p.ims = null; } }); F.cur = 0; sowGuide(); toast('種まきを、やり直し', true); });
+}
+const sowFrac = p => { let a = 0, n = 0; p.segs.forEach(s => { for (let i = 0; i < s.length; i++) { a += s[i]; n++; } }); return a / n; };
+function sowGuide() {
+  const k = F.cur, p = F.plots[k]; say('畝にそって、種をまこう', `区画${k + 1}（${CROPS[p.crop].n}）の点線を、指でなぞろう`);
+  F.plots.forEach((q, i) => { setProg(i, sowFrac(q), i === k); q.dirty = true; });
+  const c = FCEN[k], pts = []; [3.5, 4.5].forEach((R, j) => { const a0 = c + (j ? .8 : -.8), a1 = c + (j ? -.8 : .8); pts.push([R * Math.cos(a0), R * Math.sin(a0)], [R * Math.cos(a1), R * Math.sin(a1)]); }); handPath(pts, 'なぞる');
+}
+function sowAt(x, y) {
+  const pa = plotAt(x, y, .5); if (!pa) return false; const p = F.plots[pa.k]; if (p.done.sow) return true; let ch = 0;
+  ROWS.forEach((R, ri) => { if (Math.abs(pa.r - R) > .85) return; const sg = p.segs[ri], n = sg.length; for (let s = 0; s < n; s++) { if (sg[s]) continue; const [sx, sy] = polarXY(p.k, (s + .5) / n, (R - FR0) / (FR1 - FR0)); if ((sx - x) ** 2 + (sy - y) ** 2 < 1.05) { sg[s] = 1; ch++; burst(surf(fieldDir(sx, sy), .6), CROPS[p.crop].seed, 5, 2.2); } } });
+  if (ch) { p.dirty = true; Snd.tone(900 + Math.random() * 500, .05, 'triangle', .12); const f = sowFrac(p); setProg(p.k, f, p.k === F.cur);
+    if (f > .84) { p.segs.forEach(s => s.fill(1)); p.done.sow = 1; seedPlants(p); setProg(p.k, 1, false); Snd.place(); toast(`区画${p.k + 1} まけた！`, true);
+      const nx = F.plots.findIndex(q => !q.done.sow); if (nx >= 0) { F.cur = nx; sowGuide(); }
+      else if (!F.busy) { F.busy = true; handPath(null); setTimeout(() => { F.busy = false; stamp('種まき完了！', '芽が出るのが楽しみ'); setTimeout(() => go('water'), 1500); }, 400); } } }
+  return true;
+}
+
+/* 5 ─ water: pick a way, then hold */
+function stepWater() {
+  F.cam = 'site'; plotLabels(false); F.gauge = 0; F.over = false;
+  if (S.water && F.water) return holdUI(); waterSheet();
+}
+function waterSheet() {
+  $('#hold').hidden = true; say('作物に必要な水を届けよう！', '水やりの方法を選ぼう');
+  sheet(`<h3><em>WATER</em>水やりの方法</h3><div class="cards c2">${Object.entries(WATER).map(([k, w]) => `<button class="card${S.water === k ? ' on' : ''}" data-w="${k}">${SVG[k]}<b>${w.n}</b><small>${w.d}</small></button>`).join('')}</div>`);
+  ui.sheet.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { S.water = b.dataset.w; buildWater(S.water); holdUI(); });
+}
+function holdUI() {
+  sheet(null); const need = F.plots.reduce((a, p) => a + CROPS[p.crop].w, 0) / 3, w = .2 + WATER[S.water].wide, c = .5 + .13 * (need - 1);
+  F.zone = [c - w / 2, c + w / 2]; F.gauge = 0; F.over = false; drawGauge();
+  say('作物に必要な水を届けよう！', `ボタンを長押し。ゲージが緑のゾーンに入ったら指をはなそう（${WL[Math.round(need)]}がすき）`);
+  $('#hold').hidden = false; $('#holdChg').onclick = () => { Snd.pop(); F.holding = false; waterSheet(); };
+  redo(() => { F.gauge = 0; F.over = false; F.plots.forEach(p => { p.wet = 0; p.dirty = true; }); drawGauge(); toast('水やりを、やり直し', true); });
+}
+const CIRC = 2 * Math.PI * 66;
+function drawGauge() { $('#hFill').setAttribute('stroke-dasharray', `${(F.gauge * CIRC).toFixed(1)} ${CIRC}`); $('#hZone').setAttribute('stroke-dasharray', `0 ${(F.zone[0] * CIRC).toFixed(1)} ${((F.zone[1] - F.zone[0]) * CIRC).toFixed(1)} ${CIRC}`); $('#hFill').setAttribute('stroke', F.over ? '#ff4fa8' : F.gauge >= F.zone[0] && F.gauge <= F.zone[1] ? '#9cff6a' : '#7fd8ff'); }
+function holdStart(e) { if (e) e.preventDefault(); if (F.step !== 'water' || F.over || F.busy) return; Snd.init(); F.holding = true; $('#holdBtn').classList.add('down'); $('#holdL').textContent = '水やり中…'; }
+function holdEnd() {
+  if (!F.holding) return; F.holding = false; $('#holdBtn').classList.remove('down'); $('#holdL').textContent = '長押しで水やり';
+  if (F.over) return; const g = F.gauge;
+  if (g < F.zone[0]) { toast('もう少し！ もう一度長押ししよう'); return; }
+  if (g <= F.zone[1]) return waterDone();
+  waterOver();
+}
+function waterOver() { F.over = true; F.holding = false; $('#holdBtn').classList.remove('down'); drawGauge(); toast('水が多すぎ！ 土がかわくまで待とう'); Snd.nope(); F.drain = true; }
+function waterDone() {
+  F.busy = true; $('#hold').hidden = true; redo(null); F.plots.forEach(p => { p.wet = .85; p.dirty = true; }); stamp('水やりOK！', 'ちょうどいい水の量');
+  greeners.push({ dir: F.site.n, r0: FIELD_R + .5, rMax: FIELD_R + 8, r: FIELD_R + .5, rate: 9, acc: 0, flowers: .3 });
+  setTimeout(() => { F.busy = false; extrasSheet(); }, 1500);
+}
+function extrasSheet() {
+  say('設備をたすと、もっと育てやすくなる', 'なくてもOK。いくつでも選べるよ');
+  const draw = () => { sheet(`<h3><em>OPTION</em>追加の設備</h3><div class="cards c3">${Object.entries(EXTRA).map(([k, x]) => `<button class="card${F.extras[k] ? ' on' : ''}" data-x="${k}">${SVG[k]}<b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div>
+    <div class="row"><button class="btn go" id="xOk">${Object.keys(F.extras).length ? 'これで決定' : '設備なしで進む'}</button></div>`);
+    ui.sheet.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { setExtra(b.dataset.x, !F.extras[b.dataset.x]); draw(); });
+    $('#xOk').onclick = () => { S.extras = Object.keys(F.extras); S.plantedAt = Date.now() - DEBUG_H * 3.6e6; F.h = 0; go('wait'); }; };
+  draw();
+}
+
+/* 6 ─ wait (real time) or fast-forward */
+function stepWait() {
+  F.cam = 'site'; F.mode = 'real'; $('#fMode').hidden = true; F.h = realH(); F.harvestedN = 0; F.plots.forEach(p => p.plants.forEach(pl => pl.got = false));
+  if (F.h >= H_RIPE) return go('harvest');
+  waitSheet(false);
+}
+function waitSheet(mini) {
+  const h = realH(), t0 = S.plantedAt - DEBUG_H * 3.6e6, ms = [['種まき', 0, '🌱'], ['芽が出る', H_SPROUT], ['若葉', H_YOUNG], ['収穫', H_RIPE]];
+  say('次の農作業まで、少し時間をおこう。', h < H_SPROUT ? '3時間ほどで芽が出て、明日には収穫できるよ' : h < H_YOUNG ? '芽が出たよ！ もう少しで若葉になる' : 'ぐんぐん育ってる。もうすぐ収穫！');
+  if (mini) { sheet(`<div class="mini"><div class="cd"><small>収穫まで</small>${fmtLeft(H_RIPE - h)}</div><button class="btn" id="wFF">早送りで見る</button></div>`); $('#wFF').onclick = startFF; return; }
+  sheet(`<h3><em>GROWING</em>あなたの畑は、育ちはじめた</h3><div class="tl"><div class="bar" style="width:calc((100% - 28px) * ${clamp(h / H_RIPE, 0, 1).toFixed(3)})"></div>${ms.map(([n, hh], i) => `<div class="ms${h >= hh ? ' on' : ''}"><i>${['●', '●', '●', '★'][i]}</i>${n}<b>${i ? fmtClock(t0 + hh * 3.6e6) : 'いま'}</b></div>`).join('')}</div>
+    <div class="cd"><small>収穫まで あと</small>${fmtLeft(H_RIPE - h)}</div>
+    <p style="text-align:center">ページを閉じても、惑星はこのスマホに保存されるよ。QRコードからまた来てね。</p>
+    <div class="row"><button class="btn ghost" id="wLater">また来る</button><button class="btn go" id="wFF">早送りで見てみる</button></div>`);
+  $('#wFF').onclick = startFF; $('#wLater').onclick = () => { Snd.pop(); toast('保存しました。またね！', true); F.cam = 'orbit'; focusDir(F.site.n, fitDist() * .9); waitSheet(true); };
+}
+function startFF() {
+  Snd.whoosh(); sheet(null); F.cam = 'site'; F.mode = 'preview'; $('#fMode').hidden = false; $('#ffClock').hidden = false; plotLabels(false);
+  F.ff = { t: 0, dur: 9, h0: realH(), h1: H_RIPE + 1.3, ms: 0 }; say('時間を早送り！', '昼と夜をくりかえして、作物が育っていくよ');
+}
+function tickFF(dt) {
+  const f = F.ff; f.t += dt; const k = clamp(f.t / f.dur, 0, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, hPrev = F.h;
+  F.h = lerp(f.h0, f.h1, e); barren.rotation.y += (F.h - hPrev) / 24 * TAU;
+  $('#ffT').textContent = '+' + Math.floor(F.h) + '時間'; $('#ffB').style.width = (k * 100).toFixed(1) + '%';
+  const marks = [[H_SPROUT, '芽が出た！'], [H_YOUNG, 'ぐんぐん育つ'], [H_RIPE, '実った！']];
+  if (f.ms < 3 && F.h >= marks[f.ms][0]) { stamp(marks[f.ms][1], '', 1100); greeners.push({ dir: F.site.n, r0: FIELD_R + .5, rMax: FIELD_R + 8 + f.ms * 5, r: FIELD_R + 2, rate: 16, acc: 0, flowers: .3 + f.ms * .15 }); f.ms++; }
+  if (k >= 1) { F.ff = null; $('#ffClock').hidden = true; setTimeout(() => go('harvest'), 600); }
+}
+
+/* 7 ─ harvest */
+function stepHarvest() {
+  F.cam = 'site'; F.h = Math.max(F.h, H_RIPE + .5); $('#fMode').hidden = F.mode !== 'preview'; F.plots.forEach(p => p.plants.forEach(pl => pl.got = false));
+  F.total = F.plots.reduce((a, p) => a + p.plants.length, 0); F.harvestedN = 0; F.gotN = 0; F.busy = false; $('#bN').textContent = 0; $('#bT').textContent = F.total; $('#basket').hidden = false;
+  say('いよいよ収穫の時間！', '実った作物を、指でなぞって収穫しよう');
+  const c = FCEN[1]; handPath([[3 * Math.cos(c - .8), 3 * Math.sin(c - .8)], [5.4 * Math.cos(c - .3), 5.4 * Math.sin(c - .3)], [3 * Math.cos(c + .2), 3 * Math.sin(c + .2)], [5.4 * Math.cos(c + .7), 5.4 * Math.sin(c + .7)]], 'なぞる');
+}
+const basketPos = () => { const r = $('#basket').getBoundingClientRect(); return [r.left + 26, r.top + r.height / 2]; };
+function harvestAt(x, y) {
+  let n = 0;
+  for (const p of F.plots) for (const pl of p.plants) { if (pl.got) continue; if ((pl.x - x) ** 2 + (pl.y - y) ** 2 < 1.15) { pl.got = true; n++; F.gotN++; fly(p, pl); } }
+  if (n && F.gotN / F.total > .8 && !F.busy) { F.busy = true; handPath(null); let d = 0; const left = F.plots.reduce((a, p) => a + p.plants.filter(q => !q.got).length, 0), st = Math.min(45, 1400 / Math.max(1, left)); for (const p of F.plots) for (const pl of p.plants) if (!pl.got) { pl.got = true; const P = p, L = pl; setTimeout(() => fly(P, L), d += st); } setTimeout(harvestDone, d + 1300); }
+  return true;
+}
+function fly(p, pl) {
+  const m = new THREE.Mesh(plantGeo(p.crop), PLANT_MAT); const w = barren.localToWorld(pl.pos.clone()); m.position.copy(w); m.quaternion.copy(barren.quaternion).multiply(pl.q); m.scale.setScalar(CROPS[p.crop].f * pl.sc); scene.add(m);
+  F.flyers.push({ m, t: 0, from: w.clone(), s0: m.scale.x }); burst(w, '#fff3a0', 6, 3); Snd.tone(600 + (F.harvestedN % 12) * 60, .08, 'triangle', .18);
+}
+function tickFlyers(dt) {
+  const [bx, by] = basketPos(), ndc2 = new V3(bx / innerWidth * 2 - 1, -(by / innerHeight) * 2 + 1, .5).unproject(camera), dirB = ndc2.sub(camera.position).normalize(), target = camera.position.clone().addScaledVector(dirB, 6);
+  for (let i = F.flyers.length - 1; i >= 0; i--) { const f = F.flyers[i]; f.t += dt / .75; const k = Math.min(1, f.t), up = camC.u.clone().multiplyScalar(Math.sin(k * Math.PI) * 4);
+    f.m.position.copy(f.from).lerp(target, ease(k)).add(up); f.m.scale.setScalar(f.s0 * (1 - k * .8)); f.m.rotation.y += dt * 8;
+    if (k >= 1) { scene.remove(f.m); F.flyers.splice(i, 1); F.harvestedN++; $('#bN').textContent = F.harvestedN; const b = $('#basket'); b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 120); } }
+}
+function harvestDone() {
+  F.busy = false; stamp('収穫かんりょう！', `${F.total}個 とれた`, 1800);
+  greeners.push({ dir: F.site.n, r0: FIELD_R + .5, rMax: FIELD_R + 20, r: FIELD_R + 4, rate: 20, acc: 0, flowers: .6 });
+  if (F.mode === 'real') { S.harvests++; S.total += F.total; S.plantedAt = 0; S.step = 'choose'; save(); }
+  setTimeout(cert, 2000);
+}
+function cert() {
+  const cnt = {}; F.plots.forEach(p => cnt[p.crop] = (cnt[p.crop] || 0) + p.plants.length);
+  const d = new Date(), ds = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+  $('#certDl').innerHTML = `<dt>農場</dt><dd>${SITE_INFO[S.site].n}の円形農場</dd><dt>作物</dt><dd class="crops">${Object.entries(cnt).map(([k, n]) => `<span><img src="${imgOf(k)}" alt="">${CROPS[k].n} ${n}</span>`).join('')}</dd>
+    <dt>水やり</dt><dd>${WATER[S.water].n}</dd><dt>設備</dt><dd>${S.extras.length ? S.extras.map(k => EXTRA[k].n).join('・') : 'なし'}</dd><dt>収穫</dt><dd>${F.total}個${F.mode === 'real' && S.harvests > 1 ? `（通算 ${S.total}個・${S.harvests}回目）` : ''}</dd><dt>日付</dt><dd>${ds}</dd>`;
+  const pv = F.mode === 'preview'; $('#certNote').hidden = !pv; $('#certNote').textContent = `※早送りで見た「未来の収穫」です。本当の畑は今も育っていて、${fmtClock(S.plantedAt - DEBUG_H * 3.6e6 + H_RIPE * 3.6e6)}ごろ収穫できます。`;
+  $('#certBtns').innerHTML = pv ? '<button class="btn go" id="cBack">いまの畑にもどる</button>' : '<button class="btn ghost" id="cLook">惑星をながめる</button><button class="btn go" id="cNext">次の季節も育てる</button>';
+  $('#cert').classList.add('on'); Snd.fanfare();
+  if (pv) $('#cBack').onclick = () => { $('#cert').classList.remove('on'); F.mode = 'real'; F.h = realH(); go('wait'); };
+  else { $('#cNext').onclick = () => { $('#cert').classList.remove('on'); nextSeason(); go('choose'); };
+    $('#cLook').onclick = () => { $('#cert').classList.remove('on'); nextSeason(); F.cam = 'orbit'; focusDir(F.site.n, fitDist() * .9); $('#basket').hidden = true; say('おつかれさま！', '次の種まきは、下のボタンから'); sheet('<div class="row"><button class="btn go" id="nGo">次の季節をはじめる</button></div>'); $('#nGo').onclick = () => go('choose'); }; }
+}
+function nextSeason() { F.plots.forEach(p => { p.crop = null; p.segs.forEach(s => s.fill(0)); p.done.sow = 0; p.wet = .2; p.dirty = true; if (p.ims) { barren.remove(p.ims[0]); barren.remove(p.ims[1]); p.ims = null; } p.plants = []; }); S.crops = [null, null, null]; F.h = 0; save(); }
+
+/* =================================================================== farm: enter / resume */
+function farmStart() {
+  $('#farm').hidden = false; F.mode = 'real'; camC.init = false;
+  if (!S.cands) { F.cands = pickCands(); S.cands = F.cands.map(d => d.toArray()); save(); decorateCands(); }
+  else applyCandsAndSite();
+  if (S.site == null) return go('site');
+  F.cam = 'site'; F.yaw = 0;
+  const order = STEPS.map(s => s[0]), at = order.indexOf(S.step);
+  if (at > 1) F.plots.forEach(p => { p.till.fill(1); p.done.till = 1; p.dirty = true; });
+  if (at > 2) F.plots.forEach((p, i) => p.crop = S.crops[i]);
+  if (at > 3) F.plots.forEach(p => { p.segs.forEach(s => s.fill(1)); p.done.sow = 1; seedPlants(p); });
+  if (at > 4 && S.water) { buildWater(S.water); (S.extras || []).forEach(k => setExtra(k, true)); F.plots.forEach(p => p.wet = .7); }
+  if (at === 5) { const h = realH(); F.h = h; greeners.push({ dir: F.site.n, r0: FIELD_R + .5, rMax: FIELD_R + 6 + (h >= H_SPROUT ? 5 : 0) + (h >= H_YOUNG ? 5 : 0) + (h >= H_RIPE ? 5 : 0), r: FIELD_R + .5, rate: 24, acc: 0, flowers: .4 });
+    if (h >= H_RIPE) { stamp('おかえり！', '作物が実っているよ', 1800); setTimeout(() => go('harvest'), 1200); F.step = 'harvest'; return; }
+    toast(h >= H_SPROUT ? 'おかえり！ 芽が出ているよ' : 'おかえり！ 種が土の中でねむっている', true); }
+  go(S.step === 'harvest' ? 'wait' : S.step);
+}
+
+/* =================================================================== farm: input */
+function farmDown(x, y) { F.drag = false; F.lastPt = null; F.downXY = [x, y]; if (['till', 'sow', 'harvest'].includes(F.step) && !F.busy) { F.drag = true; F.idle = 0; F.handSeen = true; farmMove(x, y); } }
+function farmMove(x, y) {
+  if (!F.drag) return false; const ndc3 = new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc3, camera); const h = ray.intersectObject(bMesh); F.idle = 0;
+  if (F.step === 'sow') { const b = $('#bag'); b.style.transform = `translate(${x}px,${y}px)`; b.classList.add('on'); }
+  if (!h.length) return true; const q = fieldXY(barren.worldToLocal(h[0].point.clone()).normalize()); if (!q) return true;
+  if (F.step === 'till') { const r = Math.hypot(q.x, q.y), m = r > 6.8 ? 6.8 / r : 1; F.tractor.tx = q.x * m; F.tractor.ty = q.y * m; return true; }
+  const fn = F.step === 'sow' ? sowAt : harvestAt, L = F.lastPt;
+  if (L) { const d = Math.hypot(q.x - L.x, q.y - L.y), n = Math.ceil(d / .35); for (let i = 1; i <= n; i++) fn(lerp(L.x, q.x, i / n), lerp(L.y, q.y, i / n)); } else fn(q.x, q.y);
+  if (F.step === 'sow' && !plotAt(q.x, q.y, .6) && !F.warned) { F.warned = true; toast('区画の点線の上をなぞってね'); setTimeout(() => F.warned = false, 2500); }
+  F.lastPt = q; return true;
+}
+function farmUp() { F.drag = false; F.lastPt = null; $('#bag').classList.remove('on'); }
+function farmTap(x, y) {
+  if (F.step !== 'choose') return; ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera); const h = ray.intersectObject(bMesh); if (!h.length) return;
+  const q = fieldXY(barren.worldToLocal(h[0].point.clone()).normalize()); if (q) tapPlot(q.x, q.y);
+}
+$('#holdBtn').addEventListener('pointerdown', holdStart); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => $('#holdBtn').addEventListener(t, holdEnd));
+$('#holdBtn').addEventListener('contextmenu', e => e.preventDefault());
+
+/* =================================================================== farm: per frame */
+function farmTick(dt) {
+  for (let i = growers.length - 1; i >= 0; i--) { const g = growers[i]; g.t += dt; const k = clamp(g.t / g.dur, 0, 1); g.obj.scale.setScalar(Math.max(.001, elastic(k) * g.sc)); if (k >= 1) growers.splice(i, 1); }
+  for (const gr of greeners) { if (gr.r >= gr.rMax) continue; gr.r = Math.min(gr.rMax, gr.r + dt * 2); gr.acc += dt * gr.rate;
+    while (gr.acc > 1) { gr.acc--; const a = Math.random() * TAU, rr = gr.r0 + Math.random() * (gr.r - gr.r0), d = offsetDir(gr.dir, a, rr), sz = .8 + Math.random() * 1.5;
+      paint(d, sz, (c, r) => blob(c, r, GREENS[Math.floor(Math.random() * GREENS.length)], .85));
+      if (Math.random() < gr.flowers) paint(offsetDir(d, Math.random() * TAU, .5), .2, (c, r) => { c.fillStyle = FLOWERS[Math.floor(Math.random() * FLOWERS.length)]; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); }); } }
+  if (!F.site) {   // pins follow the candidates
+    F.pins.forEach(p => { const s = screenOf(surfL(p.d, 2)), f = facing(p.d); p.b.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-50%)`; p.b.style.opacity = f > .12 ? 1 : 0; p.b.style.pointerEvents = f > .12 ? 'auto' : 'none'; p.ring.visible = f > .05; p.ring.material.opacity = .55 + Math.sin(elapsed * 4) * .35; });
+  } else {
+    ui.pins.querySelectorAll('.plab').forEach(e => { const k = +e.dataset.i, [x, y] = polarXY(k, .5, .55), s = screenOf(surfL(fieldDir(x, y), 1)); e.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-50%)`; });
+    const hl = F.step === 'choose' || F.step === 'sow' || (F.step === 'till' && !F.plots[F.cur]?.done.till) ? F.cur : -1;
+    F.plots.forEach(p => { const want = (F.step === 'till' && !p.done.till) || p.k === hl ? .18 + Math.sin(elapsed * 4) * .14 : 0; p.mesh.material.emissiveIntensity = want; if (p.dirty && (!p.lastDraw || elapsed - p.lastDraw > .08)) { drawPlot(p); p.lastDraw = elapsed; } });
+    if (F.step === 'till') { F.cur = F.plots.findIndex(p => !p.done.till); if (F.cur < 0) F.cur = 0; }
+    tickTractor(dt); placeWater(dt);
+    if (F.holding) { F.gauge = Math.min(1, F.gauge + WATER[S.water].rate * dt); emitWater(dt); F.plots.forEach(p => { p.wet = Math.min(.95, F.gauge * 1.2); p.dirty = true; }); if (!tickFarm.ws || elapsed - tickFarm.ws > .18) { tickFarm.ws = elapsed; Snd.noise(.22, 2400, .07); } drawGauge(); if (F.gauge >= 1) waterOver(); }
+    if (F.drain) { F.gauge = Math.max(0, F.gauge - dt * .55); F.plots.forEach(p => { p.wet = F.gauge; p.dirty = true; }); drawGauge(); if (F.gauge <= 0) { F.drain = false; F.over = false; drawGauge(); toast('土がかわいた。もう一度、長押ししよう', true); } }
+    if (F.ff) tickFF(dt); else if (F.step === 'wait' && F.mode === 'real') { F.h = realH(); if (F.h >= H_RIPE && !F.busy) { F.busy = true; stamp('作物が実った！', '', 1500); setTimeout(() => { F.busy = false; go('harvest'); }, 1500); } }
+    updatePlants(); tickFlyers(dt); tickHand(dt);
+    for (const k in F.extras) { const g = F.extras[k]; if (g.userData.drone) { const a = elapsed * .5; placeOnField(g, Math.cos(a) * 4.6, Math.sin(a) * 4.6, a + Math.PI / 2, 5 + Math.sin(elapsed * 2) * .3); g.userData.rots.forEach(r => r.rotation.y += dt * 30); } }
+  }
+  tickDrops(dt);
+  const now = performance.now(); if (texDirty && (!farmTick.last || now - farmTick.last > 140)) { bTex.needsUpdate = true; texDirty = false; farmTick.last = now; }
+}
+const tickFarm = {};
 
 /* =================================================================== state & input */
 let state = 'loading', s = S_START, vel = 0, yaw = 0, pitch = 0, lastDrag = 0, shake = 0, elapsed = 0, clackAcc = 0;
-let atmosDone = false, arrived = false, tool = 'field', cropSel = null, camT = 0;
+let atmosDone = false, arrived = false, camT = 0;
 const orbit = { az: 0, el: .35, dist: 74, tAz: 0, tEl: .35, tDist: 74 };
 const pts = new Map(); let downAt = null, pinch0 = 0;
-cv.addEventListener('pointerdown', e => { Snd.init(); cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); downAt = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 }; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+cv.addEventListener('pointerdown', e => { Snd.init(); cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); downAt = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); if (state === 'farm') farmUp(); } else if (state === 'farm') farmDown(e.clientX, e.clientY); });
 cv.addEventListener('pointermove', e => {
   if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId), dx = e.clientX - px, dy = e.clientY - py; pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (downAt) downAt.moved += Math.abs(dx) + Math.abs(dy);
-  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) orbit.tDist = clamp(orbit.tDist * pinch0 / d, 48, 210); pinch0 = d; return; }
+  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) { if (state === 'farm' && F.cam === 'site') F.zoom = clamp(F.zoom * pinch0 / d, .7, 1.6); else orbit.tDist = clamp(orbit.tDist * pinch0 / d, 48, 210); } pinch0 = d; return; }
   if (state === 'ride' || state === 'arReady') { yaw = clamp(yaw - dx * .004, -2.4, 2.4); pitch = clamp(pitch - dy * .004, -1.1, 1.1); lastDrag = performance.now(); }
-  if (state === 'farm' || state === 'final') { orbit.tAz -= dx * .006; orbit.tEl = clamp(orbit.tEl + dy * .005, -1.35, 1.35); lastDrag = performance.now(); }
+  if (state === 'farm') { if (farmMove(e.clientX, e.clientY)) return;
+    if (F.cam === 'orbit') { orbit.tAz -= dx * .006; orbit.tEl = clamp(orbit.tEl + dy * .005, -1.35, 1.35); lastDrag = performance.now(); }
+    else if (!F.ff) F.yaw = clamp(F.yaw - dx * .004, -1.3, 1.3); }
 });
-const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (downAt && downAt.moved < 10 && performance.now() - downAt.t < 450) tap(e.clientX, e.clientY); if (!pts.size) downAt = null; };
-cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); downAt = null; });
-cv.addEventListener('wheel', e => { e.preventDefault(); orbit.tDist = clamp(orbit.tDist * (1 + e.deltaY * .001), 48, 210); }, { passive: false });
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (downAt && downAt.moved < 10 && performance.now() - downAt.t < 450) tap(e.clientX, e.clientY); if (!pts.size) { downAt = null; if (state === 'farm') farmUp(); } };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); downAt = null; if (state === 'farm') farmUp(); });
+cv.addEventListener('wheel', e => { e.preventDefault(); if (state === 'farm' && F.cam === 'site') F.zoom = clamp(F.zoom * (1 + e.deltaY * .001), .7, 1.6); else orbit.tDist = clamp(orbit.tDist * (1 + e.deltaY * .001), 48, 210); }, { passive: false });
 function tap(x, y) {
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
   if (state === 'ride') { const hits = ray.intersectObjects(items.filter(i => i.state === 'wait' || i.state === 'fly').map(i => i.hit)); if (hits.length) collect(hits[0].object.userData.it); return; }
-  if (state !== 'farm') return;
-  const h = ray.intersectObject(bMesh); if (!h.length) return;
-  const dir = barren.worldToLocal(h[0].point.clone()).normalize(); act(dir);
+  if (state === 'farm') farmTap(x, y);
 }
-function crowded(dir, need, types) { const [o, d] = nearest(dir, types); return o && d < need; }
-function nope(msg) { Snd.nope(); hint(msg, true); }
-function act(dir) {
-  if (angDist(dir, B.padDir) < 6.5) return nope('そこは発着場。ほかの場所をタップ');
-  if (tool === 'field') { if (crowded(dir, 6.6, ['field', 'water', 'house'])) return nope('近すぎるよ。少しはなしてタップ'); makeField(dir); Snd.place(); }
-  else if (tool === 'seed') {
-    if (!cropSel) return nope('下から種をえらんでね');
-    const [o, d] = nearest(dir, ['field']);
-    if (o && d < 3.8) { if (o.crop) return nope('もう植えてあるよ。ほかの畑へ'); plantField(o, cropSel); }
-    else { if (crowded(dir, 6.6, ['field', 'water', 'house'])) return nope('近すぎるよ。少しはなしてタップ'); plantField(makeField(dir), cropSel); }
-  }
-  else if (tool === 'water') { if (crowded(dir, 5.6, ['field', 'water', 'house'])) return nope('近すぎるよ。少しはなしてタップ'); makeWater(dir); }
-  else if (tool === 'house') { if (crowded(dir, 6.2, ['field', 'water', 'house'])) return nope('近すぎるよ。少しはなしてタップ'); makeHouse(dir); }
-  else if (tool === 'machine') makeMachine(dir);
-  updateFarmUI();
-}
-
-/* =================================================================== FARM UI */
-const ICON = {
-  field: '<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 22l8-8h16l-8 8z" fill="rgba(160,100,60,.7)"/><path d="M9 20l6-6M14 20l6-6M19 20l6-6"/><path d="M22 6v8M19 9l3-3 3 3"/></svg>',
-  seed: '<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M16 28V16M16 16c0-6 4-9 10-9 0 6-4 9-10 9zM16 20c0-4-3-7-8-7 0 4 3 7 8 7z" fill="rgba(110,220,90,.6)"/></svg>',
-  water: '<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M16 4c5 7 8 11 8 15a8 8 0 01-16 0c0-4 3-8 8-15z" fill="rgba(90,200,255,.7)"/></svg>',
-  house: '<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 24a12 12 0 0124 0z" fill="rgba(220,250,255,.45)"/><path d="M16 12v12M8 17l16 0M2 25h28"/></svg>',
-  machine: '<svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M6 20v-6h8l2-5h7v11z" fill="rgba(255,210,63,.75)"/><circle cx="10" cy="22" r="4" fill="#4a1a6a"/><circle cx="23" cy="23" r="3" fill="#4a1a6a"/></svg>',
-  done: '<svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3l3.6 8 8.4.8-6.4 5.6 2 8.4L16 21.4 8.4 25.8l2-8.4L4 11.8l8.4-.8z"/></svg>' };
-const TOOLS = [['field', '畑'], ['seed', '種'], ['water', '水'], ['house', '温室'], ['machine', '機械']];
-function buildBar() {
-  $('#bar').innerHTML = TOOLS.map(([k, l]) => `<button class="tool" data-t="${k}" aria-label="${l}">${ICON[k]}<span>${l}</span></button>`).join('') + `<button class="tool" id="done" hidden aria-label="完成">${ICON.done}<span>完成</span></button>`;
-  $('#bar').querySelectorAll('[data-t]').forEach(b => b.onclick = () => setTool(b.dataset.t));
-  $('#done').onclick = finale;
-  const have = PL.filter(P => !P.energy && got[P.key]);
-  $('#crops').innerHTML = have.map(P => `<button class="tool" data-c="${P.key}" aria-label="${P.crop}"><img src="${IMG[P.key].src}" alt=""><span>${P.crop}</span></button>`).join('');
-  $('#crops').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { cropSel = b.dataset.c; $('#crops').querySelectorAll('.tool').forEach(x => x.classList.toggle('cur', x === b)); Snd.pop(); updateFarmUI(); });
-  if (have.length) { cropSel = have[0].key; $('#crops .tool').classList.add('cur'); }
-}
-function setTool(t) { tool = t; $('#bar').querySelectorAll('[data-t]').forEach(b => b.classList.toggle('cur', b.dataset.t === t)); $('#crops').hidden = t !== 'seed'; Snd.pop(); updateFarmUI(); }
-let hintLock = 0;
-function hint(t, warn) { const h = $('#fhint'); h.textContent = t; h.style.background = warn ? 'rgba(255,79,168,.8)' : ''; if (warn) { hintLock = performance.now() + 1500; h.animate([{ transform: 'translate(-50%,0) rotate(-2deg)' }, { transform: 'translate(-48%,0) rotate(2deg)' }, { transform: 'translate(-50%,0)' }], { duration: 300 }); } }
-const ready = () => FARM.planted >= 2 && FARM.water && FARM.house && FARM.machine;
-let greenArea = 0;
-function updateFarmUI() {
-  if (performance.now() < hintLock) return;
-  let t;
-  if (!FARM.fields) t = tool === 'field' ? '惑星をタップして畑をつくろう' : '「畑」をえらんで惑星をタップ';
-  else if (!FARM.planted) t = tool === 'seed' ? '畑をタップして種を植えよう' : '「種」をえらんで、畑に植えよう';
-  else if (!FARM.water) t = tool === 'water' ? '畑の近くに水をひこう' : '「水」で水源をつくろう';
-  else if (!FARM.house) t = tool === 'house' ? 'タップして温室をたてよう' : '「温室」をたててみよう';
-  else if (!FARM.machine) t = tool === 'machine' ? 'タップして機械をはたらかせよう' : '「機械」をよんでみよう';
-  else if (FARM.planted < 2) t = 'もうひとつ畑に種を植えよう';
-  else t = '完成ボタンをおそう！ もっとつくってもOK';
-  hint(t);
-  $('#done').hidden = !ready();
-  const score = FARM.fields + FARM.planted * 2 + FARM.water * 2 + FARM.house * 2 + FARM.machine * 2;
-  $('#lvT').textContent = 'Lv.' + (1 + Math.floor(score / 3));
-}
-function greenPct() { return Math.min(100, Math.round(greenArea / (4 * Math.PI * B.R * B.R) * 100 * 1.3)); }
-
-/* =================================================================== finale */
-let rocket = null;
-function finale() {
-  state = 'final'; $('#tools').style.opacity = 0; $('#tools').style.pointerEvents = 'none'; hint('ロケットで地球へ出荷！');
-  const g = new THREE.Group(), stripe = document.createElement('canvas'); stripe.width = 8; stripe.height = 64; { const c = stripe.getContext('2d'); for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#ffffff' : '#ff4fa8'; c.fillRect(0, i * 8, 8, 8); } }
-  const st = new THREE.CanvasTexture(stripe); st.encoding = THREE.sRGBEncoding;
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 5, 24), new THREE.MeshStandardMaterial({ map: st, roughness: .3 })); body.position.y = 3; g.add(body);
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.2, 24), mat('#ffd23f')); nose.position.y = 6.6; g.add(nose);
-  for (let i = 0; i < 3; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.8, 1.4), mat('#52e08a')); const a = i / 3 * TAU; f.position.set(Math.cos(a) * 1.3, 1.1, Math.sin(a) * 1.3); f.rotation.y = -a; g.add(f); }
-  for (let i = 0; i < 3; i++) { const w = new THREE.Mesh(CG.ball, mat('#a8ee6a', { emissive: LC('#4fae3a'), emissiveIntensity: .4 })); w.scale.setScalar(.32); const a = i / 3 * TAU; w.position.set(Math.cos(a) * 1.15, 3.6, Math.sin(a) * 1.15); g.add(w); }
-  g.position.copy(B.padDir).multiplyScalar(B.padR + .5); orient(g, B.padDir); barren.add(g);
-  rocket = { g, t: 0, dir: B.padDir.clone(), v: 0 };
-  const cd = B.padDir.clone().applyQuaternion(barren.quaternion); orbit.tAz = Math.atan2(cd.x, cd.z) + .5; orbit.tEl = Math.asin(cd.y) * .6 + .15; orbit.tDist = fitDist() * .85;
-  Snd.boom();
-  setTimeout(() => { Snd.fanfare(); pop('しゅっか！', 1600); }, 1800);
-  setTimeout(() => {
-    const st = [['畑', FARM.fields], ['作物', FARM.kinds.size + '種'], ['水源', FARM.water], ['温室', FARM.house], ['緑の広さ', greenPct() + '%']];
-    $('#stats').innerHTML = st.map(([k, v]) => `<div class="pill">${k}<b>${v}</b></div>`).join('');
-    $('#fin').classList.add('on'); Snd.fanfare();
-  }, 5200);
-}
-$('#look').onclick = () => { $('#fin').classList.remove('on'); state = 'farm'; $('#tools').style.opacity = 1; $('#tools').style.pointerEvents = ''; updateFarmUI(); };
-$('#again').onclick = () => location.reload();
 
 /* =================================================================== flow */
 let arMode = false, stream = null, broke = false, tunDone = false;
@@ -822,6 +1373,14 @@ function readyRide(withCam, tried) {
 }
 $('#go').onclick = async () => { Snd.init(); $('#go').disabled = true; $('#go').style.opacity = .6; const ok = await startCamera(); readyRide(ok, true); };
 $('#go2').onclick = () => { Snd.init(); readyRide(false, false); };
+$('#goFarm').onclick = () => { Snd.init(); Snd.whoosh(); $('#title').classList.remove('in'); $('#title').classList.add('off'); setTimeout(() => $('#title').hidden = true, 800);
+  const d = barren.worldToLocal(camera.position.clone()).normalize(); orbit.az = orbit.tAz = Math.atan2(camera.position.x - B.c.x, camera.position.z - B.c.z); orbit.el = orbit.tEl = .3; orbit.dist = orbit.tDist = camera.position.distanceTo(B.c); enterFarm(); };
+function titleForReturn() {
+  if (S.site == null) return; const h = realH();
+  $('#tStat').hidden = false; $('#tStat').innerHTML = S.plantedAt ? (h >= H_RIPE ? 'あなたの畑の作物が、実っています。' : `あなたの畑は育っています。<br>収穫まで あと ${fmtLeft(H_RIPE - h)}`) : 'あなたの農場づくりの、続きから。';
+  $('#goFarm').hidden = false; $('#go').classList.add('sub'); $('#go').lastChild.textContent = 'カメラで、もう一度宇宙から'; $('#go2').textContent = 'カメラなしで宇宙から';
+  $('#tb > p:not(#tStat)').hidden = true;
+}
 $('#start').onclick = () => {
   $('#ready').hidden = true; let n = 3;
   const tick = () => { if (n > 0) { pop(String(n), 700); Snd.tone(440, .15, 'triangle', .3); n--; setTimeout(tick, 800); } else { pop('GO！', 800); Snd.tone(880, .3, 'triangle', .35); startRide(); } };
@@ -840,7 +1399,7 @@ function breakout() { if (broke) return; broke = true; atmosRing.userData.memb.v
 $('#skip').onclick = e => { e.stopPropagation(); if (state !== 'ride' && state !== 'fly') return; breakout(); atmosDone = tunDone = true; if (state === 'ride') startFly(); flyT = Math.max(flyT, .82); flash(.7, 600); };
 function arrive() {
   arrived = true; state = 'arrived'; $('#ride').hidden = true; $('#alt').classList.remove('on');
-  caption('ARRIVAL ─ UNCULTIVATED PLANET', '未開拓惑星に到着。ここが、あなたの農場になる。', 0); Snd.fanfare();
+  if (S.site != null) { caption('ARRIVAL ─ YOUR PLANET', 'おかえり。あなたの農場の惑星に到着。', 0); $('#toFarmT').textContent = '農場へもどる'; } else caption('ARRIVAL ─ UNCULTIVATED PLANET', '未開拓惑星に到着。ここが、あなたの農場になる。', 0); Snd.fanfare();
   setTimeout(() => $('#arrive').hidden = false, 2200);
 }
 $('#toFarm').onclick = () => {
@@ -850,10 +1409,9 @@ $('#toFarm').onclick = () => {
 };
 let camFrom = null;
 function enterFarm() {
-  state = 'farm'; $('#farm').hidden = false; spiralTrack.visible = false; B.pad.visible = true;
-  PL.forEach(P => { if (!P.energy) got[P.key] = 1; });   // every crop planet sends its seeds
+  $('#ready').hidden = true; state = 'farm'; spiralTrack.visible = false; trackGroup.visible = false; car.visible = false; B.pad.visible = true; $('#ride').hidden = true; $('#alt').classList.remove('on');
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-  buildBar(); setTool('field');
+  farmStart();
 }
 function fitDist() { const half = Math.atan(Math.tan(25 * Math.PI / 180) * Math.min(1, camera.aspect)); return clamp(37 / Math.sin(half), 80, 190); }
 function orbitPos() { const ce = Math.cos(orbit.el); return B.c.clone().add(new V3(Math.sin(orbit.az) * ce, Math.sin(orbit.el), Math.cos(orbit.az) * ce).multiplyScalar(orbit.dist)); }
@@ -867,7 +1425,7 @@ function update(dt) {
   if (atmosRing) atmosRing.userData.memb.material.uniforms.uT.value = elapsed;
   PL.forEach(P => { if (!P.spin) return; const [a, b, w] = spinFrame(elapsed, P.key); setSpinUV(P.spin[0].material.map, a); setSpinUV(P.spin[1].material.map, b); P.spin[1].material.opacity = w; });
   if (state === 'title') document.querySelectorAll('#tp canvas').forEach(c => { const k = c.dataset.k; if (SPIN[k]) drawSpin(c.getContext('2d'), SPIN[k], elapsed, k); });
-  if (state !== 'farm' && state !== 'final' && state !== 'toFarm') barren.rotation.y += dt * .035;
+  if (state !== 'farm' && state !== 'toFarm') barren.rotation.y += dt * .035;
 
   if (state === 'ride') {
     const vt = vTarget(s); vel += (vt - vel) * Math.min(1, dt * (vt > vel ? 1.2 : 2.2)); if (vel < .4 && s < TOTAL - 2) vel = Math.max(vel, .4);
@@ -959,13 +1517,7 @@ function update(dt) {
     const lookQ = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(to, B.c, UP)); camera.quaternion.copy(camFrom.q).slerp(lookQ, k);
     camera.fov += (50 - camera.fov) * Math.min(1, dt * 2); camera.updateProjectionMatrix(); car.visible = camT < .5; if (camT >= 1) enterFarm(); return;
   }
-  if (state === 'farm' || state === 'final') {
-    car.visible = false;
-    if (state === 'farm' && performance.now() - lastDrag > 6000) orbit.tAz += dt * .04;
-    orbit.az += (orbit.tAz - orbit.az) * Math.min(1, dt * 5); orbit.el += (orbit.tEl - orbit.el) * Math.min(1, dt * 5); orbit.dist += (orbit.tDist - orbit.dist) * Math.min(1, dt * 4);
-    camera.position.copy(orbitPos()); camera.up.set(0, 1, 0); camera.lookAt(B.c); camera.fov += (50 - camera.fov) * Math.min(1, dt * 2); camera.updateProjectionMatrix();
-    farmTick(dt);
-  }
+  if (state === 'farm') { car.visible = false; updateFarmCam(dt); farmTick(dt); }
 }
 const FLIPQ = new THREE.Quaternion().setFromAxisAngle(UP, Math.PI);
 function updStreaks(dt, v, space) {
@@ -974,29 +1526,6 @@ function updStreaks(dt, v, space) {
   for (let i = 0; i < NSTR; i++) { const q = strSeed[i]; q[2] -= v * dt; if (q[2] < -6) { q[2] += 96; q[0] = (Math.random() - .5) * 34; q[1] = (Math.random() - .3) * 22; if (Math.abs(q[0]) < 3 && Math.abs(q[1] - 1.5) < 2.5) q[0] += 6; }
     strPos.set([q[0], q[1], q[2], q[0], q[1], q[2] + len], i * 6); }
   strGeo.attributes.position.needsUpdate = true;
-}
-function farmTick(dt) {
-  for (let i = growers.length - 1; i >= 0; i--) { const g = growers[i]; g.t += dt; const k = clamp(g.t / g.dur, 0, 1); g.obj.scale.setScalar(Math.max(.001, elastic(k) * g.sc)); if (k >= 1) growers.splice(i, 1); }
-  for (const gr of greeners) { if (gr.r >= gr.rMax) continue; gr.r = Math.min(gr.rMax, gr.r + dt * 1.1); gr.acc += dt * gr.rate;
-    while (gr.acc > 1) { gr.acc--; const a = Math.random() * TAU, rr = gr.r0 * .8 + Math.random() * (gr.r - gr.r0 * .8), d = offsetDir(gr.dir, a, rr), sz = .8 + Math.random() * 1.5;
-      paint(d, sz, (c, r) => blob(c, r, GREENS[Math.floor(Math.random() * GREENS.length)], .85)); greenArea += Math.PI * sz * sz * .55;
-      if (Math.random() < gr.flowers) paint(offsetDir(d, Math.random() * TAU, .5), .2, (c, r) => { c.fillStyle = FLOWERS[Math.floor(Math.random() * FLOWERS.length)]; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); }); } }
-  for (const m of movers) {
-    if (m.fountain) { const o = m.fountain, p = o.fn.geometry.attributes.position, t = (performance.now() - o.t0) / 1000; for (let i = 0; i < 60; i++) { const ph = (t * .9 + i / 60) % 1, a = i * 2.4; p.setXYZ(i, Math.cos(a) * ph * 1.4, .4 + 2.6 * ph * (1 - ph) * 2.2, Math.sin(a) * ph * 1.4); } p.needsUpdate = true; continue; }
-    const mc = m.machine; mc.t += dt;
-    if (!mc.target || angDist(mc.dir, mc.target) < .8) { const fs = placed.filter(o => o.type === 'field'); const tgt = fs.length ? fs[Math.floor(Math.random() * fs.length)].dir : offsetDir(mc.dir, Math.random() * TAU, 8); mc.target = offsetDir(tgt, Math.random() * TAU, mc.drone ? 1.5 : 4.2); }
-    const axis = new V3().crossVectors(mc.dir, mc.target); const ang = Math.min(axis.length(), (mc.drone ? 3 : 2) * dt / B.R);
-    if (axis.lengthSq() > 1e-8) { axis.normalize(); const prev = mc.dir.clone(); mc.dir.applyAxisAngle(axis, ang).normalize(); const fw = mc.dir.clone().sub(prev); if (fw.lengthSq() > 1e-10) mc.fwd = fw.normalize(); }
-    const lift = mc.drone ? 3.2 + Math.sin(mc.t * 2) * .3 : 0; mc.obj.position.copy(mc.dir).multiplyScalar(radAt(mc.dir) + lift);
-    if (mc.fwd) { const z = mc.fwd.clone().addScaledVector(mc.dir, -mc.fwd.dot(mc.dir)).normalize(), x = new V3().crossVectors(mc.dir, z); mc.obj.quaternion.setFromRotationMatrix(lookM.makeBasis(x, mc.dir, z)); }
-    if (mc.drone) { mc.obj.userData.rots.forEach(r => r.rotation.y += dt * 30); const mp = mc.obj.userData.mist.geometry.attributes.position; for (let i = 0; i < 50; i++) { const ph = (mc.t * 1.2 + i / 50) % 1, a = i * 2.4; mp.setXYZ(i, Math.cos(a) * ph * .9, -ph * 3.2, Math.sin(a) * ph * .9); } mp.needsUpdate = true; }
-    mc.acc += dt * (mc.drone ? 2.5 : 4); while (mc.acc > 1) { mc.acc--; const sz = mc.drone ? .9 : .55; paint(mc.dir, sz, (c, r) => blob(c, r, GREENS[Math.floor(Math.random() * GREENS.length)], .7)); greenArea += Math.PI * sz * sz * .4; }
-  }
-  if (rocket) { const r = rocket; r.t += dt; if (r.t > 1.2) { r.v += dt * (r.t < 3 ? 6 : 30); r.g.position.addScaledVector(r.dir, r.v * dt); if (Math.random() < .7) burst(r.g.getWorldPosition(new V3()), Math.random() < .5 ? '#ffffff' : '#ff9ad0', 6, 3); }
-    else r.g.position.addScaledVector(r.dir, Math.sin(r.t * 40) * .02);
-    if (r.t > 2.2 && r.t < 5) { orbit.tDist = fitDist() * 1.1; }
-    if (r.t > 9) { barren.remove(r.g); rocket = null; } }
-  const now = performance.now(); if (texDirty && (!farmTick.last || now - farmTick.last > 140)) { bTex.needsUpdate = true; texDirty = false; farmTick.last = now; $('#lvB').style.width = greenPct() + '%'; }
 }
 let last = performance.now();
 function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); if (state !== 'title') renderer.render(scene, camera); requestAnimationFrame(loop); }
@@ -1027,10 +1556,10 @@ const loadImg = src => new Promise(res => { const i = new Image(); i.onload = ()
   state = 'title'; placeRig(S_START); requestAnimationFrame(loop);
   const TP = [['barren', 0, 3, 17], ['corn', 24, 5, 16], ['crystal', 8, 29, 14], ['vegetable', 46, 10, 15], ['fruit', 58, 25, 11], ['rice', 75, 2, 20], ['carrot', 74, 31, 15], ['strawberry', 34, 33, 9]];
   $('#tp').innerHTML = TP.map(([k, x, y, w], i) => `<canvas width="320" height="320" data-k="${k}" style="--x:${x}%;--y:${y}%;--w:${w}vmax;--t:${7 + i % 4 * 2}s;--dx:${(i % 2 ? 1 : -1) * (6 + i)}px;--dy:${8 + i * 2}px"></canvas>`).join('');
-  $('#load').classList.add('off'); $('#title').hidden = false; requestAnimationFrame(() => $('#title').classList.add('in'));
+  titleForReturn(); $('#load').classList.add('off'); $('#title').hidden = false; requestAnimationFrame(() => $('#title').classList.add('in'));
 })().catch(err => { lmsg.textContent = '読みこみ中に問題が起きました'; console.error(err); });
 
-window.__game = { S_BREAK, S_ATMOS, S_TUN1, TUN0, ready: c => readyRide(c, false), start: () => startRide(), get state() { return state; }, get s() { return s; }, TOTAL, setS: v => { s = v; }, PL, FARM, act: (x, y, z) => act(new V3(x, y, z).normalize()), skip: () => $('#skip').click(), toFarm: () => $('#toFarm').click(), done: () => finale(), setTool, B, tap, orbit };
+window.__game = { S_BREAK, S_ATMOS, S_TUN1, TUN0, ready: c => readyRide(c, false), start: () => startRide(), get state() { return state; }, get s() { return s; }, TOTAL, setS: v => { s = v; }, PL, enterFarm, skip: () => $('#skip').click(), toFarm: () => $('#toFarm').click(), B, tap, orbit, F, S, go, confirmSite, pickSite, tillAt, sowAt, harvestAt, holdStart, holdEnd, startFF, farmDown, farmMove, farmUp, polarXY, fieldDir, screenOf, surfL, realH, waterDone, setExtra, buildWater };
 }
 </script>
 </body>
