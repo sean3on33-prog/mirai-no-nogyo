@@ -6,7 +6,7 @@
 <title>うちゅう農場コースター</title>
 <meta name="claude:search" content="スマホの外カメラの景色からジェットコースターで空へ上り、大気圏と模様のトンネルを抜けて、黒い宇宙を飛んで未開拓の荒地の惑星に到着する3D体験。到着後は惑星に畑・種・水・温室・農業機械を置いて農場をつくれる。黒い宇宙と光る惑星、地球の縁が見えるシネマティックな見た目のブラウザゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@300;500;700&family=Orbitron:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Dela+Gothic+One&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@300;500;700&family=Orbitron:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--space:#0e0416;--pink:#ff4fa8;--ink:#fff;--glass:rgba(255,255,255,.2);--rainbow:linear-gradient(90deg,#ff4fa8,#ffb03a,#f7f04a,#52e08a,#3ac8ff,#9a6bff,#ff4fa8)}
 *{box-sizing:border-box;min-width:0}
@@ -65,8 +65,8 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
 #title.in #tp canvas{opacity:1}
 @keyframes drift{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(var(--dx),var(--dy)) rotate(3deg)}}
 #tc{position:absolute;left:0;right:0;top:50%;z-index:2;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 20px}
-#tc small{font-size:12px;opacity:.8}
-#tc h1{margin:0;font-size:clamp(28px,5.4vw,52px);font-weight:500;letter-spacing:.32em;text-shadow:0 2px 24px rgba(0,40,120,.55)}
+#tc small{font:400 14px/1.4 "Mochiy Pop One","Zen Maru Gothic",sans-serif;letter-spacing:.18em;opacity:.95;text-shadow:0 2px 10px rgba(0,40,120,.5)}
+#tc h1{margin:0;font:400 clamp(38px,10vw,72px)/1.15 "Mochiy Pop One","Zen Maru Gothic",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 3px 0 #ff8fc0,0 -2px 0 #ff8fc0,3px 0 0 #ff8fc0,-3px 0 0 #ff8fc0,0 7px 0 #e0559a,0 0 30px rgba(255,255,255,.55),0 10px 30px rgba(30,40,140,.45)}
 #tb{position:absolute;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
 #tb p{margin:0 0 6px;font-size:13px;text-align:center;line-height:1.9;text-shadow:0 1px 8px rgba(0,30,0,.8)}
 #brand{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));z-index:2;font-size:11px;opacity:.6}
@@ -78,12 +78,58 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
   <div id="tb">
     <p>宇宙にひとつだけの、あなたの農業惑星。</p>
     <div id="myList" hidden></div>
+    <button class="line arBtn" id="arBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 12H3M21 12h-6M3 9v6M21 9v6M12 15v3M9.5 20.5a3.5 3.5 0 0 1 5 0"/><path d="M15.5 5.5a5 5 0 0 1 3 3M15 2.5a8 8 0 0 1 6.5 6.5"/></svg>ポスターを読み取る</button>
     <button class="resetBtn" id="resetBtn" hidden>最初からやり直す</button>
     <button class="line" id="go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10l-2 4h-5l-2-4C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M9.5 16l-2.5 3 3 .5M14.5 16l2.5 3-3 .5M12 18v4"/></svg>はじめる</button>
   </div>
 </section>
 
+<section id="ar" hidden>
+  <video id="arVid" playsinline muted autoplay></video>
+  <div id="arHud">
+    <i class="ac tl"></i><i class="ac tr"></i><i class="ac bl"></i><i class="ac br"></i>
+    <div id="arTop"><span class="rec">● LIVE</span><span>SAT-CAM 01</span><span id="arClock"></span></div>
+    <div id="arTele"></div>
+    <div id="arFind"><div class="ret"><b></b></div><p id="arFindT">新聞のポスターを<br>カメラにうつしてね</p><img src="poster_target.jpg" alt=""></div>
+    <div id="arPanel"></div>
+    <div id="arMsg" hidden></div>
+    <button id="arClose" aria-label="とじる">✕</button>
+  </div>
+</section>
+
 <style>
+.arBtn{height:46px;padding:0 24px;font-size:14px;gap:9px;background:rgba(10,30,80,.32);border-color:rgba(160,230,255,.85)}
+#ar{position:fixed;inset:0;z-index:15;pointer-events:none}
+#arVid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+body.arOn #gl{z-index:1}
+body.arOn #hud,body.arOn #ui{display:none!important}
+#arHud{position:fixed;inset:0;z-index:16;pointer-events:none;color:#bff4ff;font-family:"Orbitron","Zen Kaku Gothic New",sans-serif;text-shadow:0 0 6px rgba(0,190,255,.8)}
+#arHud::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(150,230,255,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,10,30,.55));pointer-events:none}
+.ac{position:absolute;width:34px;height:34px;border:2px solid #9feaff;opacity:.9}
+.ac.tl{left:16px;top:calc(16px + env(safe-area-inset-top));border-right:0;border-bottom:0}.ac.tr{right:16px;top:calc(16px + env(safe-area-inset-top));border-left:0;border-bottom:0}
+.ac.bl{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));border-right:0;border-top:0}.ac.br{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border-left:0;border-top:0}
+#arTop{position:absolute;left:30px;top:calc(26px + env(safe-area-inset-top));display:flex;gap:12px;font-size:11px;letter-spacing:.14em}
+#arTop .rec{color:#ff6b8f;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+#arTele{position:absolute;right:30px;top:calc(48px + env(safe-area-inset-top));font-size:10px;line-height:1.7;letter-spacing:.12em;text-align:right;opacity:.85}
+#arFind{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .4s}
+#arFind.off{opacity:0}
+#arFind .ret{width:min(64vw,300px);aspect-ratio:900/638;border:1.5px dashed rgba(160,235,255,.85);border-radius:10px;position:relative;overflow:hidden}
+#arFind .ret b{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#9feaff,transparent);box-shadow:0 0 12px #6fdcff;animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%{top:0}50%{top:calc(100% - 2px)}100%{top:0}}
+#arFind p{margin:0;font:500 14px/1.7 "Zen Maru Gothic",sans-serif;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#arFind img{width:92px;border-radius:4px;border:1px solid rgba(255,255,255,.6);opacity:.85;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#arPanel{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(88vw,380px);padding:12px 16px;border:1px solid rgba(160,235,255,.6);border-radius:14px;background:rgba(0,20,50,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:500 12px/1.6 "Zen Maru Gothic",sans-serif;color:#eafcff;text-shadow:none}
+#arPanel h3{margin:0 0 6px;font:400 16px/1.3 "Mochiy Pop One","Zen Maru Gothic",sans-serif;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#arPanel h3 small{font:400 10px "Orbitron",sans-serif;letter-spacing:.12em;color:#9feaff}
+#arPanel .row{display:flex;align-items:center;gap:8px;margin-top:4px}
+#arPanel .row span{flex:none;width:5.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#arPanel .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+#arPanel .bar i{display:block;height:100%;background:linear-gradient(90deg,#7ee23a,#ffe94a);border-radius:3px}
+#arPanel em{flex:none;font-style:normal;font-size:11px;color:#ffe94a;width:6.4em;text-align:right;white-space:nowrap}
+#arMsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80vw,320px);padding:18px;border-radius:14px;background:rgba(0,20,50,.75);font:500 14px/1.8 "Zen Maru Gothic",sans-serif;color:#fff;text-align:center;text-shadow:none}
+#arMsg .pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:10px;overflow:hidden}#arMsg .pbar i{display:block;height:100%;width:0;background:#9feaff;transition:width .3s}
+#arClose{position:absolute;left:26px;top:calc(52px + env(safe-area-inset-top));pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(160,235,255,.8);background:rgba(0,20,50,.5);color:#fff;font-size:16px;cursor:pointer}
 #hud{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));pointer-events:none}
 #hud .pill{font-size:22px}
 .seedI{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#ff5aa8 0 22%,#fff 23% 44%,#ff5aa8 45% 70%,#ffd0e6 71%);box-shadow:0 0 12px rgba(255,90,168,.8);flex:none}
@@ -407,6 +453,21 @@ const Snd = { on: true, ctx: null, unlocked: false,
   tone(f, d = .12, type = 'sine', vol = .3, f2, delay = 0) { if (!this.on || !this.ctx) return; const c = this.ctx, t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + d + .02); },
   noise(d = .3, f = 1200, vol = .25, f2, delay = 0) { if (!this.on || !this.ctx) return; const c = this.ctx, t = c.currentTime + delay, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noiseBuf; fl.type = 'bandpass'; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(this.master); s.start(t, Math.random()); s.stop(t + d + .02); },
   wind(level, freq = 600) { if (!this.ctx || !this.windG) return; const t = this.ctx.currentTime; this.windG.gain.setTargetAtTime(this.on ? level * .35 : 0, t, .25); this.windF.frequency.setTargetAtTime(freq, t, .3); },
+  cut() { if (this.windG) { const t = this.ctx.currentTime; this.windG.gain.cancelScheduledValues(t); this.windG.gain.setValueAtTime(0, t); } },
+  ambWanted: false,
+  ambient(on) {
+    this.ambWanted = on; if (!this.ctx) return; const c = this.ctx;
+    if (!this.ambG) { this.ambG = c.createGain(); this.ambG.gain.value = 0; this.ambIn = c.createGain(); const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; const dly = c.createDelay(2), fb = c.createGain(); dly.delayTime.value = .52; fb.gain.value = .55;
+      this.ambIn.connect(lp); lp.connect(this.ambG); lp.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(this.ambG); this.ambG.connect(this.master); }
+    const t = c.currentTime, play = on && this.on; this.ambG.gain.cancelScheduledValues(t); this.ambG.gain.setTargetAtTime(play ? .55 : 0, t, play ? 2.2 : .5);
+    if (play && !this.ambTimer) { this.ambStep = 0; const tick = () => { this.ambChord(); this.ambTimer = setTimeout(tick, 7000); }; tick(); this.twTimer = setInterval(() => this.ambTwinkle(), 1100); }
+    if (!play && this.ambTimer) { clearTimeout(this.ambTimer); clearInterval(this.twTimer); this.ambTimer = null; }
+  },
+  ambChord() { const c = this.ctx, t = c.currentTime + .05, CH = [[130.8, 329.6, 392, 493.9, 587.3], [110, 261.6, 329.6, 392, 493.9], [87.3, 220, 261.6, 329.6, 440], [98, 246.9, 293.7, 370, 440]], ch = CH[this.ambStep++ % CH.length];
+    ch.forEach((f, i) => { for (const det of [-5, 5]) { const o = c.createOscillator(), g = c.createGain(); o.type = i === 0 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = det; const v = i === 0 ? .07 : .028;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 2.6); g.gain.setValueAtTime(v, t + 5.6); g.gain.linearRampToValueAtTime(0, t + 8.8); o.connect(g); g.connect(this.ambIn); o.start(t); o.stop(t + 9); } }); },
+  ambTwinkle() { if (Math.random() < .4) return; const c = this.ctx, t = c.currentTime, S = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349], f = S[Math.floor(Math.random() * S.length)], o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + 2.4); o.connect(g); g.connect(this.ambIn); o.start(t); o.stop(t + 2.5); },
   clack() { this.noise(.05, 2500, .18); },
   tap() { this.tone(980, .06, 'sine', .12, 1400); },
   pop() { this.tone(520, .14, 'triangle', .3, 1300); },
@@ -431,7 +492,7 @@ const SILENT_WAV = (() => { const n = 2205, b = new ArrayBuffer(44 + n * 2), v =
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, () => Snd.init(), { capture: true, passive: true }));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Snd.ctx && Snd.ctx.state !== 'running') Snd.ctx.resume().catch(() => {}); });
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) Snd.tap(); }, true);
-$('#snd').onclick = e => { e.stopPropagation(); Snd.init(); Snd.on = !Snd.on; Snd.wind(0); $('#sndW').style.display = Snd.on ? '' : 'none'; $('#snd').style.opacity = Snd.on ? 1 : .6; };
+$('#snd').onclick = e => { e.stopPropagation(); Snd.init(); Snd.on = !Snd.on; Snd.wind(0); Snd.ambient(Snd.ambWanted); $('#sndW').style.display = Snd.on ? '' : 'none'; $('#snd').style.opacity = Snd.on ? 1 : .6; };
 
 /* =================================================================== sky (day -> ANSEA space) */
 const skyMat = new THREE.ShaderMaterial({
@@ -984,15 +1045,44 @@ function buildAstronaut(face) {
   const ant = new THREE.Mesh(CG.cyl, w); ant.scale.set(.025, .35, .025); ant.position.set(.3, 2.45, 0); g.add(ant); const tip = new THREE.Mesh(CG.ball, new THREE.MeshBasicMaterial({ color: LC('#9cff6a'), toneMapped: false })); tip.scale.setScalar(.07); tip.position.set(.3, 2.65, 0); g.add(tip);
   g.userData.arms = arms; g.scale.setScalar(1.15); return g;
 }
-function signTex(name, face, date) {
-  const c = document.createElement('canvas'); c.width = 640; c.height = 300; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
-  const draw = im => { g.fillStyle = '#fffaf0'; g.beginPath(); g.roundRect ? g.roundRect(6, 6, 628, 288, 40) : g.rect(6, 6, 628, 288); g.fill(); g.lineWidth = 12; g.strokeStyle = '#ff4fa8'; g.stroke();
-    g.fillStyle = '#ff4fa8'; g.font = '400 24px "Orbitron",sans-serif'; g.textAlign = 'left'; g.fillText('PLANET FARM', 230, 70);
-    g.fillStyle = '#3a1a4a'; let fs = 64; g.font = `900 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif`; while (g.measureText(name).width > 380 && fs > 30) { fs -= 4; g.font = `900 ${fs}px "Zen Maru Gothic",sans-serif`; } g.fillText(name, 230, 160);
-    g.fillStyle = '#8a6a9a'; g.font = '700 24px "Zen Kaku Gothic New",sans-serif'; g.fillText('since ' + date, 232, 220);
-    if (im) { g.save(); g.beginPath(); g.arc(120, 150, 92, 0, TAU); g.clip(); g.drawImage(im, 28, 58, 184, 184); g.restore(); } g.lineWidth = 8; g.strokeStyle = '#7fd8ff'; g.beginPath(); g.arc(120, 150, 92, 0, TAU); g.stroke(); t.needsUpdate = true; };
-  draw(null); const im = new Image(); im.onload = () => draw(im); im.src = face; return t;
+function signTex(farm) {   // pop lightbox sign: pink board, checker squares, striped band, a daisy around your face
+  const W = 512, H = 704, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const checker = (x, y, s, rot) => { const C = [['#ff5fb0', '#4fe06a'], ['#ff3434', '#ffe94a']]; g.save(); g.translate(x, y); g.rotate(rot || 0); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { g.fillStyle = C[i][j]; g.fillRect((j - 1) * s, (i - 1) * s, s, s); } g.restore(); };
+  const draw = im => {
+    const f = farm, d = new Date(f.created || Date.now()), date = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+    g.clearRect(0, 0, W, H); rr(0, 0, W, H, 44); g.fillStyle = '#ff86c3'; g.fill(); g.save(); g.clip();
+    g.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(60 + i * 60, 40 + (i % 3) * 230, 70, 40, .4, 0, TAU); g.fill(); }
+    rr(12, 12, W - 24, H - 24, 34); g.lineWidth = 4; g.strokeStyle = '#ff2f3a'; g.stroke();
+    [[44, 44, 13, .1], [470, 70, 11, -.2], [30, 640, 12, .25], [486, 600, 14, .05], [462, 250, 9, .3], [52, 210, 8, -.3], [255, 676, 8, 0], [400, 652, 10, .4], [118, 672, 7, .2]].forEach(q => checker(...q));
+    // PLANET / FARM — bubbly red letters with a thick white edge
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    [['PLANET', 76, 70], ['FARM', 138, 76]].forEach(([s, y, fs]) => { g.font = `400 ${fs}px "Bagel Fat One","Mochiy Pop One",sans-serif`; g.lineWidth = 14; g.strokeStyle = '#fff'; g.strokeText(s, W / 2, y); g.fillStyle = '#1f4fd8'; g.fillText(s, W / 2 + 3, y + 4); g.fillStyle = '#ff2d2d'; g.fillText(s, W / 2, y); });
+    // striped band with red dots spelling the planet number
+    for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#7ee23a' : '#ffe94a'; g.fillRect(24, 182 + i * 7, W - 48, 7); }
+    const no = 'No.' + (f.no || 1); [...no].forEach((ch, i, arr) => { const x = 70 + i * (372 / Math.max(1, arr.length - 1)), y = 196 + (i % 2) * 22; g.fillStyle = '#ff2d2d'; g.beginPath(); g.arc(x, y, 17, 0, TAU); g.fill(); g.fillStyle = '#ffe94a'; g.font = '400 20px "Bagel Fat One","Mochiy Pop One",sans-serif'; g.fillText(ch, x, y + 1); });
+    // red panel with a blue-and-white daisy, your face in the middle
+    g.fillStyle = '#ff3030'; g.fillRect(78, 250, 356, 290); const cx = W / 2, cy = 395;
+    for (let k = 0; k < 32; k++) { const a = k / 32 * TAU; g.save(); g.translate(cx, cy); g.rotate(a); rr(78, -9, 66, 18, 9); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = '#1f4fd8'; g.stroke(); g.restore(); }
+    g.beginPath(); g.arc(cx, cy, 80, 0, TAU); g.fillStyle = '#ffe94a'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1f4fd8'; g.stroke();
+    g.save(); g.beginPath(); g.arc(cx, cy, 70, 0, TAU); g.clip();
+    if (im) g.drawImage(im, cx - 70, cy - 70, 140, 140); else { g.fillStyle = '#4fe06a'; g.fillRect(cx - 70, cy - 70, 140, 140); g.fillStyle = '#1b1b1b'; [-24, 24].forEach(x => { g.beginPath(); g.ellipse(cx + x, cy - 8, 9, 6, 0, 0, TAU); g.fill(); }); }
+    g.restore();
+    // left: pills with what grows here; right: since-date, written sideways
+    const crops = [...new Set((f.areas || []).filter(a => a && a.crop && CROPS[a.crop]).map(a => CROPS[a.crop].n))].slice(0, 3); const pills = crops.length ? crops : ['うちゅう', 'のうぎょう'];
+    let py = 258; pills.forEach(n => { const ch = [...n].slice(0, 5), h = ch.length * 22 + 18; if (py + h > 540) return; rr(28, py, 40, h, 20); g.fillStyle = '#c4ecff'; g.fill(); g.fillStyle = '#1b1b1b'; g.font = '400 19px "Mochiy Pop One","Zen Maru Gothic",sans-serif'; ch.forEach((c2, i) => g.fillText(c2, 48, py + 21 + i * 22)); py += h + 10; });
+    g.save(); g.translate(466, 395); g.rotate(Math.PI / 2); g.fillStyle = '#1b1b1b'; g.font = '500 18px "Zen Kaku Gothic New",sans-serif'; g.fillText('SINCE  ' + date, 0, 0); g.restore();
+    g.fillStyle = '#1b1b1b'; g.font = '500 17px "Zen Kaku Gothic New",sans-serif'; g.fillText('L O V E  &  H A R V E S T', W / 2, 568);
+    const name = f.name || 'わたしの農場'; let fs = 58; g.font = `400 ${fs}px "Mochiy Pop One","Zen Maru Gothic",sans-serif`; while (g.measureText(name).width > 440 && fs > 24) { fs -= 3; g.font = `400 ${fs}px "Mochiy Pop One","Zen Maru Gothic",sans-serif`; }
+    g.fillStyle = '#1b1b1b'; g.fillText(name, W / 2, 625);
+    g.restore(); t.needsUpdate = true; };
+  let face = null; t.redraw = () => draw(face); draw(null);
+  if (farm.face) { const im = new Image(); im.onload = () => { face = im; draw(im); }; im.src = farm.face; }
+  if (document.fonts) document.fonts.load('400 40px "Bagel Fat One"').then(() => draw(face)).catch(() => {});
+  return t;
 }
+function signKey(f) { return f ? f.name + '|' + (f.areas || []).map(a => a && a.crop).join(',') : ''; }
+function refreshSign() { if (!FP || !FP.signT || !S.farm) return; const k = signKey(S.farm); if (k !== FP.signKey) { FP.signKey = k; FP.signT.redraw(); } }
 const PLAZA_SIGN = dirUV(.375, .955), PLAZA_HOUSE = dirUV(.875, .935), PLAZA_ME = dirUV(.36, .928);
 function buildPlaza(P, farm) {
   const g = new THREE.Group(); P.group.add(g); P.plaza = g;
@@ -1004,10 +1094,17 @@ function buildPlaza(P, farm) {
   if (farm && farm.stage !== 'sign' && farm.stage !== 'face' && farm.stage !== 'name') placeSign(P, farm, false);
 }
 function placeSign(P, farm, anim) {
-  const s = new THREE.Group(), wood = mat('#b07a4a'); for (const x of [-1.5, 1.5]) { const post = new THREE.Mesh(CG.cyl, wood); post.scale.set(.14, 2.6, .14); post.position.set(x, 1.3, 0); s.add(post); }
-  const d = new Date(farm.created); const board = new THREE.Mesh(new THREE.BoxGeometry(3.9, 1.85, .2), [wood, wood, wood, wood, new THREE.MeshStandardMaterial({ map: signTex(farm.name, farm.face, `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`), roughness: .6 }), wood]); board.position.y = 2.25; s.add(board);
+  const s = new THREE.Group(), metal = mat('#c9d2da', { roughness: .3, metalness: .6 }), BW = 2.4, BH = 3.3, by = 2.35;
+  const sh = new THREE.Shape(), w = BW / 2 + .1, h = BH / 2 + .1, r = .34; sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
+  const caseG = new THREE.ExtrudeGeometry(sh, { depth: .26, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 3, curveSegments: 10 }); caseG.translate(0, 0, -.13);
+  const box = new THREE.Mesh(caseG, new THREE.MeshStandardMaterial({ color: LC('#e8f8ff'), emissive: LC('#8fe6ff'), emissiveIntensity: .65, roughness: .35 })); box.position.y = by; s.add(box);
+  const tex = signTex(farm); P.signT = tex; P.signKey = signKey(farm);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false })); face.position.set(0, by, .19); s.add(face);
+  for (const x of [-1, 1]) { const leg = new THREE.Mesh(CG.cyl, metal); leg.scale.set(.07, .75, .07); leg.position.set(x * 1.05, .37, .02); s.add(leg); const back = new THREE.Mesh(CG.cyl, metal); back.scale.set(.06, 2.2, .06); back.position.set(x * .95, 1.0, -.55); back.rotation.x = -.42; s.add(back);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(.18, .06, .9), metal); foot.position.set(x * 1.05, .03, -.3); s.add(foot); }
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: LC('#ff9fd2'), transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); glow.scale.set(6, 7, 1); glow.position.set(0, by, -.3); s.add(glow);
   s.userData.base = surfL(PLAZA_SIGN, -.15, P); s.position.copy(s.userData.base); { const fw = dirUV(.375, .8).sub(PLAZA_SIGN); fw.addScaledVector(PLAZA_SIGN, -fw.dot(PLAZA_SIGN)).normalize(); s.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3().crossVectors(PLAZA_SIGN, fw), PLAZA_SIGN, fw)); }
-  P.plaza.add(s); P.sign = s;
+  s.scale.setScalar(1.2); P.plaza.add(s); P.sign = s;
   const me = buildAstronaut(farm.face); me.position.copy(surfL(PLAZA_ME, 0, P)); orient(me, PLAZA_ME, 0); P.plaza.add(me); P.me = me; me.userData.home = PLAZA_ME.clone(); me.userData.at = PLAZA_ME.clone();
   { const fw = dirUV(.36, .8).sub(PLAZA_ME); fw.addScaledVector(PLAZA_ME, -fw.dot(PLAZA_ME)).normalize(); me.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3().crossVectors(PLAZA_ME, fw), PLAZA_ME, fw)); }
   if (anim) { s.userData.drop = 1; me.scale.setScalar(.001); me.userData.pop = 1; }
@@ -1044,7 +1141,7 @@ const SAVE_KEY = 'mirai-no-nogyo-v4', QS = new URLSearchParams(location.search);
 if (QS.has('reset')) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 const DEBUG_H = parseFloat(QS.get('h')) || 0;
 let S = null; try { S = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {} if (!S || S.v !== 4) S = { v: 4, farm: null, home: { items: {}, ships: 0 } };
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { console.warn(e); } }
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { console.warn(e); } try { refreshSign(); } catch (e) {} }
 function farmOfP() { return S.farm; }
 function storeAreas() { const f = farmOfP(); if (!f) return; f.areas = FP.areas.map(A => ({ crop: A.crop, plantedAt: A.plantedAt, harvests: A.harvests || 0 })); save(); }
 function applyFarm(P, f, withPlants) {
@@ -1078,7 +1175,7 @@ function buildMyPlanet() {
 }
 function arriveFarm() {   // touch down: a new farmer, or back to your planet
   let f = S.farm; if (!f) { f = S.farm = { id: 'f' + Date.now().toString(36), type: 0, no: FP.no, name: '', face: '', created: Date.now(), stage: 'face', areas: [], season: 1, cargo: {} }; save(); }
-  F.farmId = f.id; F.face = f.face; state = 'farm'; if (f.sat && !SAT.obj) ensureSat(false); camC.init = false; $('#ui').hidden = false; ui.pins.innerHTML = '';
+  Snd.ambient(true); F.farmId = f.id; F.face = f.face; state = 'farm'; if (f.sat && !SAT.obj) ensureSat(false); camC.init = false; $('#ui').hidden = false; ui.pins.innerHTML = '';
   Snd.chime();
   if (f.stage === 'face') { caption('ARRIVAL', `${PTYPES[0].n} No.${FP.no}。まだ誰もいない、まっさらな惑星。`, 3400); setTimeout(() => { if (S.farm.stage === 'face' && !F.phase) phaseFace(); }, 1600); return; }
   if (f.stage === 'name') return phaseName(); if (f.stage === 'sign') return phaseSign(); if (f.stage === 'plan') return phasePlan();
@@ -1130,7 +1227,7 @@ function phaseSign() {
 }
 function raiseSign() {
   const f = farmOfP(); FP.group.remove(F.ring); placeSign(FP, f, true); Snd.whoosh();
-  setTimeout(() => { Snd.thud(); burst(surfW(PLAZA_SIGN, .5), '#e8c9a0', 40, 8); }, 650);
+  setTimeout(() => { Snd.thud(); burst(surfW(PLAZA_SIGN, .5), '#ff9fd2', 40, 8); }, 650);
   setTimeout(() => { burst(surfW(PLAZA_ME, 1.5), '#ffffff', 30, 6); Snd.place(); }, 1300);
   setTimeout(() => { stamp(esc(f.name) + ' 開園！', 'あなたは、この惑星の農家になった', 2400); f.stage = 'plan'; save(); }, 1700);
   setTimeout(() => phasePlan(), 4300);
@@ -1545,7 +1642,7 @@ function tickRoomDeco(dt) {
 /* =================================================================== homecoming: the rocket lands by the house, the crops go on the shelf */
 const LAND = new V3(14, GY, -20); let E = null, R = null;
 function homecoming() {
-  S.lastFarmAt = 0; state = 'earth'; $('#ui').hidden = true; FP.group.visible = false; WORLD.visible = false; F.ship = null; F.cam = 'orbit'; trackGroup.visible = true; car.visible = true; s = S_START; placeRig(S_START); setWorld(true);
+  Snd.ambient(false); S.lastFarmAt = 0; state = 'earth'; $('#ui').hidden = true; FP.group.visible = false; WORLD.visible = false; F.ship = null; F.cam = 'orbit'; trackGroup.visible = true; car.visible = true; s = S_START; placeRig(S_START); setWorld(true);
   const f = farmOfP(); E = { t: 0, r: buildRocket(f.face), stage: 0 }; E.r.position.copy(LAND).add(new V3(0, 170, 0)); E.r.userData.flame.material.opacity = 1; scene.add(E.r);
   camera.up.set(0, 1, 0); camera.position.set(-20, 6, -50); camera.fov = 55; camera.updateProjectionMatrix(); caption('EARTH', 'WELCOME HOME', 2600); Snd.whoosh();
   const cargo = F.shipCargo || {}; E.cargo = cargo; E.newKeys = Object.keys(cargo).filter(k => !S.home.items[k]); Object.entries(cargo).forEach(([k, n]) => S.home.items[k] = (S.home.items[k] || 0) + n); S.home.ships++; f.cargo = {}; f.season = (f.season || 1) + 1; save();
@@ -1594,7 +1691,7 @@ function setWorld(on) { sky.visible = on; earth.visible = on; earthScene.visible
 function freeTitle() { for (const k in SPIN) SPIN[k] = null; const tp = $('#tp'); if (tp) tp.innerHTML = ''; }
 function readyRide() {
   if (state !== 'title' && state !== 'room') return;   // the ride only starts from the title or from your room
-  freeTitle(); S.lastFarmAt = 0; save();
+  freeTitle(); S.lastFarmAt = 0; save(); Snd.ambient(false);
   if (!$('#title').hidden) { $('#title').classList.remove('in'); $('#title').classList.add('off'); setTimeout(() => $('#title').hidden = true, 800); }
   state = 'arReady'; s = S_START; vel = 0; yaw = 0; pitch = 0; tunDone = false; atmosDone = false; setWorld(true); WORLD.visible = false; if (FP) FP.group.visible = false; trackGroup.visible = true; car.visible = true; $('#ui').hidden = true; F.phase = null;
   pop('READY?', 1300);
@@ -1607,7 +1704,7 @@ $('#skip').onclick = e => { e.stopPropagation(); if (state !== 'ride') return; s
 function startLaunch() {
   state = 'launch'; tunDone = true; const end = frameAt(TOTAL), d = new V3(-.35, .12, .93).normalize(); orbit.az = orbit.tAz = Math.atan2(d.x, d.z); orbit.el = orbit.tEl = Math.asin(d.y); orbit.dist = orbit.tDist = fitDist() * 1.05;
   const pts = [end.p.clone(), end.p.clone().addScaledVector(end.t, 70), LAUNCH_PTS[2], LAUNCH_PTS[3], orbitPos()]; F.L = { t: 0, curve: new THREE.CatmullRomCurve3(pts, false, 'centripetal') };
-  WORLD.visible = true; FP.group.visible = true; flash(1, 1500); Snd.whoosh(); Snd.boom(); shake = .8; $('#alt').classList.remove('on'); $('#ride').hidden = true;
+  WORLD.visible = true; FP.group.visible = true; flash(1, 1500); Snd.cut(); Snd.tone(1568, 2.5, 'sine', .08); setTimeout(() => Snd.ambient(true), 1400); shake = .5; $('#alt').classList.remove('on'); $('#ride').hidden = true;
   setTimeout(() => caption('WELCOME TO THE FARM GALAXY', 'たくさんの人が、自分の惑星で農業をしている。', 3800), 800);
 }
 function tickLaunch(dt) {
@@ -1618,8 +1715,7 @@ function tickLaunch(dt) {
   if (shake > 0) { camera.position.add(tmpV.set(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(shake * .4)); shake = Math.max(0, shake - dt); }
   const fov = 50 + Math.sin(L.t * Math.PI) * 32; camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix();
   updStreaks(dt, 40 + Math.sin(L.t * Math.PI) * 200, 1); car.visible = L.t < .92; if (performance.now() - lastDrag > 1500) { yaw *= Math.pow(.2, dt); pitch *= Math.pow(.2, dt); }
-  Snd.wind(Math.sin(L.t * Math.PI) * .9, 400 + Math.sin(L.t * Math.PI) * 1800);
-  if (L.t >= 1) { car.visible = false; streaks.material.opacity = 0; Snd.wind(0); arriveFarm(); }
+  if (L.t >= 1) { car.visible = false; streaks.material.opacity = 0; arriveFarm(); }
 }
 function goFarmNow() {
   freeTitle();
@@ -1632,6 +1728,7 @@ const tmpV = new V3(), lookM = new THREE.Matrix4();
 function placeRig(sv) { const f = frameAt(sv); rig.position.copy(f.p); rig.quaternion.setFromRotationMatrix(lookM.makeBasis(new V3().crossVectors(f.u, f.t), f.u, f.t)); return f; }
 function update(dt) {
   elapsed += dt; skyMat.uniforms.uTime.value = elapsed;
+  if (state === 'ar') { tickAR(dt); return; }
   const cl = earth.getObjectByName('clouds'); if (cl) cl.rotation.y += dt * .004;
   if (state === 'title') document.querySelectorAll('#tp canvas').forEach(c => { const k = c.dataset.k; if (SPIN[k]) drawSpin(c.getContext('2d'), SPIN[k], elapsed, k); });
   fill.intensity += ((WORLD.visible || state === 'farm' ? 1.1 : 0) - fill.intensity) * Math.min(1, dt * 2);
@@ -1685,8 +1782,124 @@ function updStreaks(dt, v, space) {
   for (let i = 0; i < NSTR; i++) { const q = strSeed[i]; q[2] -= v * dt; if (q[2] < -6) { q[2] += 96; q[0] = (Math.random() - .5) * 34; q[1] = (Math.random() - .3) * 22; if (Math.abs(q[0]) < 3 && Math.abs(q[1] - 1.5) < 2.5) q[0] += 6; } strPos.set([q[0], q[1], q[2], q[0], q[1], q[2] + len], i * 6); }
   strGeo.attributes.position.needsUpdate = true;
 }
+
+/* =================================================================== poster AR: your planet, seen through the sprinkler satellite's camera */
+const MINDAR_URL = 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js', POSTER_VER = 'poster-v1';
+const AR = { on: false, stream: null, ctl: null, scene: null, cam: null, anchor: null, holder: null, spin: null, found: false, saved: null, post: new THREE.Matrix4(), seenAt: 0, dragX: null, deco: null };
+const arQ = new URLSearchParams(location.search);
+function arMsg(html) { const m = $('#arMsg'); if (html == null) { m.hidden = true; return; } m.innerHTML = html; m.hidden = false; }
+function arSetup3D() {
+  if (AR.scene) return; const sc = AR.scene = new THREE.Scene(); AR.cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 10, 1e5);
+  sc.add(new THREE.HemisphereLight(LC('#f2f7ff'), LC('#3a4258'), 1.05)); const dl = new THREE.DirectionalLight(LC('#fff4e6'), 2.2); dl.position.set(-.4, .9, .8); sc.add(dl);
+  const an = AR.anchor = new THREE.Group(); an.matrixAutoUpdate = false; an.visible = false; sc.add(an);
+  const ho = AR.holder = new THREE.Group(); ho.position.set(-.02, .046, .21); ho.rotation.x = Math.PI / 2; ho.scale.setScalar(.15 / B.R); an.add(ho);
+  AR.spin = new THREE.Group(); ho.add(AR.spin);
+  // a hologram pad on the paper under the planet, and a thin beam up to it
+  const dc = document.createElement('canvas'); dc.width = dc.height = 256; const g = dc.getContext('2d'), gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(160,240,255,.85)'); gr.addColorStop(.45, 'rgba(90,200,255,.35)'); gr.addColorStop(1, 'rgba(90,200,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = 'rgba(200,250,255,.9)'; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.arc(128, 128, 100, 0, TAU); g.stroke(); g.setLineDash([]); g.lineWidth = 1.5; g.beginPath(); g.arc(128, 128, 74, 0, TAU); g.stroke();
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(dc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pad.position.set(-.02, .046, .002); an.add(pad);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.004, .03, .21, 16, 1, true), new THREE.MeshBasicMaterial({ color: LC('#9feaff'), transparent: true, opacity: .25, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide }));
+  beam.rotation.x = Math.PI / 2; beam.position.set(-.02, .046, .105); an.add(beam); AR.deco = { pad, beam };
+}
+function arAttach() {
+  arSetup3D(); if (!FP) buildMyPlanet(); const f = S.farm;
+  if (f && f.sat && !SAT.obj) ensureSat(false); if (SAT.obj && SAT.mode !== 'orbit') { SAT.mode = 'orbit'; }
+  const gp = FP.group; AR.saved = { parent: gp.parent, pos: gp.position.clone(), q: gp.quaternion.clone(), vis: gp.visible };
+  gp.position.set(0, 0, 0); gp.quaternion.identity(); gp.visible = true; AR.spin.add(gp); gp.updateMatrixWorld(true);
+}
+function arDetach() { if (!AR.saved || !FP) return; const gp = FP.group, s = AR.saved; (s.parent || scene).add(gp); gp.position.copy(s.pos); gp.quaternion.copy(s.q); gp.visible = s.vis; AR.saved = null; }
+function arResize() {
+  if (!AR.ctl || !AR.cam) return; const v = $('#arVid'), proj = AR.ctl.getProjectionMatrix(); if (!proj || !v.videoWidth) return;
+  const vr = v.videoWidth / v.videoHeight, cr = innerWidth / innerHeight, vh = vr > cr ? innerHeight : innerWidth / vr;
+  AR.cam.fov = 2 * Math.atan(1 / proj[5] / vh * innerHeight) * 180 / Math.PI; AR.cam.near = proj[14] / (proj[10] - 1); AR.cam.far = proj[14] / (proj[10] + 1); AR.cam.aspect = innerWidth / innerHeight; AR.cam.updateProjectionMatrix();
+}
+addEventListener('resize', () => { if (AR.on) arResize(); });
+async function arLoadLib() {
+  if (window.MINDAR && MINDAR.IMAGE) return MINDAR.IMAGE;
+  if (arQ.has('armock')) { arMock(); return MINDAR.IMAGE; }
+  try { await import(MINDAR_URL); } catch (e) { console.warn('mindar import', e); }
+  for (let i = 0; i < 100 && !(window.MINDAR && MINDAR.IMAGE); i++) await new Promise(r => setTimeout(r, 100));
+  if (!(window.MINDAR && MINDAR.IMAGE)) throw new Error('lib'); return MINDAR.IMAGE;
+}
+const arDB = (mode, fn) => new Promise((res, rej) => { const rq = indexedDB.open('mirai-ar', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('t'); rq.onerror = () => rej(rq.error);
+  rq.onsuccess = () => { const tx = rq.result.transaction('t', mode), r = fn(tx.objectStore('t')); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }; });
+async function arTarget(M, prog) {   // the poster, turned into features the tracker can follow (made once, then kept on the phone)
+  if (!arQ.has('armock')) { try { const c = await arDB('readonly', s => s.get(POSTER_VER)); if (c) return c; } catch (e) {} }
+  const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = 'poster_target.jpg'; });
+  const comp = new M.Compiler(); await comp.compileImageTargets([img], p => prog(p)); const buf = await comp.exportData();
+  try { await arDB('readwrite', s => s.put(buf, POSTER_VER)); } catch (e) {} return buf;
+}
+function arFakeStream() {   // test only: the poster, wobbling in front of a pretend camera
+  const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const g = c.getContext('2d'), im = new Image(); im.src = 'poster_target.jpg'; let t = 0;
+  const tick = () => { t += .016; g.fillStyle = '#4a4038'; g.fillRect(0, 0, 1280, 720); if (im.complete && im.naturalWidth) { g.save(); g.translate(640 + Math.sin(t * .7) * 40, 370); g.rotate(Math.sin(t * .5) * .08); const w = 820, h = w * im.naturalHeight / im.naturalWidth; g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); } if (AR.on) requestAnimationFrame(tick); };
+  tick(); return c.captureStream(30);
+}
+function arMock() {   // test only: a stand-in tracker that "finds" the poster right away
+  class Controller { constructor(o) { this.o = o; const W = o.inputWidth, H = o.inputHeight, n = 10, fa = 1e5, f = H / 2 / Math.tan(22.5 * Math.PI / 180);
+      this.P = [2 * f / W, 0, 0, 0, 0, 2 * f / H, 0, 0, 0, 0, -(fa + n) / (fa - n), -1, 0, 0, -2 * fa * n / (fa - n), 0]; }
+    addImageTargetsFromBuffer() { return { dimensions: [[900, 638]] }; } getProjectionMatrix() { return this.P; } dummyRun() {} stopProcessVideo() { this.stop = true; } dispose() {}
+    processVideo() { let t = 0; const go = () => { if (this.stop) return; t += .016; const m = new THREE.Matrix4().makeTranslation(0, -60, -1150).multiply(new THREE.Matrix4().makeRotationX(-.75 + Math.sin(t * .6) * .1)).multiply(new THREE.Matrix4().makeRotationZ(Math.sin(t * .4) * .2)).multiply(new THREE.Matrix4().makeTranslation(-450, -319, 0));
+      this.o.onUpdate({ type: 'updateMatrix', targetIndex: 0, worldMatrix: t > .6 ? m.elements.slice() : null }); requestAnimationFrame(go); }; go(); } }
+  class Compiler { async compileImageTargets(i, p) { for (let k = 0; k <= 10; k++) { p(k * 10); await new Promise(r => setTimeout(r, 30)); } } exportData() { return new Uint8Array(4); } }
+  window.MINDAR = { IMAGE: { Controller, Compiler } };
+}
+function arOnUpdate(d) {
+  if (!AR.on || d.type !== 'updateMatrix' || d.targetIndex !== 0) return;
+  if (d.worldMatrix) { AR.anchor.matrix.fromArray(d.worldMatrix).multiply(AR.post); AR.anchor.matrixWorldNeedsUpdate = true; if (!AR.found) { AR.found = true; Snd.chime(); $('#arFind').classList.add('off'); } AR.seenAt = performance.now(); AR.anchor.visible = true; }
+  else if (AR.found) { AR.found = false; $('#arFind').classList.remove('off'); $('#arFindT').innerHTML = 'ポスターを見うしなった…<br>もう一度うつしてね'; }
+}
+async function openAR() {
+  if (AR.on || (state !== 'title' && state !== 'room')) return; Snd.init(); AR.on = true; AR.found = false; AR.prev = state; state = 'ar';
+  document.body.classList.add('arOn'); $('#ar').hidden = false; $('#title').hidden = true; $('#arFind').classList.add('off'); $('#arFindT').innerHTML = '新聞のポスターを<br>カメラにうつしてね';
+  arPanel(); arMsg('衛星カメラを起動しています…<div class="pbar"><i id="arP"></i></div>'); Snd.ambient(true);
+  const setP = p => { const e = $('#arP'); if (e) e.style.width = Math.round(clamp(p, 0, 100)) + '%'; };
+  const libP = arLoadLib().then(M => arTarget(M, p => setP(20 + p * .8)).then(buf => ({ M, buf })));
+  libP.catch(() => {});
+  try {
+    const v = $('#arVid');
+    AR.stream = arQ.has('arfake') ? arFakeStream() : await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    if (!AR.on) return arStopMedia(); v.srcObject = AR.stream; v.muted = true; await v.play().catch(() => {});
+    for (let i = 0; i < 60 && !v.videoWidth; i++) await new Promise(r => setTimeout(r, 50)); if (!v.videoWidth) throw new Error('video');
+    setP(15); arAttach();
+    const { M, buf } = await libP; if (!AR.on) return;
+    AR.ctl = new M.Controller({ inputWidth: v.videoWidth, inputHeight: v.videoHeight, maxTrack: 1, filterMinCF: .0001, filterBeta: .001, warmupTolerance: 5, missTolerance: 10, onUpdate: arOnUpdate });
+    const res = await AR.ctl.addImageTargetsFromBuffer(buf), [mw, mh] = res.dimensions[0];
+    AR.post.compose(new V3(mw / 2, mh / 2, 0), new THREE.Quaternion(), new V3(mw, mw, mw)); arResize();
+    try { await AR.ctl.dummyRun(v); } catch (e) {} if (!AR.on) return;
+    AR.ctl.processVideo(v); arMsg(null); $('#arFind').classList.remove('off');
+  } catch (e) {
+    console.warn('AR', e); const cam = e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.message === 'video');
+    arMsg(cam ? 'カメラが使えませんでした。<br>ブラウザの設定でカメラを「許可」にしてね。' : '衛星との通信に失敗しました。<br>電波のよいところで、もう一度ためしてね。');
+  }
+}
+function arStopMedia() { if (AR.stream) AR.stream.getTracks().forEach(t => t.stop()); AR.stream = null; const v = $('#arVid'); v.pause(); v.srcObject = null; }
+function closeAR() {
+  if (!AR.on) return; AR.on = false; if (AR.ctl) { try { AR.ctl.stopProcessVideo(); } catch (e) {} try { AR.ctl.dispose && AR.ctl.dispose(); } catch (e) {} AR.ctl = null; }
+  arStopMedia(); arDetach(); if (AR.anchor) AR.anchor.visible = false; AR.found = false; Snd.ambient(false);
+  document.body.classList.remove('arOn'); $('#ar').hidden = true; arMsg(null); renderer.clear();
+  state = AR.prev === 'room' ? 'room' : 'title'; if (state === 'title') { $('#title').hidden = false; $('#title').classList.remove('off'); }
+}
+$('#arBtn').onclick = e => { e.stopPropagation(); openAR(); };
+$('#arClose').onclick = e => { e.stopPropagation(); closeAR(); };
+function arPanel() {
+  const f = S.farm, el = $('#arPanel');
+  if (!f || !f.name) { el.innerHTML = '<h3>まだ惑星がありません<small>NO SIGNAL</small></h3>「はじめる」から、あなたの惑星をつくろう。'; return; }
+  const rows = (FP ? FP.areas : []).map((A, i) => { if (!A.crop || !CROPS[A.crop]) return `<div class="row"><span>エリア${i + 1}</span><div class="bar"><i style="width:0"></i></div><em>あき地</em></div>`;
+    const h = areaH(A), k = clamp(h / H_RIPE, 0, 1); return `<div class="row"><span>${esc(CROPS[A.crop].n)}</span><div class="bar"><i style="width:${(k * 100).toFixed(0)}%"></i></div><em>${k >= 1 ? '収穫OK!' : 'あと' + fmtLeft(H_RIPE - h)}</em></div>`; }).join('');
+  el.innerHTML = `<h3>${esc(f.name)}<small>PLANET No.${f.no}</small></h3>${rows}`;
+}
+const arDown = e => { if (AR.on && AR.found) AR.dragX = e.clientX; }, arMove = e => { if (AR.on && AR.dragX != null) { AR.spin.rotation.y += (e.clientX - AR.dragX) * .012; AR.dragX = e.clientX; } };
+addEventListener('pointerdown', arDown); addEventListener('pointermove', arMove); addEventListener('pointerup', () => AR.dragX = null); addEventListener('pointercancel', () => AR.dragX = null);
+function tickAR(dt) {
+  if (!FP || !AR.scene) return; if (AR.dragX == null) AR.spin.rotation.y += dt * .18;
+  updatePlants(FP, dt); tickSat(dt); tickDrops(dt); if (FP.dirty) { FP.tex.needsUpdate = true; FP.dirty = false; }
+  if (AR.deco) { AR.deco.pad.rotation.z += dt * .4; AR.deco.beam.material.opacity = .18 + Math.sin(elapsed * 3) * .08; }
+  if (!AR.lastP || elapsed - AR.lastP > 5) { AR.lastP = elapsed; arPanel(); }
+  const d = new Date(), sp = SAT.obj ? (SAT.a % TAU) * 180 / Math.PI : 0;
+  $('#arClock').textContent = d.toTimeString().slice(0, 8); $('#arTele').innerHTML = `ORBIT ${SAT_ORB.toFixed(0)} KM<br>ANGLE ${sp.toFixed(1).padStart(5, '0')}°<br>${AR.found ? 'LOCK ● TARGET' : 'SEARCHING …'}`;
+}
 let last = performance.now();
-function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); if (state !== 'title') renderer.render(scene, camera); requestAnimationFrame(loop); }
+function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); if (state === 'ar') { if (AR.scene) renderer.render(AR.scene, AR.cam); } else if (state !== 'title') renderer.render(scene, camera); requestAnimationFrame(loop); }
 
 /* =================================================================== loading + title */
 const lbar = $('#lbar'), lmsg = $('#lmsg');
@@ -1707,7 +1920,7 @@ function titleUI() {
   await step(72, 'あなたの家をつくっています'); buildHouse();
   await step(80, '作物の種をそろえています'); try { makeThumbs(); } catch (e) { console.warn(e); }
   await step(90, '宇宙の農場を用意しています'); buildWorld(); buildMyPlanet(); refreshShelf();
-  try { await Promise.race([document.fonts.load('900 40px "Zen Maru Gothic"'), new Promise(r => setTimeout(r, 2000))]); } catch (e) {}
+  try { await Promise.race([Promise.all([document.fonts.load('900 40px "Zen Maru Gothic"'), document.fonts.load('400 40px "Mochiy Pop One"')]), new Promise(r => setTimeout(r, 2000))]); } catch (e) {}
   await step(100, 'しゅっぱつ準備OK');
   state = 'title'; placeRig(S_START); requestAnimationFrame(loop);
   const TP = [['corn', 24, 5, 16], ['crystal', 8, 29, 14], ['vegetable', 46, 10, 15], ['fruit', 58, 25, 11], ['rice', 75, 2, 20], ['carrot', 74, 31, 15], ['strawberry', 34, 33, 9]];
@@ -1717,7 +1930,7 @@ function titleUI() {
   if (QS.has('go')) readyRide(); else if ((QS.has('farm') || resume) && S.farm && S.farm.name) goFarmNow();
 })().catch(err => { lmsg.textContent = '読みこみ中に問題が起きました'; console.error(err); });
 
-window.__game = { get state() { return state; }, get s() { return s; }, TOTAL, setS: v => { s = v; }, F, S, get FP() { return FP; }, CROPS, ensureCrop, thumbOf, setFace, avatarURL, phaseName, raiseSign, phasePlan, tapArea, picker, startBrush, brushAt, finishBrush, phaseDone, homeUI, areaCenter, surfW, screenOf, orbit, readyRide, startLaunch, goFarmNow, shipPrompt, shipStart, homecoming, showReport, growFF, holdStart, holdEnd, skip: () => $('#skip').click() };
+window.__game = { get state() { return state; }, AR, scene, PLAZA_SIGN, focusDir, orbit, get s() { return s; }, TOTAL, setS: v => { s = v; }, F, S, get FP() { return FP; }, CROPS, ensureCrop, thumbOf, setFace, avatarURL, phaseName, raiseSign, phasePlan, tapArea, picker, startBrush, brushAt, finishBrush, phaseDone, homeUI, areaCenter, surfW, screenOf, orbit, readyRide, startLaunch, goFarmNow, shipPrompt, shipStart, homecoming, showReport, growFF, holdStart, holdEnd, skip: () => $('#skip').click() };
 }
 </script>
 </body>
