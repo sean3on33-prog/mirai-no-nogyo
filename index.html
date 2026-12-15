@@ -84,8 +84,8 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
   </div>
 </section>
 
+<video id="arVid" playsinline muted autoplay></video>
 <section id="ar" hidden>
-  <video id="arVid" playsinline muted autoplay></video>
   <div id="arHud">
     <i class="ac tl"></i><i class="ac tr"></i><i class="ac bl"></i><i class="ac br"></i>
     <div id="arTop"><span class="rec">● LIVE</span><span>SAT-CAM 01</span><span id="arClock"></span></div>
@@ -100,7 +100,8 @@ body.ar.away .view.act{z-index:5;transition:transform 1.6s cubic-bezier(.5,0,.3,
 <style>
 .arBtn{height:46px;padding:0 24px;font-size:14px;gap:9px;background:rgba(10,30,80,.32);border-color:rgba(160,230,255,.85)}
 #ar{position:fixed;inset:0;z-index:15;pointer-events:none}
-#arVid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+#arVid{display:none;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+body.arOn #arVid{display:block}
 body.arOn #gl{z-index:1}
 body.arOn #hud,body.arOn #ui{display:none!important}
 #arHud{position:fixed;inset:0;z-index:16;pointer-events:none;color:#bff4ff;font-family:"Orbitron","Zen Kaku Gothic New",sans-serif;text-shadow:0 0 6px rgba(0,190,255,.8)}
@@ -1792,14 +1793,14 @@ function arSetup3D() {
   if (AR.scene) return; const sc = AR.scene = new THREE.Scene(); AR.cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 10, 1e5);
   sc.add(new THREE.HemisphereLight(LC('#f2f7ff'), LC('#3a4258'), 1.05)); const dl = new THREE.DirectionalLight(LC('#fff4e6'), 2.2); dl.position.set(-.4, .9, .8); sc.add(dl);
   const an = AR.anchor = new THREE.Group(); an.matrixAutoUpdate = false; an.visible = false; sc.add(an);
-  const ho = AR.holder = new THREE.Group(); ho.position.set(-.02, .046, .21); ho.rotation.x = Math.PI / 2; ho.scale.setScalar(.15 / B.R); an.add(ho);
+  const ho = AR.holder = new THREE.Group(); ho.position.set(-.02, .046, .17); ho.rotation.x = Math.PI / 2; ho.scale.setScalar(.105 / B.R); an.add(ho);
   AR.spin = new THREE.Group(); ho.add(AR.spin);
   // a hologram pad on the paper under the planet, and a thin beam up to it
   const dc = document.createElement('canvas'); dc.width = dc.height = 256; const g = dc.getContext('2d'), gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(160,240,255,.85)'); gr.addColorStop(.45, 'rgba(90,200,255,.35)'); gr.addColorStop(1, 'rgba(90,200,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.strokeStyle = 'rgba(200,250,255,.9)'; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.arc(128, 128, 100, 0, TAU); g.stroke(); g.setLineDash([]); g.lineWidth = 1.5; g.beginPath(); g.arc(128, 128, 74, 0, TAU); g.stroke();
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(dc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pad.position.set(-.02, .046, .002); an.add(pad);
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.004, .03, .21, 16, 1, true), new THREE.MeshBasicMaterial({ color: LC('#9feaff'), transparent: true, opacity: .25, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide }));
-  beam.rotation.x = Math.PI / 2; beam.position.set(-.02, .046, .105); an.add(beam); AR.deco = { pad, beam };
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(.27, .27), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(dc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pad.position.set(-.02, .046, .002); an.add(pad);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.004, .025, .17, 16, 1, true), new THREE.MeshBasicMaterial({ color: LC('#9feaff'), transparent: true, opacity: .25, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide }));
+  beam.rotation.x = Math.PI / 2; beam.position.set(-.02, .046, .085); an.add(beam); AR.deco = { pad, beam };
 }
 function arAttach() {
   arSetup3D(); if (!FP) buildMyPlanet(); const f = S.farm;
@@ -1865,8 +1866,9 @@ async function openAR() {
     AR.ctl = new M.Controller({ inputWidth: v.videoWidth, inputHeight: v.videoHeight, maxTrack: 1, filterMinCF: .0001, filterBeta: .001, warmupTolerance: 5, missTolerance: 10, onUpdate: arOnUpdate });
     const res = await AR.ctl.addImageTargetsFromBuffer(buf), [mw, mh] = res.dimensions[0];
     AR.post.compose(new V3(mw / 2, mh / 2, 0), new THREE.Quaternion(), new V3(mw, mw, mw)); arResize();
-    try { await AR.ctl.dummyRun(v); } catch (e) {} if (!AR.on) return;
-    AR.ctl.processVideo(v); arMsg(null); $('#arFind').classList.remove('off');
+    const fc = AR.fc = document.createElement('canvas'); fc.width = v.videoWidth; fc.height = v.videoHeight; AR.fg = fc.getContext('2d'); AR.fg.drawImage(v, 0, 0, fc.width, fc.height);
+    try { await AR.ctl.dummyRun(fc); } catch (e) {} if (!AR.on) return;
+    AR.ctl.processVideo(fc); arMsg(null); $('#arFind').classList.remove('off');
   } catch (e) {
     console.warn('AR', e); const cam = e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.message === 'video');
     arMsg(cam ? 'カメラが使えませんでした。<br>ブラウザの設定でカメラを「許可」にしてね。' : '衛星との通信に失敗しました。<br>電波のよいところで、もう一度ためしてね。');
@@ -1875,7 +1877,7 @@ async function openAR() {
 function arStopMedia() { if (AR.stream) AR.stream.getTracks().forEach(t => t.stop()); AR.stream = null; const v = $('#arVid'); v.pause(); v.srcObject = null; }
 function closeAR() {
   if (!AR.on) return; AR.on = false; if (AR.ctl) { try { AR.ctl.stopProcessVideo(); } catch (e) {} try { AR.ctl.dispose && AR.ctl.dispose(); } catch (e) {} AR.ctl = null; }
-  arStopMedia(); arDetach(); if (AR.anchor) AR.anchor.visible = false; AR.found = false; Snd.ambient(false);
+  AR.fc = AR.fg = null; arStopMedia(); arDetach(); if (AR.anchor) AR.anchor.visible = false; AR.found = false; Snd.ambient(false);
   document.body.classList.remove('arOn'); $('#ar').hidden = true; arMsg(null); renderer.clear();
   state = AR.prev === 'room' ? 'room' : 'title'; if (state === 'title') { $('#title').hidden = false; $('#title').classList.remove('off'); }
 }
@@ -1891,6 +1893,7 @@ function arPanel() {
 const arDown = e => { if (AR.on && AR.found) AR.dragX = e.clientX; }, arMove = e => { if (AR.on && AR.dragX != null) { AR.spin.rotation.y += (e.clientX - AR.dragX) * .012; AR.dragX = e.clientX; } };
 addEventListener('pointerdown', arDown); addEventListener('pointermove', arMove); addEventListener('pointerup', () => AR.dragX = null); addEventListener('pointercancel', () => AR.dragX = null);
 function tickAR(dt) {
+  if (AR.fc && AR.fg) { const v = $('#arVid'); if (v.readyState >= 2) AR.fg.drawImage(v, 0, 0, AR.fc.width, AR.fc.height); }
   if (!FP || !AR.scene) return; if (AR.dragX == null) AR.spin.rotation.y += dt * .18;
   updatePlants(FP, dt); tickSat(dt); tickDrops(dt); if (FP.dirty) { FP.tex.needsUpdate = true; FP.dirty = false; }
   if (AR.deco) { AR.deco.pad.rotation.z += dt * .4; AR.deco.beam.material.opacity = .18 + Math.sin(elapsed * 3) * .08; }
