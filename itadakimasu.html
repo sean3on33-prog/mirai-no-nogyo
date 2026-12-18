@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>いただきます。その向こうに、農業がある。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9df7a;color:#1b1b1b;font-family:"Zen Maru Gothic",sans-serif;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
+body.cam #vid{display:block}
+section{position:fixed;inset:0;display:none;z-index:5}
+section.on{display:flex}
+.pop{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400}
+.stripe{position:fixed;left:0;right:0;top:0;height:calc(9px + env(safe-area-inset-top));z-index:9;pointer-events:none;
+ background:linear-gradient(90deg,#3f4bff 0 4%,#2fbf6a 4% 8%,#ffe94a 8% 12%,#ff3fb4 12% 17%,#5fe05a 17% 21%,#3fd6ff 21% 25%,#b86bff 25% 30%,#ff8a2a 30% 34%,#2f8f6a 34% 38%,#ff3fb4 38% 43%,#ffe94a 43% 47%,#7df0a0 47% 51%,#3f7bff 51% 55%,#ff5a5a 55% 60%,#5fe05a 60% 64%,#f05fe8 64% 69%,#ffe94a 69% 73%,#3fd6ff 73% 77%,#ff8a2a 77% 82%,#2fbf6a 82% 86%,#b86bff 86% 91%,#ff3fb4 91% 95%,#5fe05a 95% 100%)}
+.btn{appearance:none;border:0;border-radius:999px;padding:0 26px;height:56px;font:400 17px "Mochiy Pop One","Zen Maru Gothic",sans-serif;color:#fff;cursor:pointer;
+ background:linear-gradient(180deg,#ff6fc4,#ff2f8f);box-shadow:0 4px 0 #b8136a,0 10px 24px rgba(255,47,143,.35);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8136a}
+.btn.green{background:linear-gradient(180deg,#7df06a,#2fbf3a);box-shadow:0 4px 0 #1b7f25,0 10px 24px rgba(47,191,58,.35)}
+.btn.ghost{background:rgba(255,255,255,.94);color:#1b1b1b;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn.small{height:42px;font-size:14px;padding:0 18px}
+.btn.tiny{height:34px;font-size:12px;padding:0 14px}
+
+/* ---------- intro (in the poster's language: yellow field, a grid sphere, a zigzag, dots) */
+#s-intro{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:30px 22px calc(26px + env(safe-area-inset-bottom));background:#e9df7a;overflow:hidden}
+#s-intro .orb{position:absolute;left:50%;top:30%;width:min(86vw,460px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #1b1b2e;
+ background:radial-gradient(circle,#fff 0 8%,#ff8ad8 22%,#c03cff 42%,rgba(40,40,220,.9) 64%,rgba(40,40,220,.15) 78%,transparent 80%);overflow:hidden}
+#s-intro .orb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(20,20,120,.55) 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,rgba(20,20,120,.55) 0 1px,transparent 1px 7px);mix-blend-mode:multiply}
+#s-intro svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#s-intro .txt{position:relative;background:rgba(255,253,240,.94);border:2px solid #1b1b2e;border-radius:22px;padding:16px 16px 18px;width:min(92vw,420px);box-shadow:6px 6px 0 #1b1b2e}
+#s-intro h1{margin:4px 0 8px;font-size:clamp(22px,6.6vw,30px);line-height:1.45}
+#s-intro p{margin:2px 0;font-size:13px;font-weight:700;line-height:1.75}
+#s-intro .steps{display:flex;justify-content:center;gap:6px;margin:12px 0 14px;flex-wrap:wrap}
+#s-intro .steps span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;background:#fff;border:1.5px solid #1b1b2e;border-radius:999px;padding:4px 10px}
+#s-intro .steps i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#s-intro .btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+#s-intro .row2{display:flex;gap:8px}
+#s-intro .note{margin-top:10px;font-size:10px;opacity:.6}
+
+/* ---------- camera */
+#s-cam{flex-direction:column;align-items:center;justify-content:space-between;padding:calc(30px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));pointer-events:none}
+#s-cam .msg{background:rgba(255,253,240,.95);border:2px solid #1b1b2e;border-radius:16px;padding:9px 16px;font-weight:900;font-size:14.5px;text-align:center;line-height:1.6}
+#paperGuide{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.85);border-radius:6px;box-shadow:0 0 0 2000px rgba(0,0,0,.25);pointer-events:none}
+#plateGuide{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed #fff;pointer-events:none}
+#plateGuide b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:400 13px "Mochiy Pop One",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap}
+#s-cam .row{pointer-events:auto;display:flex;gap:16px;align-items:center}
+#shutter{width:76px;height:76px;border-radius:50%;border:6px solid #fff;background:#ff2f8f;box-shadow:0 4px 18px rgba(0,0,0,.4);cursor:pointer}
+#shutter:active{transform:scale(.94)}
+
+/* ---------- scan / dish */
+#s-scan{flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+#scanCard{width:min(94vw,440px);background:rgba(255,253,240,.97);border:2px solid #1b1b2e;border-radius:22px;padding:16px;box-shadow:6px 6px 0 #1b1b2e;text-align:center}
+#scanCard h2{margin:0 0 4px;font-size:18px}
+#scanCard .sub{margin:0 0 10px;font-size:12.5px;font-weight:700;opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:6px 0 10px}
+.chip{border:2px solid #1b1b2e;background:#fff;border-radius:999px;padding:7px 13px;font:900 14px "Zen Maru Gothic",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#1b1b2e}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid #1b1b2e}
+.found{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}
+.found span{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;background:#fff;border:2px solid #1b1b2e;border-radius:999px;padding:5px 11px;animation:popIn .4s backwards}
+.found span i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@keyframes popIn{from{transform:scale(.3);opacity:0}}
+
+/* ---------- waiting for いただきます */
+#s-wait{flex-direction:column;justify-content:space-between;align-items:center;padding:calc(22px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));pointer-events:none}
+#s-wait>*{pointer-events:auto}
+.panel{background:rgba(255,253,240,.96);border:2px solid #1b1b2e;border-radius:18px;padding:10px 16px;box-shadow:4px 4px 0 #1b1b2e;text-align:center}
+.panel .t{font:400 16px/1.5 "Mochiy Pop One",sans-serif}
+.panel .s{font-size:12px;font-weight:700;opacity:.75;margin-top:2px;line-height:1.6}
+#waitBtns{display:flex;flex-direction:column;align-items:center;gap:10px}
+#micState{font-size:12px;font-weight:900;color:#fff;background:#1b1b2e;border-radius:999px;padding:5px 12px;display:none}
+
+/* ---------- film */
+#s-film{flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(18px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+#filmTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#filmTitle{font:400 11px/1.5 "Mochiy Pop One",sans-serif;background:rgba(255,253,240,.92);border:1.5px solid #1b1b2e;border-radius:999px;padding:5px 12px}
+#filmTop .r{display:flex;gap:6px;pointer-events:auto}
+#legend{position:absolute;left:12px;top:calc(56px + env(safe-area-inset-top));background:rgba(255,253,240,.9);border:1.5px solid #1b1b2e;border-radius:12px;padding:5px 8px;font-size:9.5px;font-weight:900;line-height:1.6;transition:opacity .6s;pointer-events:auto}
+#legend div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+#legend i.sq{border-radius:2px;width:12px;height:8px}
+#legend i.ring{background:none!important;border:2px solid #3f4bff}
+#legend i.x{background:none!important;position:relative;width:11px;height:11px}
+#legend i.x::before,#legend i.x::after{content:"";position:absolute;left:5px;top:-1px;width:2px;height:13px;background:#1b1b2e;transform:rotate(45deg)}
+#legend i.x::after{transform:rotate(-45deg)}
+#caption{align-self:center;width:min(94vw,460px);background:rgba(255,253,240,.95);border:2px solid #1b1b2e;border-radius:16px;padding:9px 14px 10px;box-shadow:4px 4px 0 #1b1b2e;text-align:left;transition:opacity .5s}
+#caption .lab{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+#caption .pill{font:400 11.5px "Mochiy Pop One",sans-serif;color:#fff;background:#1b1b2e;border-radius:999px;padding:3px 10px}
+#caption .pill.future{background:linear-gradient(90deg,#3f4bff,#c03cff)}
+#caption .crop{font:400 12px "Mochiy Pop One",sans-serif;display:flex;align-items:center;gap:5px}
+#caption .crop i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid #1b1b2e}
+#caption .txt{font-size:14px;font-weight:900;line-height:1.6}
+#filmBottom{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:8px}
+#filmBottom .clock{font:400 11px "Mochiy Pop One",sans-serif;background:rgba(255,253,240,.92);border:1.5px solid #1b1b2e;border-radius:999px;padding:5px 11px}
+#filmBottom button{pointer-events:auto}
+
+/* ---------- ending */
+#s-end{flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+#endMsg{opacity:0;transition:opacity 1.2s;background:rgba(255,253,240,.95);border:2px solid #1b1b2e;border-radius:22px;padding:22px 20px;box-shadow:6px 6px 0 #1b1b2e;width:min(92vw,440px)}
+#endMsg.on{opacity:1}
+#endMsg .m{font:400 clamp(17px,5vw,21px)/1.7 "Mochiy Pop One",sans-serif}
+#review{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px;text-align:left}
+#review div{display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:700;line-height:1.6;background:#fff;border:1.5px solid #1b1b2e;border-radius:10px;padding:6px 10px}
+#review b{font:400 13px "Mochiy Pop One",sans-serif;white-space:nowrap;display:flex;align-items:center;gap:5px}
+#review b i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1.5px solid #1b1b2e}
+#brand{margin-top:16px;opacity:0;transition:opacity 1.4s}
+#brand.on{opacity:1}
+#brand .fe{font:400 clamp(20px,6vw,26px) "Mochiy Pop One",sans-serif;letter-spacing:.02em}
+#brand .kb{font:700 clamp(22px,7vw,30px) "Zen Kaku Gothic New",sans-serif;letter-spacing:.32em;margin-top:4px;color:#ff7a00}
+#brand .note{font-size:10px;opacity:.55;margin-top:8px}
+#endBtns{display:none;gap:8px;justify-content:center;margin-top:14px}
+#endBtns.on{display:flex}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<canvas id="cv"></canvas>
+<video id="vid" playsinline muted autoplay></video>
+<input type="file" id="file" accept="image/*" hidden>
+
+<section id="s-intro" class="on">
+  <div class="orb"></div>
+  <svg class="deco" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="-10,520 30,470 48,505 70,430 95,500 118,455 150,540 175,470 205,600 230,520 262,580 290,520 320,560 350,480 380,545 410,500" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linejoin="miter"/>
+    <g><circle cx="40" cy="120" r="10" fill="#ff3fb4"/><circle cx="62" cy="150" r="6" fill="#3f4bff"/><circle cx="350" cy="90" r="8" fill="#2fbf6a"/><circle cx="372" cy="250" r="12" fill="#c03cff"/><circle cx="25" cy="330" r="7" fill="#ff8a2a"/><circle cx="380" cy="380" r="6" fill="#3fd6ff"/><circle cx="330" cy="420" r="9" fill="#ff3fb4"/><circle cx="70" cy="420" r="5" fill="#ffe94a" stroke="#1b1b2e"/></g>
+    <rect x="18" y="180" width="26" height="70" rx="13" fill="#ff7a00"/><rect x="25" y="195" width="12" height="40" rx="6" fill="#3f4bff"/>
+    <ellipse cx="330" cy="320" rx="40" ry="10" fill="#3f8fa8" stroke="#1b1b2e" stroke-width="3"/>
+  </svg>
+  <div class="txt">
+    <h1 class="pop">いただきます。<br>その向こうに、<br>農業がある。</h1>
+    <p>新聞を広げて、真ん中に今日の料理を置いてね。</p>
+    <p>食べているあいだ、お皿のまわりで<br>食材を育てる農業が、今から未来へ動き出します。</p>
+    <div class="steps"><span><i style="background:#ff3fb4"></i>撮る</span><span><i style="background:#2fbf6a"></i>いただきます</span><span><i style="background:#3f4bff"></i>眺めながら食べる</span><span><i style="background:#ff7a00"></i>ごちそうさま</span></div>
+    <div class="btns">
+      <button class="btn" id="bCam">新聞と料理を撮る</button>
+      <div class="row2"><button class="btn ghost tiny" id="bFile">写真をえらぶ</button><button class="btn ghost tiny" id="bDemo">サンプルで見る</button></div>
+    </div>
+    <div class="note">朝日広告賞 応募作品（試作）／課題：クボタ「未来の農業」</div>
+  </div>
+</section>
+
+<section id="s-cam">
+  <div class="msg" id="camMsg">新聞ぜんたいを枠に入れて、<br>真ん中の丸に料理を合わせて撮ってね</div>
+  <div id="paperGuide"></div>
+  <div id="plateGuide"><b>ここに料理</b></div>
+  <div class="row">
+    <button class="btn ghost small" id="bCamBack">もどる</button>
+    <button id="shutter" aria-label="撮る"></button>
+    <button class="btn ghost small" id="bCamFile">写真から</button>
+  </div>
+</section>
+
+<section id="s-scan">
+  <div id="scanCard">
+    <h2 class="pop" id="scanT">料理をスキャンしています…</h2>
+    <p class="sub" id="scanS">食材を見つけています</p>
+    <div class="chips" id="dishes" style="display:none"></div>
+    <div class="found" id="found"></div>
+    <button class="btn green" id="bReady" style="display:none">食事の準備へ</button>
+  </div>
+</section>
+
+<section id="s-wait">
+  <div class="panel"><div class="t">食事の準備ができたら、<br>みんなで「いただきます」</div><div class="s">スマホは机に置いたままで大丈夫。<br>そのまま食べながら眺めてね。</div></div>
+  <div id="waitBtns">
+    <div id="micState">きいています…「いただきます」と言ってね</div>
+    <button class="btn" id="bItadaki">いただきます</button>
+    <button class="btn ghost small" id="bMic">声でスタートする</button>
+  </div>
+</section>
+
+<section id="s-film">
+  <div id="filmTop">
+    <div id="filmTitle">いただきます。その向こうに、農業がある。</div>
+    <div class="r"><button class="btn ghost tiny" id="bSound">音 ON</button></div>
+  </div>
+  <div id="legend">
+    <div><i style="background:#ff2f3a;box-shadow:0 0 0 2px #fff,0 0 0 3px #1b1b2e"></i>農家さん</div>
+    <div><i class="sq" style="background:#ff7a00"></i>トラクター・機械</div>
+    <div><i class="x"></i>ドローン</div>
+    <div><i class="ring"></i>センサー</div>
+    <div><i style="background:#3fa8ff"></i>水</div>
+    <div id="legCrops"></div>
+  </div>
+  <div style="flex:1"></div>
+  <div id="caption"><div class="lab"><span class="pill" id="capLab">見回り</span><span class="crop" id="capCrop"></span></div><div class="txt" id="capTxt"></div></div>
+  <div id="filmBottom">
+    <div class="clock" id="clock">いただきます から 0分</div>
+    <div style="display:flex;gap:6px"><button class="btn ghost tiny" id="bFast">はやおくり</button><button class="btn green small" id="bGochi">ごちそうさま</button></div>
+  </div>
+</section>
+
+<section id="s-end">
+  <div id="endMsg">
+    <div class="m" id="endM1">今日の一皿にも、<br>たくさんの人の仕事が<br>詰まっている。</div>
+    <div id="review"></div>
+    <div class="m" id="endM2" style="display:none;margin-top:6px">ごちそうさま。<br>そして、育ててくれて<br>ありがとう。</div>
+    <div id="brand"><div class="fe">For Earth, For Life</div><div class="kb">KUBOTA</div><div class="note">朝日広告賞 応募作品（試作）／課題：クボタ「未来の農業」</div></div>
+    <div id="endBtns"><button class="btn small" id="bSave">画像を保存</button><button class="btn ghost small" id="bAgain">もう一度</button></div>
+  </div>
+</section>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const Q = new URLSearchParams(location.search);
+const SAVE_KEY = 'itadakimasu-v1', SCENE_MS = 48000, MEAL_MIN = 20;
+
+/* ======================================================= crops and dishes */
+const CROPS = {
+  rice:    { n: 'お米', c: '#f3e3a0', leaf: '#5fbf4a', ripe: '#e3bf3a', paddy: true, seedL: '田植え', seed: '田植機で苗を植える。一列ずつ、まっすぐに。', har: 'コンバインで稲刈り。お米が、今日のごはんに。', hm: 'combine', sm: 'planter' },
+  wheat:   { n: '小麦', c: '#e8b85a', leaf: '#7fbf4a', ripe: '#e0a83a', seedL: '種まき', seed: '種まき機で、小麦の種をまく。', har: 'コンバインで小麦を刈る。パンやめんの粉になる。', hm: 'combine', sm: 'drill' },
+  carrot:  { n: 'にんじん', c: '#ff8a2a', leaf: '#3fae3a', ripe: '#ff8a2a', seedL: '種まき', seed: '細かい種を、すじ状にまいていく。', har: 'ハーベスターで、にんじんを掘りとる。', hm: 'harvester', sm: 'drill' },
+  potato:  { n: 'じゃがいも', c: '#c89a5b', leaf: '#4fbf45', ripe: '#c89a5b', seedL: '植えつけ', seed: '種いもを、うねに植えていく。', har: 'ハーベスターで、じゃがいもを掘り上げる。', hm: 'harvester', sm: 'drill' },
+  onion:   { n: 'たまねぎ', c: '#f4e3a3', leaf: '#5fcf4a', ripe: '#e9cf7a', seedL: '植えつけ', seed: 'たまねぎの苗を、一本ずつ植えていく。', har: 'たまねぎを掘りとって、畑で乾かす。', hm: 'harvester', sm: 'planter' },
+  cabbage: { n: 'キャベツ', c: '#9be27a', leaf: '#5fcf4a', ripe: '#a8e88a', seedL: '植えつけ', seed: 'キャベツの苗を植えていく。', har: '農家さんが、一玉ずつ手で収穫する。', hm: 'hand', sm: 'planter' },
+  tomato:  { n: 'トマト', c: '#ff3b3b', leaf: '#3fae3a', ripe: '#ff3b3b', seedL: '植えつけ', seed: 'トマトの苗を植えて、支柱を立てる。', har: '赤く熟したトマトを、ひとつずつ手で摘む。', hm: 'hand', sm: 'planter' },
+  soy:     { n: '大豆', c: '#d9c77a', leaf: '#5fbf45', ripe: '#cfb862', seedL: '種まき', seed: '大豆の種をまく。', har: 'コンバインで大豆を収穫。しょうゆや、みそ、とうふに。', hm: 'combine', sm: 'drill' },
+  corn:    { n: 'とうもろこし', c: '#ffd23a', leaf: '#3fae3a', ripe: '#ffd23a', seedL: '種まき', seed: 'とうもろこしの種をまく。', har: 'とうもろこしを収穫。牛やにわとりのえさになり、お肉や卵へ。', hm: 'harvester', sm: 'drill' },
+  berry:   { n: 'いちご', c: '#ff4d7a', leaf: '#3fae3a', ripe: '#ff2f5a', seedL: '植えつけ', seed: 'いちごの苗を植える。', har: '赤いいちごを、ひとつずつやさしく摘む。', hm: 'hand', sm: 'planter' },
+};
+const DISHES = {
+  'カレー': ['carrot', 'potato', 'rice', 'onion'], 'とんかつ': ['cabbage', 'rice', 'wheat', 'corn'], '親子丼': ['rice', 'onion', 'corn', 'soy'], 'ハンバーグ': ['corn', 'onion', 'tomato', 'rice'],
+  'ラーメン': ['wheat', 'corn', 'onion', 'soy'], 'お弁当': ['rice', 'carrot', 'corn', 'tomato'], 'サラダ': ['cabbage', 'tomato', 'carrot', 'corn'], 'パン': ['wheat', 'berry', 'corn', 'soy'], 'そのほか': ['rice', 'cabbage', 'carrot', 'onion'],
+};
+const FUTURE = [
+  ['センサーが、土の水分や温度をはかる。データで畑を見守る。', 'sensor'],
+  ['ドローンが空から畑を見て、育ち具合を色で知らせる。', 'drone'],
+  ['AIが天気とデータから、ちょうどいい収穫の日を予測する。', 'ai'],
+  ['自動で走るトラクターが、農家さんの仕事を支える。', 'auto'],
+];
+
+/* ======================================================= sound */
+const Snd = {
+  ctx: null, on: true, ambT: 0,
+  init() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); },
+  tone(f, d, type = 'sine', v = .1, delay = 0) { const c = this.ctx; if (!c || !this.on) return; const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0006, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .05); },
+  tap() { this.tone(880, .07, 'triangle', .07); },
+  chime() { [659, 784, 988, 1319].forEach((f, i) => this.tone(f, .7, 'sine', .07, i * .1)); },
+  shutter() { this.tone(1800, .05, 'square', .05); this.tone(900, .08, 'square', .04, .05); },
+  pop() { this.tone(600 + Math.random() * 500, .1, 'sine', .05); },
+  ambient(on) { clearInterval(this.ambT); if (!on) return; const S = [392, 440, 523, 587, 659, 784, 880]; this.ambT = setInterval(() => { if (Math.random() < .55) this.tone(S[Math.floor(Math.random() * S.length)], 2.2, 'sine', .035); if (Math.random() < .12) this.tone(196, 3, 'sine', .03); }, 1300); },
+};
+addEventListener('pointerdown', () => Snd.init(), { passive: true });
+document.addEventListener('click', e => { if (e.target.closest('button')) Snd.tap(); }, true);
+
+/* ======================================================= voice: listen for a word (speech recognition if the browser has it, else a clear loud voice) */
+const Ear = {
+  rec: null, mic: null, raf: 0, on: false,
+  start(words, cb, onState) {
+    this.stop(); this.on = true; Snd.init();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try { const r = this.rec = new SR(); r.lang = 'ja-JP'; r.continuous = true; r.interimResults = true;
+        r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript.replace(/\s/g, ''); if (words.some(w => t.includes(w))) { this.stop(); cb(); return; } } };
+        r.onend = () => { if (this.on) { try { r.start(); } catch (e) {} } };
+        r.onerror = ev => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { this.rec = null; this.loud(cb, onState); } };
+        r.start(); onState && onState(true); return; } catch (e) { this.rec = null; }
+    }
+    this.loud(cb, onState);
+  },
+  async loud(cb, onState) {
+    try { this.mic = await navigator.mediaDevices.getUserMedia({ audio: true }); const an = Snd.ctx.createAnalyser(); an.fftSize = 512; Snd.ctx.createMediaStreamSource(this.mic).connect(an); const buf = new Uint8Array(an.fftSize); let n = 0; onState && onState(true);
+      const loop = () => { if (!this.on) return; an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += (v - 128) ** 2; const rms = Math.sqrt(s / buf.length) / 128; n = rms > .11 ? n + 1 : Math.max(0, n - 1); if (n > 16) { this.stop(); cb(); return; } this.raf = requestAnimationFrame(loop); }; loop();
+    } catch (e) { this.on = false; onState && onState(false); }
+  },
+  stop() { this.on = false; cancelAnimationFrame(this.raf); if (this.rec) { try { this.rec.onend = null; this.rec.stop(); } catch (e) {} this.rec = null; } if (this.mic) this.mic.getTracks().forEach(t => t.stop()); this.mic = null; },
+};
+
+/* ======================================================= canvas + geometry */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, OD = null;
+function geo() { const m = Math.min(W, H), gr = m * .2; return { cx: W / 2, cy: H / 2, gr, r1: gr * 1.12, r2: Math.min(gr * 2.15, m * .47) }; }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); layoutGuides(); if (F.crops.length) { buildRows(); buildOuter(); } }
+addEventListener('resize', resize);
+function layoutGuides() { const g = geo(), pg = $('#plateGuide'), pp = $('#paperGuide'); pg.style.width = pg.style.height = g.gr * 2 + 'px'; const pw = Math.min(W * .9, (H * .72) * 1.41), ph = Math.min(H * .72, pw / 1.41); pp.style.width = pw + 'px'; pp.style.height = ph + 'px'; }
+
+/* ======================================================= state */
+const F = { state: 'intro', photo: null, dish: '', crops: [], rows: [], farmers: [], startAt: 0, offset: 0, speed: 1, openT: 0, endT: 0, fly: [], drops: [], seed: 1, lastScene: -1, lastChap: '', listen: false };
+function show(id) { document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id)); }
+let rs = 1; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+
+/* ======================================================= photos */
+function drawCover(c, img, w, h) { const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s; c.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh); }
+function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+function samplePhoto() {   // a stand-in: curry and rice on a spread newspaper
+  const c = document.createElement('canvas'), w = 900, h = 1600; c.width = w; c.height = h; const g = c.getContext('2d'); let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = '#7a5a3e'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#ece8dc'; g.fillRect(40, 120, w - 80, h - 240);
+  for (let col = 0; col < 5; col++) for (let y = 230; y < h - 150; y += 20) { const x0 = 70 + col * 158; g.fillStyle = `rgba(40,40,40,${.16 + r() * .12})`; g.fillRect(x0, y, 132 - r() * 30, 6); }
+  g.fillStyle = 'rgba(30,30,30,.6)'; g.fillRect(70, 150, 480, 50); g.fillStyle = '#ff3fb4'; g.fillRect(600, 150, 230, 50);
+  g.fillStyle = 'rgba(0,0,0,.2)'; g.beginPath(); g.ellipse(w / 2 + 14, h / 2 + 22, 232, 228, 0, 0, TAU); g.fill();
+  g.fillStyle = '#fbfbf8'; g.beginPath(); g.arc(w / 2, h / 2, 225, 0, TAU); g.fill(); g.strokeStyle = '#d9d6cf'; g.lineWidth = 6; g.beginPath(); g.arc(w / 2, h / 2, 180, 0, TAU); g.stroke();
+  g.fillStyle = '#fffdf6'; g.beginPath(); g.ellipse(w / 2 - 50, h / 2 - 10, 120, 105, -.3, 0, TAU); g.fill();
+  for (let i = 0; i < 260; i++) { const a = r() * TAU, rr = r() * 100; g.fillStyle = `rgba(230,225,205,${r()})`; g.beginPath(); g.ellipse(w / 2 - 50 + Math.cos(a) * rr, h / 2 - 10 + Math.sin(a) * rr * .85, 6, 3.5, r() * 3, 0, TAU); g.fill(); }
+  g.fillStyle = '#b8742a'; g.beginPath(); g.ellipse(w / 2 + 60, h / 2 + 30, 130, 115, .4, 0, TAU); g.fill();
+  for (let i = 0; i < 26; i++) { const a = r() * TAU, rr = r() * 90; g.fillStyle = ['#ff8a2a', '#e9c27a', '#f3e2a6', '#7a4a20'][i % 4]; g.beginPath(); g.roundRect(w / 2 + 60 + Math.cos(a) * rr - 14, h / 2 + 30 + Math.sin(a) * rr - 11, 28, 22, 6); g.fill(); }
+  g.fillStyle = '#d9c39a'; g.save(); g.translate(w / 2 + 270, h / 2 - 40); g.rotate(.1); g.fillRect(0, -210, 11, 420); g.fillRect(20, -210, 11, 420); g.restore();
+  return loadImg(c.toDataURL('image/jpeg', .86));
+}
+
+/* ======================================================= 1. camera */
+let stream = null;
+async function openCam() {
+  Snd.init(); show('s-cam'); document.body.classList.add('cam'); layoutGuides();
+  if (Q.has('demo')) return;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); const v = $('#vid'); v.srcObject = stream; await v.play().catch(() => {}); }
+  catch (e) { closeCam(); show('s-intro'); $('#file').click(); }
+}
+function closeCam() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; const v = $('#vid'); v.pause(); v.srcObject = null; document.body.classList.remove('cam'); }
+async function snap() {
+  Snd.shutter(); flash = 1; let img;
+  if (!stream) img = await samplePhoto();
+  else { const v = $('#vid'), vw = v.videoWidth, vh = v.videoHeight, s = Math.max(W / vw, H / vh), sw = W / s, sh = H / s, k = Math.min(1400 / Math.max(W, H), 2);
+    const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k); c.getContext('2d').drawImage(v, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, c.width, c.height); img = await loadImg(c.toDataURL('image/jpeg', .85)); }
+  closeCam(); gotPhoto(img, !stream && Q.has('demo'));
+}
+$('#shutter').onclick = e => { e.stopPropagation(); snap(); };
+$('#bCamBack').onclick = () => { closeCam(); show('s-intro'); F.state = 'intro'; };
+$('#bCamFile').onclick = () => { closeCam(); $('#file').click(); };
+$('#bCam').onclick = openCam;
+$('#bFile').onclick = () => $('#file').click();
+$('#bDemo').onclick = async () => gotPhoto(await samplePhoto(), true);
+$('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const im = await loadImg(URL.createObjectURL(f)); e.target.value = '';
+  const c = document.createElement('canvas'), s = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  gotPhoto(await loadImg(c.toDataURL('image/jpeg', .85)), false); };
+
+/* ======================================================= 1b. scan → ingredients (a stand-in for real food recognition) */
+function gotPhoto(img, demo) {
+  F.photo = img; F.state = 'scan'; F.scanT = performance.now(); show('s-scan');
+  $('#scanT').textContent = '料理をスキャンしています…'; $('#scanS').textContent = '食材を見つけています'; $('#dishes').style.display = 'none'; $('#found').innerHTML = ''; $('#bReady').style.display = 'none';
+  setTimeout(() => {
+    if (demo) { pickDish('カレー'); return; }
+    $('#scanT').textContent = 'これは、なんの料理？'; $('#scanS').textContent = 'えらぶと、使われている食材がわかります';
+    $('#dishes').innerHTML = Object.keys(DISHES).map(k => `<button class="chip" data-d="${k}">${k}</button>`).join(''); $('#dishes').style.display = '';
+  }, 1800);
+}
+$('#dishes').onclick = e => { const b = e.target.closest('[data-d]'); if (b) pickDish(b.dataset.d); };
+function pickDish(d) {
+  F.dish = d; F.crops = DISHES[d].slice(); $('#dishes').style.display = 'none';
+  $('#scanT').textContent = `${d}を見つけました`; $('#scanS').textContent = 'この一皿には、こんな食材が使われています';
+  $('#found').innerHTML = F.crops.map((k, i) => `<span style="animation-delay:${i * .15}s"><i style="background:${CROPS[k].c}"></i>${CROPS[k].n}</span>`).join('');
+  Snd.chime(); buildRows(); buildOuter(); F.state = 'found'; F.foundT = performance.now();
+  setTimeout(() => { $('#bReady').style.display = ''; }, 900);
+}
+$('#bReady').onclick = toWait;
+
+/* ======================================================= 2. waiting for いただきます */
+function toWait() {
+  F.state = 'wait'; F.waitT = performance.now(); show('s-wait');
+  $('#micState').style.display = 'none'; $('#bMic').style.display = '';
+}
+$('#bItadaki').onclick = () => itadakimasu();
+$('#bMic').onclick = () => { $('#bMic').style.display = 'none'; Ear.start(['いただきます', 'いただき', '頂きます', '戴きます'], itadakimasu, ok => { $('#micState').style.display = ok ? '' : 'none'; if (!ok) { $('#bMic').style.display = ''; caption0('マイクが使えないので、ボタンを押してね'); } }); F.listen = true; };
+function caption0(t) { $('#bMic').textContent = t; setTimeout(() => $('#bMic').textContent = '声でスタートする', 3000); }
+let wake = null;
+async function itadakimasu() {
+  if (F.state !== 'wait' && F.state !== 'resume') return;
+  const listened = F.listen; Ear.stop();
+  F.state = 'film'; F.openT = performance.now(); if (!F.startAt) { F.startAt = Date.now(); F.offset = 0; }
+  show('s-film'); legendCrops(); Snd.init(); Snd.chime(); Snd.ambient(Snd.on);
+  setCap('いただきます', null, 'いただきます。この一皿の向こうで、農業が動き出す。', false);
+  try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && F.state === 'film') { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
+  if (listened) Ear.start(['ごちそうさま', 'ご馳走様', 'ごちそう様', '御馳走'], gochisousama);
+  persist();
+  setTimeout(() => $('#legend').style.opacity = '0', 30000);
+}
+function legendCrops() { $('#legCrops').innerHTML = F.crops.map(k => `<div><i style="background:${CROPS[k].c};border:1.5px solid #1b1b2e"></i>${CROPS[k].n}</div>`).join(''); }
+$('#legend').onclick = () => $('#legend').style.opacity = '1';
+
+/* ======================================================= the little farm: rows of dots in four fields round the plate */
+function sectorAngles(s) { const a0 = -Math.PI * .75 + s * Math.PI / 2 + .06; return [a0, a0 + Math.PI / 2 - .12]; }
+function buildRows() {
+  const g = geo(), R = 5, rows = []; rs = 5;
+  for (let s = 0; s < 4; s++) {
+    const [a0, a1] = sectorAngles(s), list = [];
+    for (let r = 0; r < R; r++) {
+      const rad = g.r1 + (r + .5) * (g.r2 - g.r1) / R, step = 11.5 / rad, n = Math.floor((a1 - a0) / step), pts = [];
+      for (let i = 0; i < n; i++) { const a = a0 + (i + .5) * (a1 - a0) / n; pts.push({ a, x: g.cx + Math.cos(a) * rad, y: g.cy + Math.sin(a) * rad, ph: rnd() * TAU, j: rnd() }); }
+      list.push({ rad, pts, dir: r % 2 ? -1 : 1 });
+    }
+    rows.push(list);
+  }
+  F.rows = rows;
+  F.farmers = ['#ff2f3a', '#3f4bff', '#ffd23a', '#2fbf6a', '#c03cff', '#ff7a00'].map((c, i) => ({ c, a: i / 6 * TAU + .3, ph: rnd() * TAU }));
+}
+function buildOuter() {   // the newspaper around the farm turns into a field of dots (forest, hills, a pond)
+  const g = geo(), k = Math.min(2, DPR) * 1.4; OD = document.createElement('canvas'); OD.width = Math.round(W * k); OD.height = Math.round(H * k); const o = OD.getContext('2d'); o.scale(k, k); rs = 21;
+  const pond = { x: W * .12, y: H * .16, r: Math.min(W, H) * .09 };
+  o.fillStyle = 'rgba(63,168,255,.85)'; o.beginPath(); o.arc(pond.x, pond.y, pond.r, 0, TAU); o.fill(); o.strokeStyle = '#1b1b2e'; o.lineWidth = 2; o.stroke();
+  o.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 3; i++) { o.beginPath(); o.ellipse(pond.x - 6 + i * 8, pond.y - 5 + i * 6, 6, 2, 0, 0, TAU); o.fill(); }
+  F.pond = pond;
+  const GR = ['#7fbf5a', '#5ea64a', '#a6d36a', '#8fcf6a', '#4f9a45', '#b9cf6a'], AC = ['#ff3fb4', '#3f4bff', '#ffd23a', '#c03cff', '#ff8a2a'];
+  const big = []; for (let i = 0; i < 26; i++) { const x = rnd() * W, y = rnd() * H; if (Math.hypot(x - g.cx, y - g.cy) < g.r2 + 30 || Math.hypot(x - pond.x, y - pond.y) < pond.r + 20) continue; big.push({ x, y, r: 10 + rnd() * 20, c: ['#2f7a5a', '#3f8f6a', '#5e8a3a', '#2f6f8f', '#4a3a6a'][Math.floor(rnd() * 5)] }); }
+  for (let y = 6; y < H; y += 10.5) for (let x = 6 + (Math.round(y / 10.5) % 2) * 5; x < W; x += 10.5) {
+    const d = Math.hypot(x - g.cx, y - g.cy); if (d < g.r2 + 10) continue; if (Math.hypot(x - pond.x, y - pond.y) < pond.r + 6) continue; if (big.some(b => Math.hypot(x - b.x, y - b.y) < b.r + 3)) continue;
+    const pick = rnd(); o.fillStyle = pick < .035 ? AC[Math.floor(rnd() * AC.length)] : GR[Math.floor(rnd() * GR.length)]; o.globalAlpha = .8 + rnd() * .2;
+    o.beginPath(); o.arc(x + (rnd() - .5) * 2, y + (rnd() - .5) * 2, 3 + rnd() * 1.6, 0, TAU); o.fill();
+  }
+  o.globalAlpha = 1; for (const b of big) { o.fillStyle = b.c; o.beginPath(); o.arc(b.x, b.y, b.r, 0, TAU); o.fill(); o.fillStyle = 'rgba(255,255,255,.12)'; o.beginPath(); o.arc(b.x - b.r * .3, b.y - b.r * .3, b.r * .45, 0, TAU); o.fill(); }
+  // a dotted water line from the pond to the fields
+  o.fillStyle = '#3fa8ff'; const tx = g.cx + Math.cos(-Math.PI * .75) * (g.r2 + 6), ty = g.cy + Math.sin(-Math.PI * .75) * (g.r2 + 6); for (let t = 0; t <= 1; t += .03) { o.beginPath(); o.arc(lerp(pond.x, tx, t), lerp(pond.y, ty, t), 2.2, 0, TAU); o.fill(); }
+  F.pipe = { x0: pond.x, y0: pond.y, x1: tx, y1: ty };
+}
+
+/* ======================================================= the film's clock */
+function elapsedMs() { return (Date.now() - F.startAt) + F.offset; }
+// one scene = one field, close up: check → future → harvest → plow → sow → grow (it ends ripe again, ready for next time)
+const CHAPS = [['check', 0, .17], ['future', .17, .38], ['harvest', .38, .55], ['plow', .55, .69], ['seed', .69, .81], ['grow', .81, 1]];
+function sceneAt(e) { const i = Math.floor(e / SCENE_MS), f = (e % SCENE_MS) / SCENE_MS, s = i % 4, cyc = Math.floor(i / 4); let ch = CHAPS[0], cf = 0; for (const c of CHAPS) if (f >= c[1] && f < c[2]) { ch = c; cf = (f - c[1]) / (c[2] - c[1]); } return { i, f, s, cyc, ch: ch[0], cf, night: cyc % 3 === 2, future: FUTURE[(i + cyc) % FUTURE.length] }; }
+// how far a sweeping machine has gone along the rows (boustrophedon), 0..1 per dot
+function sweepDone(s, r, k, u) { const R = F.rows[s].length, row = F.rows[s][r], n = row.pts.length, pos = u * R, cur = Math.floor(pos), fr = pos - cur; if (r < cur) return true; if (r > cur) return false; const idx = row.dir > 0 ? k : n - 1 - k; return idx / n < fr; }
+function sweepPos(s, u) { const R = F.rows[s].length, pos = clamp(u, 0, .9999) * R, cur = Math.floor(pos), fr = pos - cur, row = F.rows[s][cur], [a0, a1] = sectorAngles(s), a = row.dir > 0 ? lerp(a0, a1, fr) : lerp(a1, a0, fr), g = geo(); return { x: g.cx + Math.cos(a) * row.rad, y: g.cy + Math.sin(a) * row.rad, ang: a + row.dir * Math.PI / 2 }; }
+
+/* ======================================================= captions */
+function setCap(lab, crop, txt, future) {
+  const key = lab + '|' + txt; if (key === F.lastCap) return; F.lastCap = key;
+  const el = $('#caption'); el.style.opacity = 0;
+  setTimeout(() => { $('#capLab').textContent = lab; $('#capLab').className = 'pill' + (future ? ' future' : ''); $('#capCrop').innerHTML = crop ? `<i style="background:${CROPS[crop].c}"></i>${CROPS[crop].n}` : ''; $('#capTxt').textContent = txt; el.style.opacity = 1; }, 250);
+}
+function chapterCaption(sc) {
+  const k = F.crops[sc.s], c = CROPS[k], night = sc.night ? '夜の畑。' : '';
+  switch (sc.ch) {
+    case 'check': return setCap('見回り', k, `${night}${c.paddy ? 'お米の田んぼ' : c.n + '畑'}。農家さんが、葉の色や土の具合を確かめる。`, false);
+    case 'future': return setCap('未来の農業', k, sc.night ? '自動で走る機械が、夜も静かに働く。人の仕事を、技術が支える。' : sc.future[0], true);
+    case 'harvest': return setCap('収穫', k, c.har, false);
+    case 'plow': return setCap('耕す', k, c.paddy ? 'トラクターで田おこし。土をやわらかく、ふかふかに。' : 'トラクターで畑を耕す。ふかふかの土が、根をのばす。', false);
+    case 'seed': return setCap(c.seedL, k, c.seed, false);
+    case 'grow': return setCap('育てる', k, c.paddy ? '田んぼに水を張り、日に当てて、毎日少しずつ育てる。' : '水を引き、日に当てて、毎日少しずつ育てる。', false);
+  }
+}
+
+/* ======================================================= drawing */
+let flash = 0;
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function dot(g, x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function drawMachine(g, x, y, ang, kind, auto, night) {
+  g.save(); g.translate(x, y); g.rotate(ang);
+  if (night) { const lg = g.createRadialGradient(16, 0, 2, 26, 0, 34); lg.addColorStop(0, 'rgba(255,240,170,.55)'); lg.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = lg; g.beginPath(); g.moveTo(8, 0); g.arc(8, 0, 40, -.45, .45); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(0,0,0,.25)'; rr(g, -11, -7, 24, 16, 4); g.fill();
+  g.fillStyle = '#1b1b2e'; [[-9, -9, 8, 4], [-9, 5, 8, 4], [4, -8, 6, 3], [4, 5, 6, 3]].forEach(a => { rr(g, ...a, 1.5); g.fill(); });
+  g.fillStyle = '#ff7a00'; rr(g, -10, -6, 22, 12, 4); g.fill();
+  g.fillStyle = auto ? '#8fd0ff' : '#2a3a4a'; rr(g, -7, -4.5, 7, 9, 2); g.fill();
+  g.fillStyle = '#ffb066'; rr(g, 3, -3.5, 7, 7, 2); g.fill();
+  if (kind === 'combine' || kind === 'harvester') { g.fillStyle = kind === 'combine' ? '#ffd23a' : '#ff9a3a'; rr(g, 12, -10, 5, 20, 1.5); g.fill(); }
+  if (kind === 'planter' || kind === 'drill') { g.fillStyle = '#2fbf6a'; rr(g, -19, -9, 6, 18, 1.5); g.fill(); }
+  if (auto) { g.strokeStyle = '#3f4bff'; g.lineWidth = 1.2; g.beginPath(); g.arc(0, 0, 15 + Math.sin(performance.now() / 200) * 2, 0, TAU); g.stroke(); }
+  g.restore();
+}
+function drawFarmer(g, x, y, c, bob, check) {
+  dot(g, x, y + 1.5, 5.5, 'rgba(0,0,0,.2)');
+  g.fillStyle = c; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y - bob, 5, 0, TAU); g.fill(); g.stroke(); g.strokeStyle = '#1b1b2e'; g.lineWidth = .8; g.beginPath(); g.arc(x, y - bob, 6.2, 0, TAU); g.stroke();
+  if (check) { const t = performance.now() / 700; g.strokeStyle = `rgba(255,47,143,${.8 - (t % 1) * .8})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 8 + (t % 1) * 14, 0, TAU); g.stroke(); }
+}
+function drawDrone(g, x, y, s) {
+  const t = performance.now() / 60;
+  g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = '#1b1b2e'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-8, -8); g.lineTo(8, 8); g.moveTo(8, -8); g.lineTo(-8, 8); g.stroke();
+  for (const [a, b] of [[-8, -8], [8, -8], [-8, 8], [8, 8]]) { g.strokeStyle = 'rgba(27,27,46,.6)'; g.lineWidth = 1; g.beginPath(); g.ellipse(a, b, 5, 1.4, t + a, 0, TAU); g.stroke(); }
+  dot(g, 0, 0, 3.4, '#ff3fb4'); g.restore();
+}
+function drawPlant(g, x, y, k, gr, t, ph, ripeAll) {
+  const c = CROPS[k];
+  if (gr <= 0) return;
+  if (gr < .12) { dot(g, x, y, 1.8, '#f6ecd0'); return; }
+  const s = .8 + Math.sin(t * 1.7 + ph) * .06, r = (2 + gr * 3.4) * s;
+  dot(g, x, y, r, gr > .85 && (c.paddy || k === 'wheat' || k === 'soy') ? c.ripe : c.leaf);
+  if (gr > .85) {
+    if (k === 'rice' || k === 'wheat' || k === 'soy') { dot(g, x + 1.5, y - 1.5, r * .45, '#fff3b0'); }
+    else { dot(g, x + 2.2, y + 1.8, 2.4, c.ripe); g.strokeStyle = '#1b1b2e'; g.lineWidth = .6; g.beginPath(); g.arc(x + 2.2, y + 1.8, 2.4, 0, TAU); g.stroke(); }
+  }
+}
+function soilColor(k, state) { const c = CROPS[k]; if (c.paddy) return state === 'tilled' ? '#7aa8a0' : state === 'water' ? '#5fb0d8' : '#8fbfb0'; return state === 'tilled' ? '#6a4126' : '#9a6a3e'; }
+
+function drawWorld(g, now) {
+  const t = now / 1000, gg = geo();
+  // camera: overview → close up on the field of the scene → back out
+  let sc = null, zoom = 1, fx = gg.cx, fy = gg.cy;
+  const film = F.state === 'film' || F.state === 'end';
+  if (F.state === 'film') {
+    sc = sceneAt(elapsedMs()); const [a0, a1] = sectorAngles(sc.s), am = (a0 + a1) / 2, mr = gg.r1 + (gg.r2 - gg.r1) * .78;
+    const zin = sm(.0, .06, sc.f) * (1 - sm(.93, 1, sc.f)), opening = sm(0, 6000, now - F.openT), zmax = Math.min(1.85, Math.min(W, H) / ((gg.r2 - gg.r1) * 2.9));
+    zoom = lerp(1, zmax, zin * opening); fx = lerp(gg.cx, gg.cx + Math.cos(am) * mr, zin * opening); fy = lerp(gg.cy, gg.cy + Math.sin(am) * mr + 26, zin * opening);
+    if (sc.i !== F.lastScene || sc.ch !== F.lastChap) { if (sc.i !== F.lastScene && F.lastScene >= 0) Snd.chime(); F.lastScene = sc.i; F.lastChap = sc.ch; }
+    if (now - F.openT > 5000 && g === ctx) chapterCaption(sc);
+  }
+  if (F.state === 'end') { const k = sm(0, 1500, now - F.endT); zoom = lerp(F.endZoom || 1, 1, k); fx = lerp(F.endFx || gg.cx, gg.cx, k); fy = lerp(F.endFy || gg.cy, gg.cy, k); }
+  F.view = { zoom, fx, fy };
+  g.save(); g.translate(W / 2, H / 2); g.scale(zoom, zoom); g.translate(-fx, -fy);
+  g.fillStyle = '#e9e6df'; g.fillRect(-W, -H, W * 3, H * 3);
+  if (F.photo) drawCover(g, F.photo, W, H);
+  if (!F.crops.length || F.state === 'scan') { g.restore(); scanFx(g, now); return; }
+  // reveal: the newspaper becomes a dotted countryside, growing outward from the plate
+  const rev = F.state === 'found' ? sm(0, 2600, now - F.foundT) : 1, maxR = Math.hypot(W, H) * .6, rad = lerp(gg.r2, maxR, rev);
+  g.save(); g.beginPath(); g.arc(gg.cx, gg.cy, rad, 0, TAU); g.clip(); g.globalAlpha = .93; g.drawImage(OD, 0, 0, W, H); g.globalAlpha = 1; g.restore();
+  if (sc && sc.night) { g.fillStyle = 'rgba(16,24,70,.42)'; g.fillRect(-W, -H, W * 3, H * 3); }
+  // fields
+  const appear = F.state === 'found' ? sm(400, 1800, now - F.foundT) : 1;
+  for (let s = 0; s < 4; s++) {
+    const k = F.crops[s], c = CROPS[k], [a0, a1] = sectorAngles(s);
+    g.beginPath(); g.arc(gg.cx, gg.cy, gg.r2, a0, a1); g.arc(gg.cx, gg.cy, gg.r1, a1, a0, true); g.closePath();
+    g.fillStyle = c.paddy ? 'rgba(150,205,200,.92)' : 'rgba(214,190,140,.92)'; g.globalAlpha = appear; g.fill(); g.globalAlpha = 1; g.lineWidth = 2.5; g.strokeStyle = '#1b1b2e'; g.stroke();
+    const focus = sc && sc.s === s, rows = F.rows[s];
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r];
+      for (let i = 0; i < row.pts.length; i++) {
+        const p = row.pts[i];
+        // what this spot looks like right now
+        let soil = 'plain', gr = 1;
+        if (F.state === 'found' || F.state === 'wait') { gr = F.state === 'found' ? sm(.3 + p.j * .5, 1, (now - F.foundT) / 2400) : 1; }
+        if (focus) {
+          const u = sc.cf;
+          if (sc.ch === 'harvest') gr = sweepDone(s, r, i, u) ? 0 : 1;
+          else if (sc.ch === 'plow') { gr = 0; soil = sweepDone(s, r, i, u) ? 'tilled' : 'plain'; }
+          else if (sc.ch === 'seed') { soil = 'tilled'; gr = sweepDone(s, r, i, u) ? .11 : 0; }
+          else if (sc.ch === 'grow') { soil = c.paddy ? 'water' : 'tilled'; gr = clamp(.12 + sm(.08 + p.j * .1, .95, u) * .9, 0, 1); }
+        }
+        if (F.state === 'end') { const hv = F.endHarvest(s, r, i, now); if (hv) gr = 0; }
+        dot(g, p.x, p.y, 3.2 * appear, soilColor(k, soil));
+        if (gr > 0) drawPlant(g, p.x, p.y, k, gr, t, p.ph);
+      }
+    }
+    // the field's name, Lavater-style: a dot and a word
+    const am = (a0 + a1) / 2, lr = gg.r2 + 14;
+    g.font = '400 10.5px "Mochiy Pop One",sans-serif'; const lab = c.n + (c.paddy ? 'の田んぼ' : '畑'), tw = g.measureText(lab).width + 24;
+    const lx = clamp(gg.cx + Math.cos(am) * lr, tw / 2 + 6, W - tw / 2 - 6), ly = gg.cy + Math.sin(am) * lr;
+    g.globalAlpha = appear; g.fillStyle = 'rgba(255,253,240,.95)'; rr(g, lx - tw / 2, ly - 9, tw, 18, 9); g.fill(); g.strokeStyle = '#1b1b2e'; g.lineWidth = 1.2; g.stroke();
+    dot(g, lx - tw / 2 + 9, ly, 4, c.c); g.fillStyle = '#1b1b2e'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, lx - tw / 2 + 16, ly + .5); g.globalAlpha = 1;
+  }
+  if (sc && sc.night) { g.fillStyle = 'rgba(16,24,70,.28)'; g.beginPath(); g.arc(gg.cx, gg.cy, gg.r2 + 2, 0, TAU); g.fill(); }
+  // plate rim
+  g.setLineDash([5, 6]); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(gg.cx, gg.cy, gg.r1 - 5, 0, TAU); g.stroke(); g.setLineDash([]);
+
+  // farmers: they gather and bow at いただきます, then go to work
+  const sinceOpen = F.state === 'film' ? now - F.openT : 0;
+  F.farmers.forEach((fm, i) => {
+    let x, y, check = false, bob = 0;
+    const ringX = gg.cx + Math.cos(fm.a) * (gg.r1 - 2), ringY = gg.cy + Math.sin(fm.a) * (gg.r1 - 2);
+    if (F.state === 'wait' || F.state === 'found' || (F.state === 'film' && sinceOpen < 3500) || F.state === 'end') {
+      x = ringX; y = ringY;
+      const bowAt = F.state === 'film' ? sinceOpen : F.state === 'end' ? now - F.endT - 3500 : -1; if (bowAt > 300 && bowAt < 1800) bob = -Math.sin((bowAt - 300) / 1500 * Math.PI) * 4;
+      if (F.state === 'wait') bob = Math.sin(t * 3 + fm.ph) * 1.2;
+    } else if (sc) {
+      // two farmers work in the focused field, the rest walk the other fields
+      const inFocus = i < 2, s = inFocus ? sc.s : (sc.s + 1 + i % 3) % 4, rows = F.rows[s];
+      let u = ((t * .02 + fm.ph) % 1);
+      if (inFocus && sc.ch === 'check') { u = clamp(sc.cf * .9 + i * .08, 0, .99); check = (sc.cf * 6 + i) % 1 > .55; }
+      if (inFocus && c_hand(sc) && sc.ch === 'harvest') u = clamp(sc.cf - i * .05, 0, .99);
+      const p = sweepPos(s, u); x = p.x + (i - 2) * .5; y = p.y; bob = Math.abs(Math.sin(t * 6 + fm.ph)) * 1.2;
+      const fromX = ringX, fromY = ringY, k = sm(3500, 6500, sinceOpen); x = lerp(fromX, x, k); y = lerp(fromY, y, k);
+    }
+    drawFarmer(g, x, y, fm.c, bob, check);
+  });
+
+  // machines + chapter effects in the close-up field
+  if (sc && sinceOpen > 4000) {
+    const k = F.crops[sc.s], c = CROPS[k], auto = sc.ch === 'future' && sc.future[1] === 'auto' || sc.night || sc.cyc % 2 === 1;
+    if (sc.ch === 'plow') { const p = sweepPos(sc.s, sc.cf); drawMachine(g, p.x, p.y, p.ang, 'tractor', auto, sc.night); }
+    if (sc.ch === 'seed') { const p = sweepPos(sc.s, sc.cf); drawMachine(g, p.x, p.y, p.ang, c.sm, auto, sc.night); }
+    if (sc.ch === 'harvest' && c.hm !== 'hand') { const p = sweepPos(sc.s, sc.cf); drawMachine(g, p.x, p.y, p.ang, c.hm, auto, sc.night); }
+    if (sc.ch === 'harvest') {   // what's picked flies to the plate
+      if (Math.random() < .5) { const p = sweepPos(sc.s, sc.cf); F.fly.push({ x0: p.x, y0: p.y, t0: now, c: c.c }); if (Math.random() < .3) Snd.pop(); }
+      if (c.hm === 'hand') { const p = sweepPos(sc.s, clamp(sc.cf - .12, 0, .99)); drawMachine(g, p.x, p.y, p.ang, 'cart', false, sc.night); }
+    }
+    if (sc.ch === 'grow') {   // water down the pipe, then a little sun
+      if (F.pipe && Math.random() < .7) F.drops.push({ t0: now, kind: 'pipe', s: sc.s });
+      const [a0, a1] = sectorAngles(sc.s), am = (a0 + a1) / 2, mr = (gg.r1 + gg.r2) / 2, sx = gg.cx + Math.cos(am) * mr, sy = gg.cy + Math.sin(am) * mr;
+      const sun = g.createRadialGradient(sx, sy, 4, sx, sy, (gg.r2 - gg.r1) * 1.4); sun.addColorStop(0, `rgba(255,236,120,${.25 + Math.sin(t * 2) * .05})`); sun.addColorStop(1, 'rgba(255,236,120,0)'); g.fillStyle = sun; g.beginPath(); g.arc(sx, sy, (gg.r2 - gg.r1) * 1.4, 0, TAU); g.fill();
+    }
+    if (sc.ch === 'future') drawFuture(g, sc, now, auto);
+  }
+  // flying produce and water drops
+  F.fly = F.fly.filter(f => now - f.t0 < 1100); for (const f of F.fly) { const e = ease((now - f.t0) / 1100), x = lerp(f.x0, gg.cx + (Math.sin(f.t0) * gg.gr * .3), e), y = lerp(f.y0, gg.cy + (Math.cos(f.t0) * gg.gr * .3), e) - Math.sin(e * Math.PI) * 40; dot(g, x, y, 4 * (1 - e * .3), f.c); g.strokeStyle = '#1b1b2e'; g.lineWidth = .8; g.beginPath(); g.arc(x, y, 4 * (1 - e * .3), 0, TAU); g.stroke(); }
+  F.drops = (F.drops || []).filter(d => now - d.t0 < 1400); for (const d of F.drops) { const e = (now - d.t0) / 1400; const [a0, a1] = sectorAngles(d.s); const ta = lerp(a0, a1, (d.t0 % 997) / 997), tr = lerp(gg.r1, gg.r2, (d.t0 % 613) / 613);
+    const x = e < .6 ? lerp(F.pipe.x0, F.pipe.x1, e / .6) : lerp(F.pipe.x1, gg.cx + Math.cos(ta) * tr, (e - .6) / .4), y = e < .6 ? lerp(F.pipe.y0, F.pipe.y1, e / .6) : lerp(F.pipe.y1, gg.cy + Math.sin(ta) * tr, (e - .6) / .4); dot(g, x, y, 2.6, '#3fa8ff'); }
+  if (F.state === 'end') endFx(g, now);
+  g.restore();
+}
+function c_hand(sc) { return CROPS[F.crops[sc.s]].hm === 'hand'; }
+function drawFuture(g, sc, now, auto) {
+  const gg = geo(), [a0, a1] = sectorAngles(sc.s), t = now / 1000, kind = sc.night ? 'auto' : sc.future[1], u = sc.cf;
+  g.save(); g.beginPath(); g.arc(gg.cx, gg.cy, gg.r2 + 2, a0, a1); g.arc(gg.cx, gg.cy, gg.r1 - 2, a1, a0, true); g.closePath(); g.clip();
+  // a scan: fine grid + a pink-violet heat glow (the poster's grid sphere)
+  const am = (a0 + a1) / 2, mr = (gg.r1 + gg.r2) / 2, hx = gg.cx + Math.cos(am + Math.sin(t * .7) * .3) * mr, hy = gg.cy + Math.sin(am + Math.sin(t * .7) * .3) * mr;
+  const heat = g.createRadialGradient(hx, hy, 2, hx, hy, (gg.r2 - gg.r1) * 1.3); heat.addColorStop(0, 'rgba(255,255,255,.55)'); heat.addColorStop(.25, 'rgba(255,120,220,.45)'); heat.addColorStop(.6, 'rgba(160,60,255,.32)'); heat.addColorStop(1, 'rgba(60,60,230,.08)');
+  g.globalAlpha = sm(0, .15, u) * (1 - sm(.9, 1, u)); g.fillStyle = heat; g.fillRect(gg.cx - gg.r2, gg.cy - gg.r2, gg.r2 * 2, gg.r2 * 2);
+  g.strokeStyle = 'rgba(40,40,200,.45)'; g.lineWidth = .7; for (let x = gg.cx - gg.r2; x < gg.cx + gg.r2; x += 6) { g.beginPath(); g.moveTo(x, gg.cy - gg.r2); g.lineTo(x, gg.cy + gg.r2); g.stroke(); } for (let y = gg.cy - gg.r2; y < gg.cy + gg.r2; y += 6) { g.beginPath(); g.moveTo(gg.cx - gg.r2, y); g.lineTo(gg.cx + gg.r2, y); g.stroke(); }
+  g.globalAlpha = 1; g.restore();
+  // sensors pulse in concentric rings
+  for (let i = 0; i < 3; i++) { const a = lerp(a0, a1, .2 + i * .3), r = lerp(gg.r1, gg.r2, .3 + (i % 2) * .4), x = gg.cx + Math.cos(a) * r, y = gg.cy + Math.sin(a) * r;
+    for (let k = 0; k < 3; k++) { const ph = (t * .8 + k / 3 + i * .2) % 1; g.strokeStyle = `rgba(63,75,255,${.9 - ph * .9})`; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, 3 + ph * 16, 0, TAU); g.stroke(); }
+    dot(g, x, y, 3, '#3f4bff'); dot(g, x, y, 1.3, '#fff'); }
+  // a drone sweeps over
+  if (kind === 'drone' || kind === 'ai' || kind === 'sensor') { const p = sweepPos(sc.s, (u * 1.4) % 1); drawDrone(g, p.x + 6, p.y - 18, 1); g.fillStyle = 'rgba(255,63,180,.12)'; g.beginPath(); g.moveTo(p.x + 6, p.y - 14); g.lineTo(p.x - 10, p.y + 8); g.lineTo(p.x + 22, p.y + 8); g.closePath(); g.fill(); }
+  if (kind === 'auto') { const p = sweepPos(sc.s, u); drawMachine(g, p.x, p.y, p.ang, 'tractor', true, sc.night); }
+  // data tags (illustrative values)
+  rs = 1000 + sc.i; const tags = [`水分 ${55 + Math.floor(rnd() * 15)}%`, `地温 ${18 + Math.floor(rnd() * 6)}℃`, kind === 'ai' ? `収穫まで あと${6 + Math.floor(rnd() * 10)}日` : '生育 ◎ じゅんちょう', kind === 'auto' ? '自動運転中' : kind === 'drone' ? '葉の色 チェック' : 'AI よそく中'];
+  tags.forEach((tx, i) => { const show = sm(.1 + i * .12, .2 + i * .12, u) * (1 - sm(.92, 1, u)); if (show <= 0) return; const a = lerp(a0, a1, .15 + i * .23), r = gg.r2 + 4 - (i % 2) * (gg.r2 - gg.r1) * .9, x = gg.cx + Math.cos(a) * r, y = gg.cy + Math.sin(a) * r;
+    g.globalAlpha = show; g.font = '400 9.5px "Mochiy Pop One",sans-serif'; const tw = g.measureText(tx).width + 14; g.fillStyle = '#1b1b2e'; rr(g, x - tw / 2, y - 9, tw, 17, 8.5); g.fill(); g.fillStyle = i % 2 ? '#7df0a0' : '#ff9adf'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tx, x, y); g.globalAlpha = 1; });
+}
+function scanFx(g, now) {
+  if (F.state !== 'scan') return; const gg = geo(), t = (now - F.scanT) / 1000;
+  for (let k = 0; k < 4; k++) { const ph = (t * .7 + k / 4) % 1; g.strokeStyle = `rgba(255,63,180,${1 - ph})`; g.lineWidth = 3; g.beginPath(); g.arc(gg.cx, gg.cy, gg.gr * (.6 + ph * 1.8), 0, TAU); g.stroke(); }
+  const y = gg.cy - gg.gr * 1.6 + ((t * .6) % 1) * gg.gr * 3.2; g.fillStyle = 'rgba(63,75,255,.35)'; g.fillRect(0, y - 2, W, 4);
+  g.strokeStyle = 'rgba(63,75,255,.25)'; g.lineWidth = .7; for (let x = 0; x < W; x += 9) { g.beginPath(); g.moveTo(x, y - 40); g.lineTo(x, y); g.stroke(); }
+}
+
+/* ======================================================= 5. ごちそうさま */
+function gochisousama() {
+  if (F.state !== 'film') return; Ear.stop(); try { wake && wake.release(); } catch (e) {} wake = null; Snd.ambient(false);
+  const v = F.view || { zoom: 1, fx: W / 2, fy: H / 2 }; F.endZoom = v.zoom; F.endFx = v.fx; F.endFy = v.fy;
+  F.state = 'end'; F.endT = performance.now(); localStorage.removeItem(SAVE_KEY);
+  setCap('ごちそうさま', null, 'ごちそうさま。畑のみんなが、収穫をとどけてくれた。', false);
+  // every field gets harvested at once, from the outside in
+  F.endHarvest = (s, r, i, now) => { const row = F.rows[s][r], u = (now - F.endT - 1200) / 2400, R = F.rows[s].length; return (R - 1 - r + i / row.pts.length) / R < u; };
+  setTimeout(() => { show('s-end'); $('#review').innerHTML = F.crops.map((k, i) => { const c = CROPS[k]; return `<div><b><i style="background:${c.c}"></i>${c.n}</b><span>耕す・${c.seedL}・見回り・${c.hm === 'hand' ? '手で収穫' : '収穫'}。${['センサーが水を見守り', 'ドローンが空から見て', 'AIが収穫日を予測し', '自動のトラクターが支えて'][i]}、食卓へ。</span></div>`; }).join('');
+    $('#endMsg').classList.add('on'); Snd.chime(); }, 5600);
+  setTimeout(() => { $('#review').style.display = 'none'; $('#endM1').style.display = 'none'; $('#endM2').style.display = ''; Snd.chime(); }, 12500);
+  setTimeout(() => { $('#brand').classList.add('on'); }, 15000);
+  setTimeout(() => { $('#endBtns').classList.add('on'); }, 17500);
+}
+function endFx(g, now) {
+  const gg = geo(), e = now - F.endT;
+  if (e > 1200 && e < 3800 && Math.random() < .9) { const s = Math.floor(Math.random() * 4), [a0, a1] = sectorAngles(s), a = lerp(a0, a1, Math.random()), r = lerp(gg.r1, gg.r2, Math.random()); F.fly.push({ x0: gg.cx + Math.cos(a) * r, y0: gg.cy + Math.sin(a) * r, t0: now, c: CROPS[F.crops[s]].c }); if (Math.random() < .2) Snd.pop(); }
+  const glow = sm(3000, 4200, e) * (1 - sm(5200, 6000, e)); if (glow > 0) { const gl = g.createRadialGradient(gg.cx, gg.cy, gg.gr * .5, gg.cx, gg.cy, gg.r2 * 1.3); gl.addColorStop(0, `rgba(255,255,230,${.75 * glow})`); gl.addColorStop(1, 'rgba(255,255,230,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+}
+$('#bGochi').onclick = gochisousama;
+$('#bAgain').onclick = () => location.href = location.pathname + (Q.has('demo') ? '?demo' : '');
+$('#bSound').onclick = () => { Snd.on = !Snd.on; $('#bSound').textContent = Snd.on ? '音 ON' : '音 OFF'; Snd.ambient(Snd.on && F.state === 'film'); };
+$('#bFast').onclick = () => { F.speed = F.speed > 1 ? 1 : 8; $('#bFast').textContent = F.speed > 1 ? 'ふつうにもどす' : 'はやおくり'; };
+$('#bSave').onclick = async () => {
+  const c = document.createElement('canvas'), k = 2; c.width = W * k; c.height = H * k; const g = c.getContext('2d'); g.scale(k, k);
+  const keep = F.state; F.state = 'wait'; drawWorld(g, performance.now()); F.state = keep;
+  g.fillStyle = 'rgba(255,253,240,.95)'; g.fillRect(0, H - 150, W, 150); g.fillStyle = '#1b1b2e'; g.textAlign = 'center';
+  g.font = '400 17px "Mochiy Pop One"'; g.fillText('いただきます。その向こうに、農業がある。', W / 2, H - 112, W - 24);
+  g.font = '900 13px "Zen Maru Gothic"'; g.fillText(`${F.dish}：` + F.crops.map(k => CROPS[k].n).join('・'), W / 2, H - 84, W - 24);
+  g.font = '400 15px "Mochiy Pop One"'; g.fillText('For Earth, For Life', W / 2, H - 52); g.font = '700 15px "Zen Kaku Gothic New"'; g.fillStyle = '#ff7a00'; g.fillText('K U B O T A', W / 2, H - 28);
+  const url = c.toDataURL('image/jpeg', .9);
+  try { const blob = await (await fetch(url)).blob(), file = new File([blob], 'itadakimasu.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } } catch (e) {}
+  const a = document.createElement('a'); a.href = url; a.download = 'itadakimasu.jpg'; a.click();
+};
+
+/* ======================================================= keep going across a phone lock / reload */
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ startAt: F.startAt, offset: F.offset, dish: F.dish, photo: F.photo.src.slice(0, 1600000), at: Date.now() })); } catch (e) {} }
+setInterval(() => { if (F.state === 'film') persist(); }, 6000);
+async function resume() {
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (!s || Date.now() - s.startAt > 90 * 60000) return false;
+    F.photo = await loadImg(s.photo); F.dish = s.dish; F.crops = DISHES[s.dish].slice(); F.startAt = s.startAt; F.offset = s.offset || 0; buildRows(); buildOuter(); F.state = 'resume'; await itadakimasu(); F.openT = performance.now() - 7000; return true; } catch (e) { return false; }
+}
+
+/* ======================================================= loop */
+let last = performance.now();
+function frame(now) {
+  const dt = now - last; last = now;
+  if (F.state === 'film' && F.speed > 1) F.offset += dt * (F.speed - 1);
+  if (F.state === 'film') { const m = Math.floor(elapsedMs() / 60000); $('#clock').textContent = m < MEAL_MIN ? `いただきます から ${m}分` : `いただきます から ${m}分・そろそろ ごちそうさま？`; }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (document.body.classList.contains('cam') || F.state === 'intro') ctx.clearRect(0, 0, W, H);
+  else drawWorld(ctx, now);
+  if (flash > 0) { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, W, H); flash = Math.max(0, flash - .06); }
+  requestAnimationFrame(frame);
+}
+resize(); requestAnimationFrame(frame);
+window.__it = F; window.__sceneAt = sceneAt;
+resume();
+</script>
+</body>
+</html>
