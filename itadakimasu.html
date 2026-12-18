@@ -210,7 +210,7 @@ const $ = s => document.querySelector(s);
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const Q = new URLSearchParams(location.search);
-const SAVE_KEY = 'itadakimasu-v1', SCENE_MS = 48000, MEAL_MIN = 20;
+const SAVE_KEY = 'itadakimasu-v1', SCENE_MS = 48000, COSMIC_MS = 20000, MEAL_MIN = 20;
 
 /* ======================================================= crops and dishes */
 const CROPS = {
@@ -346,7 +346,7 @@ function pickDish(d) {
   F.dish = d; F.crops = DISHES[d].slice(); $('#dishes').style.display = 'none';
   $('#scanT').textContent = `${d}を見つけました`; $('#scanS').textContent = 'この一皿には、こんな食材が使われています';
   $('#found').innerHTML = F.crops.map((k, i) => `<span style="animation-delay:${i * .15}s"><i style="background:${CROPS[k].c}"></i>${CROPS[k].n}</span>`).join('');
-  Snd.chime(); buildRows(); buildOuter(); F.state = 'found'; F.foundT = performance.now();
+  Snd.chime(); buildRows(); buildOuter(); loadPlanets(); F.state = 'found'; F.foundT = performance.now();
   setTimeout(() => { $('#bReady').style.display = ''; }, 900);
 }
 $('#bReady').onclick = toWait;
@@ -414,7 +414,8 @@ function buildOuter() {   // the newspaper around the farm turns into a field of
 function elapsedMs() { return (Date.now() - F.startAt) + F.offset; }
 // one scene = one field, close up: check → future → harvest → plow → sow → grow (it ends ripe again, ready for next time)
 const CHAPS = [['check', 0, .17], ['future', .17, .38], ['harvest', .38, .55], ['plow', .55, .69], ['seed', .69, .81], ['grow', .81, 1]];
-function sceneAt(e) { const i = Math.floor(e / SCENE_MS), f = (e % SCENE_MS) / SCENE_MS, s = i % 4, cyc = Math.floor(i / 4); let ch = CHAPS[0], cf = 0; for (const c of CHAPS) if (f >= c[1] && f < c[2]) { ch = c; cf = (f - c[1]) / (c[2] - c[1]); } return { i, f, s, cyc, ch: ch[0], cf, night: cyc % 3 === 2, future: FUTURE[(i + cyc) % FUTURE.length] }; }
+function sceneAt(e) { const CY = 4 * SCENE_MS + COSMIC_MS, cy0 = Math.floor(e / CY), rr0 = e % CY; if (rr0 >= 4 * SCENE_MS) return { type: 'cosmic', u: (rr0 - 4 * SCENE_MS) / COSMIC_MS, cyc: cy0, i: -1 - cy0, s: 0, ch: 'cosmic', cf: 0, f: .5, night: false, future: FUTURE[0] };
+  const i = cy0 * 4 + Math.floor(rr0 / SCENE_MS), f = (rr0 % SCENE_MS) / SCENE_MS, s = i % 4, cyc = cy0; let ch = CHAPS[0], cf = 0; for (const c of CHAPS) if (f >= c[1] && f < c[2]) { ch = c; cf = (f - c[1]) / (c[2] - c[1]); } return { i, f, s, cyc, ch: ch[0], cf, night: cyc % 3 === 2, future: FUTURE[(i + cyc) % FUTURE.length] }; }
 // how far a sweeping machine has gone along the rows (boustrophedon), 0..1 per dot
 function sweepDone(s, r, k, u) { const R = F.rows[s].length, row = F.rows[s][r], n = row.pts.length, pos = u * R, cur = Math.floor(pos), fr = pos - cur; if (r < cur) return true; if (r > cur) return false; const idx = row.dir > 0 ? k : n - 1 - k; return idx / n < fr; }
 function sweepPos(s, u) { const R = F.rows[s].length, pos = clamp(u, 0, .9999) * R, cur = Math.floor(pos), fr = pos - cur, row = F.rows[s][cur], [a0, a1] = sectorAngles(s), a = row.dir > 0 ? lerp(a0, a1, fr) : lerp(a1, a0, fr), g = geo(); return { x: g.cx + Math.cos(a) * row.rad, y: g.cy + Math.sin(a) * row.rad, ang: a + row.dir * Math.PI / 2 }; }
@@ -433,6 +434,7 @@ function chapterCaption(sc) {
     case 'harvest': return setCap('収穫', k, c.har, false);
     case 'plow': return setCap('耕す', k, c.paddy ? 'トラクターで田おこし。土をやわらかく、ふかふかに。' : 'トラクターで畑を耕す。ふかふかの土が、根をのばす。', false);
     case 'seed': return setCap(c.seedL, k, c.seed, false);
+    case 'cosmic': return setCap('遠い未来', null, sc.u < .55 ? 'いつか、畑は宇宙にも広がるかもしれない。' : 'それでも、いただきますは、この食卓から。', true);
     case 'grow': return setCap('育てる', k, c.paddy ? '田んぼに水を張り、日に当てて、毎日少しずつ育てる。' : '水を引き、日に当てて、毎日少しずつ育てる。', false);
   }
 }
@@ -487,19 +489,22 @@ function drawWorld(g, now) {
     sc = sceneAt(elapsedMs()); const [a0, a1] = sectorAngles(sc.s), am = (a0 + a1) / 2, mr = gg.r1 + (gg.r2 - gg.r1) * .78;
     const zin = sm(.0, .06, sc.f) * (1 - sm(.93, 1, sc.f)), opening = sm(0, 6000, now - F.openT), zmax = Math.min(1.85, Math.min(W, H) / ((gg.r2 - gg.r1) * 2.9));
     zoom = lerp(1, zmax, zin * opening); fx = lerp(gg.cx, gg.cx + Math.cos(am) * mr, zin * opening); fy = lerp(gg.cy, gg.cy + Math.sin(am) * mr + 26, zin * opening);
+    if (sc.type === 'cosmic') { F.cosmos = sm(0, .22, sc.u) * (1 - sm(.8, .97, sc.u)); zoom = lerp(1, .26, ease(F.cosmos)); fx = gg.cx; fy = gg.cy; } else F.cosmos = 0;
     if (sc.i !== F.lastScene || sc.ch !== F.lastChap) { if (sc.i !== F.lastScene && F.lastScene >= 0) Snd.chime(); F.lastScene = sc.i; F.lastChap = sc.ch; }
     if (now - F.openT > 5000 && g === ctx) chapterCaption(sc);
   }
-  if (F.state === 'end') { const k = sm(0, 1500, now - F.endT); zoom = lerp(F.endZoom || 1, 1, k); fx = lerp(F.endFx || gg.cx, gg.cx, k); fy = lerp(F.endFy || gg.cy, gg.cy, k); }
+  if (F.state === 'end') { const k = sm(0, 1500, now - F.endT); zoom = lerp(F.endZoom || 1, 1, k); fx = lerp(F.endFx || gg.cx, gg.cx, k); fy = lerp(F.endFy || gg.cy, gg.cy, k); F.cosmos = sm(4400, 7600, now - F.endT); if (F.cosmos > 0) { zoom = lerp(1, .26, ease(F.cosmos)); fx = gg.cx; fy = gg.cy; } }
+  if (F.state !== 'film' && F.state !== 'end') F.cosmos = 0;
+  const cos = F.cosmos || 0; if (cos > 0) drawSpace(g, now, cos);
   F.view = { zoom, fx, fy };
   g.save(); g.translate(W / 2, H / 2); g.scale(zoom, zoom); g.translate(-fx, -fy);
-  g.fillStyle = '#e9e6df'; g.fillRect(-W, -H, W * 3, H * 3);
+  g.fillStyle = '#e9e6df'; if (cos > 0) g.fillRect(0, 0, W, H); else g.fillRect(-W, -H, W * 3, H * 3);
   if (F.photo) drawCover(g, F.photo, W, H);
   if (!F.crops.length || F.state === 'scan') { g.restore(); scanFx(g, now); return; }
   // reveal: the newspaper becomes a dotted countryside, growing outward from the plate
   const rev = F.state === 'found' ? sm(0, 2600, now - F.foundT) : 1, maxR = Math.hypot(W, H) * .6, rad = lerp(gg.r2, maxR, rev);
   g.save(); g.beginPath(); g.arc(gg.cx, gg.cy, rad, 0, TAU); g.clip(); g.globalAlpha = .93; g.drawImage(OD, 0, 0, W, H); g.globalAlpha = 1; g.restore();
-  if (sc && sc.night) { g.fillStyle = 'rgba(16,24,70,.42)'; g.fillRect(-W, -H, W * 3, H * 3); }
+  if (sc && sc.night) { g.fillStyle = 'rgba(16,24,70,.42)'; g.fillRect(0, 0, W, H); }
   // fields
   const appear = F.state === 'found' ? sm(400, 1800, now - F.foundT) : 1;
   for (let s = 0; s < 4; s++) {
@@ -581,6 +586,8 @@ function drawWorld(g, now) {
     const x = e < .6 ? lerp(F.pipe.x0, F.pipe.x1, e / .6) : lerp(F.pipe.x1, gg.cx + Math.cos(ta) * tr, (e - .6) / .4), y = e < .6 ? lerp(F.pipe.y0, F.pipe.y1, e / .6) : lerp(F.pipe.y1, gg.cy + Math.sin(ta) * tr, (e - .6) / .4); dot(g, x, y, 2.6, '#3fa8ff'); }
   if (F.state === 'end') endFx(g, now);
   g.restore();
+  if (cos > 0) { const tf = sm(.5, .95, cos); if (tf > 0) { g.save(); g.globalAlpha = tf; drawSpace(g, now, cos); g.restore(); } }
+  if (cos > 0) drawCosmos(g, now, cos);
 }
 function c_hand(sc) { return CROPS[F.crops[sc.s]].hm === 'hand'; }
 function drawFuture(g, sc, now, auto) {
@@ -611,6 +618,135 @@ function scanFx(g, now) {
   g.strokeStyle = 'rgba(63,75,255,.25)'; g.lineWidth = .7; for (let x = 0; x < W; x += 9) { g.beginPath(); g.moveTo(x, y - 40); g.lineTo(x, y); g.stroke(); }
 }
 
+
+/* ======================================================= the peep-hole: each field, close up, as a little Blender planet turning in a lens */
+const PLANET = { rice: 'rice', wheat: 'rice', carrot: 'carrot', potato: 'vegetable', onion: 'vegetable', cabbage: 'vegetable', tomato: 'fruit', soy: 'vegetable', corn: 'corn', berry: 'strawberry' };
+const SPN = {}, SPIN_N = 48, SPIN_COLS = 8, SPIN_S = 320, SPIN_FPS = 4, SPH = { cx: 160 / 320, cy: 166 / 320, r: 101 / 320 };   // where the sphere sits inside each frame
+function loadPlanets() { new Set(F.crops.map(k => PLANET[k])).forEach(key => { if (SPN[key]) return; SPN[key] = 'loading'; const im = new Image(); im.onload = () => { SPN[key] = im; }; im.onerror = () => { SPN[key] = null; }; im.src = `assets/${key}_spin.webp`; }); }
+const L = { trail: [], sprouts: [], fx: [], chapKey: '' };
+function lensK(sc, now) { if (!sc || F.state !== 'film') return 0; return sm(.05, .1, sc.f) * (1 - sm(.88, .93, sc.f)) * sm(5500, 7000, now - F.openT); }
+function drawLens(g, sc, now) {
+  const k = lensK(sc, now); if (k <= 0) return; const key = PLANET[F.crops[sc.s]], img = SPN[key]; if (!img || img === 'loading') return;
+  const crop = F.crops[sc.s], c = CROPS[crop], t = now / 1000, night = sc.night;
+  const Rl = Math.min(W * .47, H * .34), lx = W / 2, ly = Math.min(H * .45, H / 2 - 10), e = ease(k);
+  // the lens grows out of the field the camera was looking at
+  const v = F.view || { zoom: 1, fx: W / 2, fy: H / 2 }, gg = geo(), [a0, a1] = sectorAngles(sc.s), am = (a0 + a1) / 2, mr = (gg.r1 + gg.r2) / 2;
+  const ox = W / 2 + (gg.cx + Math.cos(am) * mr - v.fx) * v.zoom, oy = H / 2 + (gg.cy + Math.sin(am) * mr - v.fy) * v.zoom;
+  const cx = lerp(ox, lx, e), cy = lerp(oy, ly, e), R = Rl * e;
+  g.save();
+  g.fillStyle = `rgba(27,27,46,${.35 * e})`; g.fillRect(0, 0, W, H);
+  g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.save(); g.clip();
+  // inside the lens: the poster's yellow-lime field with a fine grid
+  const bg = g.createRadialGradient(cx, cy - R * .2, R * .1, cx, cy, R); if (night) { bg.addColorStop(0, '#3a3f8a'); bg.addColorStop(1, '#141a4a'); } else { bg.addColorStop(0, '#fffbe0'); bg.addColorStop(.6, '#eef7a0'); bg.addColorStop(1, '#c9e86a'); }
+  g.fillStyle = bg; g.fillRect(cx - R, cy - R, R * 2, R * 2);
+  g.strokeStyle = night ? 'rgba(160,170,255,.18)' : 'rgba(60,80,200,.16)'; g.lineWidth = .7; for (let x = cx - R; x < cx + R; x += 8) { g.beginPath(); g.moveTo(x, cy - R); g.lineTo(x, cy + R); g.stroke(); } for (let y = cy - R; y < cy + R; y += 8) { g.beginPath(); g.moveTo(cx - R, y); g.lineTo(cx + R, y); g.stroke(); }
+  if (night) { for (let i = 0; i < 40; i++) { const a = i * 2.39996, r = R * (.25 + (i * 37 % 70) / 100); dot(g, cx + Math.cos(a) * r, cy + Math.sin(a) * r, .8 + (i % 3) * .5, `rgba(255,255,255,${.4 + (Math.sin(t * 2 + i) + 1) * .25})`); } }
+  else { [['#ff3fb4', .78, .3], ['#3f4bff', .84, 2.1], ['#ffd23a', .8, 4], ['#2fbf6a', .86, 5.2]].forEach(([col, rr2, a]) => dot(g, cx + Math.cos(a + t * .15) * R * rr2, cy + Math.sin(a + t * .15) * R * rr2, 5, col)); }
+  // the planet, turning
+  const D = R * 2 * 1.12, px = cx - D / 2, py = cy - D / 2 - R * .04, f = (t * SPIN_FPS) % SPIN_N, i0 = Math.floor(f), i1 = (i0 + 1) % SPIN_N, w = f - i0;
+  const P = { cx: px + SPH.cx * D, cy: py + SPH.cy * D, R: SPH.r * D, rot: f / SPIN_N * TAU };
+  const sh = g.createRadialGradient(P.cx, P.cy + P.R * 1.05, 2, P.cx, P.cy + P.R * 1.05, P.R * 1.1); sh.addColorStop(0, 'rgba(0,0,0,.25)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.beginPath(); g.ellipse(P.cx, P.cy + P.R * 1.05, P.R * 1.05, P.R * .22, 0, 0, TAU); g.fill();
+  const fr = (i, al) => { g.globalAlpha = al; g.drawImage(img, (i % SPIN_COLS) * SPIN_S, Math.floor(i / SPIN_COLS) * SPIN_S, SPIN_S, SPIN_S, px, py, D, D); };
+  fr(i0, 1); fr(i1, w); g.globalAlpha = 1;
+  if (night) { g.fillStyle = 'rgba(20,26,90,.38)'; g.beginPath(); g.arc(P.cx, P.cy, P.R * 1.02, 0, TAU); g.fill(); }
+  lensWork(g, sc, now, P, c, crop);
+  g.restore();
+  // the lens rim, and its label
+  g.lineWidth = 3.5; g.strokeStyle = '#1b1b2e'; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke(); g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, R + 7, 0, TAU); g.stroke();
+  if (e > .6) { g.globalAlpha = sm(.6, 1, e); g.font = '400 12px "Mochiy Pop One",sans-serif'; const lab = `${c.paddy ? 'お米の田んぼ' : c.n + '畑'}を のぞく`, tw = g.measureText(lab).width + 30, yy = cy - R - 2;
+    g.fillStyle = '#fffdf0'; rr(g, cx - tw / 2, yy - 12, tw, 24, 12); g.fill(); g.strokeStyle = '#1b1b2e'; g.lineWidth = 1.5; g.stroke(); dot(g, cx - tw / 2 + 12, yy, 5, c.c); g.fillStyle = '#1b1b2e'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, cx - tw / 2 + 21, yy + .5); g.globalAlpha = 1; }
+  g.restore();
+}
+function onSphere(P, lat, lon, lift) { const r = P.R * (lift || 1.0), cl = Math.cos(lat), a = lon + P.rot; return { x: P.cx + cl * Math.sin(a) * r, y: P.cy - Math.sin(lat) * r, z: cl * Math.cos(a) }; }
+function lensWork(g, sc, now, P, c, crop) {
+  const t = now / 1000, u = sc.cf, ck = sc.i + sc.ch; if (ck !== L.chapKey) { L.chapKey = ck; L.trail = []; L.sprouts = []; L.fx = []; }
+  rs = 500 + sc.i * 7;
+  const front = (p, fn) => { if (p.z > .08) { g.save(); g.globalAlpha = clamp((p.z - .08) * 4, 0, 1); fn(.55 + .45 * p.z); g.restore(); } };
+  const machineAt = (lat, base, j) => { const lonAt = tt => -P.rot - (tt * SPIN_FPS / SPIN_N * TAU) * 0 + base + Math.sin(tt * .45 + j * 2) * .75, lon = lonAt(t), p = onSphere(P, lat, lon), q = onSphere(P, lat + Math.cos(t * .45 + j * 2) * .0, lonAt(t + .08) + (TAU * SPIN_FPS / SPIN_N) * .08 * 0); const pn = onSphere({ ...P, rot: P.rot + TAU * SPIN_FPS / SPIN_N * .08 }, lat, lonAt(t + .08)); return { p, ang: Math.atan2(pn.y - p.y, pn.x - p.x), lat, lon }; };
+  // trails left on the ground (plowed earth, seeds)
+  for (const d of L.trail) { const p = onSphere(P, d.lat, d.lon); if (p.z > .1) dot(g, p.x, p.y, 2.8 * (.5 + .5 * p.z), d.c); }
+  for (const s of L.sprouts) { const p = onSphere(P, s.lat, s.lon), gr = clamp((now - s.t0) / 2500, 0, 1); if (p.z > .1) { dot(g, p.x, p.y, (1.5 + gr * 3.5) * (.5 + .5 * p.z), c.leaf); if (gr > .9 && !c.paddy) dot(g, p.x + 2, p.y + 1.5, 1.8 * p.z, c.ripe); } }
+  // farmers walk the fields; on 見回り they stop and look closely
+  F.farmers.slice(0, 3).forEach((fm, i) => { const lat = -.3 + i * .3, lon = -P.rot + (i - 1) * .75 + (sc.ch === 'check' ? Math.sin(t * .3 + i) * .06 : Math.sin(t * .2 + i) * .4), p = onSphere(P, lat, lon);
+    front(p, s => { g.translate(p.x, p.y); g.scale(1.35 * s, 1.35 * s); drawFarmer(g, 0, 0, fm.c, Math.abs(Math.sin(t * 6 + i)) * 1.2, sc.ch === 'check' && (u * 5 + i) % 1 > .4); }); });
+  const auto = sc.night || sc.cyc % 2 === 1 || (sc.ch === 'future' && sc.future[1] === 'auto');
+  if (sc.ch === 'plow' || sc.ch === 'seed' || (sc.ch === 'harvest' && c.hm !== 'hand') || (sc.ch === 'future' && (sc.future[1] === 'auto' || sc.night))) {
+    const kind = sc.ch === 'plow' || sc.ch === 'future' ? 'tractor' : sc.ch === 'seed' ? c.sm : c.hm;
+    [[.32, -.35], [-.38, .45]].forEach(([lat, base], j) => { const m = machineAt(lat, base, j);
+      if (m.p.z > .1 && Math.random() < .6 && (sc.ch === 'plow' || sc.ch === 'seed')) L.trail.push({ lat: lat + (Math.random() - .5) * .07, lon: m.lon, c: sc.ch === 'plow' ? '#5a3418' : '#fff6d6' });
+      if (sc.ch === 'harvest' && m.p.z > .2 && Math.random() < .35) { L.fx.push({ x: m.p.x, y: m.p.y, vx: (Math.random() - .5) * 1.5, vy: -2 - Math.random() * 2, t0: now, c: c.c }); if (Math.random() < .25) Snd.pop(); }
+      front(m.p, s => { g.translate(m.p.x, m.p.y); g.scale(s * 1.7, s * 1.7); drawMachine(g, 0, 0, m.ang, kind, auto, sc.night); }); });
+    if (L.trail.length > 700) L.trail.splice(0, 100);
+  }
+  if (sc.ch === 'harvest' && c.hm === 'hand') { F.farmers.slice(0, 3).forEach((fm, i) => { const p = onSphere(P, -.3 + i * .3, -P.rot + (i - 1) * .75 + Math.sin(t * .2 + i) * .4); if (p.z > .2 && Math.random() < .12) L.fx.push({ x: p.x, y: p.y, vx: (Math.random() - .5), vy: -1.5 - Math.random() * 1.5, t0: now, c: c.c }); }); }
+  if (sc.ch === 'future') {
+    // the poster's grid sphere: meridians and parallels wrap the planet, a pink-violet scan glow
+    const gl = g.createRadialGradient(P.cx - P.R * .2, P.cy - P.R * .2, 2, P.cx, P.cy, P.R); gl.addColorStop(0, 'rgba(255,255,255,.35)'); gl.addColorStop(.4, 'rgba(255,120,220,.3)'); gl.addColorStop(1, 'rgba(80,60,240,.28)');
+    g.globalAlpha = sm(0, .15, u); g.fillStyle = gl; g.beginPath(); g.arc(P.cx, P.cy, P.R, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(40,40,200,.55)'; g.lineWidth = .9;
+    for (let m = 0; m < 12; m++) { g.beginPath(); let pen = false; for (let la = -1.5; la <= 1.5; la += .1) { const p = onSphere(P, la, m / 12 * TAU, 1.01); if (p.z > 0) { pen ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); pen = true; } else pen = false; } g.stroke(); }
+    for (const la of [-1, -.5, 0, .5, 1]) { g.beginPath(); let pen = false; for (let lo = 0; lo <= TAU + .1; lo += .1) { const p = onSphere(P, la, lo, 1.01); if (p.z > 0) { pen ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); pen = true; } else pen = false; } g.stroke(); }
+    g.globalAlpha = 1;
+    const sens = [[.35, .4], [-.2, 2.2], [.1, 4.3]];
+    sens.forEach(([la, lo], i) => { const p = onSphere(P, la, lo); front(p, s => { for (let q = 0; q < 3; q++) { const ph = (t * .8 + q / 3 + i * .2) % 1; g.strokeStyle = `rgba(63,75,255,${.9 - ph * .9})`; g.lineWidth = 1.6; g.beginPath(); g.arc(p.x, p.y, (3 + ph * 18) * s, 0, TAU); g.stroke(); } dot(g, p.x, p.y, 3.2 * s, '#3f4bff'); dot(g, p.x, p.y, 1.4 * s, '#fff'); }); });
+    const dr = onSphere(P, .55, -t * .7, 1.32); if (dr.z > -.3) drawDrone(g, dr.x, dr.y, .9 + dr.z * .2);
+    const tags = [`水分 ${55 + Math.floor(rnd() * 15)}%`, `地温 ${18 + Math.floor(rnd() * 6)}℃`, sc.future[1] === 'ai' ? `収穫まで あと${6 + Math.floor(rnd() * 10)}日` : '生育 ◎ じゅんちょう', auto ? '自動運転中' : 'AI よそく中'];
+    tags.forEach((tx, i) => { const show = sm(.12 + i * .12, .22 + i * .12, u) * (1 - sm(.92, 1, u)); if (show <= 0) return; const x = P.cx + (i % 2 ? 1 : -1) * P.R * .78, y = P.cy - P.R * .7 + i * P.R * .46;
+      g.globalAlpha = show; g.font = '400 10px "Mochiy Pop One",sans-serif'; const tw = g.measureText(tx).width + 16; g.fillStyle = '#1b1b2e'; rr(g, x - tw / 2, y - 10, tw, 20, 10); g.fill(); g.fillStyle = i % 2 ? '#7df0a0' : '#ff9adf'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tx, x, y + .5); g.globalAlpha = 1; });
+  }
+  if (sc.ch === 'grow') {
+    const sun = g.createRadialGradient(P.cx - P.R * 1.1, P.cy - P.R * 1.1, 4, P.cx - P.R * 1.1, P.cy - P.R * 1.1, P.R * 1.4); sun.addColorStop(0, 'rgba(255,230,90,.75)'); sun.addColorStop(1, 'rgba(255,230,90,0)'); g.fillStyle = sun; g.fillRect(P.cx - P.R * 2.6, P.cy - P.R * 2.6, P.R * 3, P.R * 3);
+    const cl = onSphere(P, .5, -t * .5 + 1, 1.35); if (cl.z > -.2) { g.fillStyle = 'rgba(255,255,255,.95)'; [[-12, 3, 10], [0, -2, 13], [12, 3, 9]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(cl.x + dx, cl.y + dy, r, 0, TAU); g.fill(); });
+      g.strokeStyle = 'rgba(63,168,255,.9)'; g.lineWidth = 1.6; for (let i = 0; i < 7; i++) { const rx = cl.x - 14 + i * 4.5, ry = cl.y + 12 + ((t * 80 + i * 11) % 26); g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx - 2, ry + 6); g.stroke(); } }
+    if (Math.random() < .25 && L.sprouts.length < 140) { const a = Math.random() * TAU; L.sprouts.push({ lat: (Math.random() - .45) * 1.4, lon: -P.rot + (Math.random() - .5) * 1.6, t0: now }); }
+  }
+  // produce lifting off toward the table
+  L.fx = L.fx.filter(p => now - p.t0 < 1400); for (const p of L.fx) { const e = (now - p.t0) / 1400; p.x += p.vx; p.y += p.vy; p.vy += .05; g.globalAlpha = 1 - e; dot(g, p.x, p.y, 3.6, p.c); g.strokeStyle = '#1b1b2e'; g.lineWidth = .7; g.beginPath(); g.arc(p.x, p.y, 3.6, 0, TAU); g.stroke(); } g.globalAlpha = 1;
+}
+
+
+/* ======================================================= far future: pull back from the table to the Earth; the fields of tomorrow circle it as little planets */
+let EARTH = null;
+function earthDots() { if (EARTH) return EARTH; rs = 77; const blobs = [[.6, .3, .55], [.3, 1.4, .45], [-.3, 2.3, .5], [.2, 3.6, .6], [-.5, 4.6, .35], [.75, 5.4, .3], [-.15, 5.9, .4]], pts = [];
+  for (let i = 0; i < 900; i++) { const lat = Math.asin(rnd() * 2 - 1), lon = rnd() * TAU; let land = false; for (const [bl, bo, br] of blobs) { const d = Math.acos(clamp(Math.sin(lat) * Math.sin(bl) + Math.cos(lat) * Math.cos(bl) * Math.cos(lon - bo), -1, 1)); if (d < br * (.75 + rnd() * .4)) land = true; } pts.push({ lat, lon, land, c: land ? ['#5fcf4a', '#7fdc5a', '#3fae3a', '#c9dc6a'][Math.floor(rnd() * 4)] : null }); }
+  const clouds = []; for (let i = 0; i < 60; i++) clouds.push({ lat: Math.asin(rnd() * 1.6 - .8), lon: rnd() * TAU, r: .6 + rnd() * .8 });
+  return EARTH = { pts, clouds };
+}
+function drawSpace(g, now, k) {   // drawn behind the shrinking table
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const bg = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * .8); bg.addColorStop(0, '#2a2f7a'); bg.addColorStop(.6, '#121650'); bg.addColorStop(1, '#070a28');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  rs = 91; for (let i = 0; i < 160; i++) { const x = rnd() * W, y = rnd() * H, r = .5 + rnd() * 1.4, tw = .4 + (Math.sin(now / 600 + i) + 1) * .3; dot(g, x, y, r, `rgba(255,255,255,${tw})`); }
+  [['#ff3fb4', .12, .18], ['#ffd23a', .86, .22], ['#3fd6ff', .1, .82], ['#c03cff', .9, .78], ['#5fe05a', .78, .1]].forEach(([c, x, y]) => dot(g, x * W, y * H, 4, c));
+  g.restore();
+}
+function drawCosmos(g, now, k) {
+  const t = now / 1000, e = sm(.5, 1, k); if (e <= 0) return;
+  const cx = W / 2, cy = H / 2 - 10, m = Math.min(W, H), Re = m * (.07 + .07 * e), E = earthDots(), rot = t * .25;
+  g.save(); g.globalAlpha = e;
+  // orbits — the poster's dotted ellipses
+  const orbs = F.crops.map((k2, i) => { const a = Math.min(W * .44, m * (.25 + i * .06)); return { k: k2, a, b: a * .62, sp: .16 - i * .015, ph: i * TAU / 4 + .4 }; });
+  orbs.forEach((o, i) => { g.setLineDash([2, 6]); g.strokeStyle = ['rgba(255,63,180,.7)', 'rgba(255,210,58,.7)', 'rgba(63,214,255,.7)', 'rgba(125,240,106,.7)'][i]; g.lineWidth = 1.4; g.beginPath(); g.ellipse(cx, cy, o.a, o.b, -.18, 0, TAU); g.stroke(); }); g.setLineDash([]);
+  const bodies = orbs.map(o => { const ang = t * o.sp + o.ph, x = cx + Math.cos(ang) * o.a * Math.cos(-.18) - Math.sin(ang) * o.b * Math.sin(-.18), y = cy + Math.cos(ang) * o.a * Math.sin(-.18) + Math.sin(ang) * o.b * Math.cos(-.18); return { o, x, y, z: Math.sin(ang) }; });
+  const drawBody = b => { const key = PLANET[b.o.k], img = SPN[key], c = CROPS[b.o.k], sz = m * .16 * (.72 + .28 * (b.z + 1) / 2);
+    if (img && img !== 'loading') { const f = (t * 3 + b.o.ph * 5) % SPIN_N, i0 = Math.floor(f); g.drawImage(img, (i0 % SPIN_COLS) * SPIN_S, Math.floor(i0 / SPIN_COLS) * SPIN_S, SPIN_S, SPIN_S, b.x - sz / 2, b.y - sz / 2, sz, sz); }
+    else dot(g, b.x, b.y, sz * .25, c.c);
+    // a little delivery line toward the Earth
+    const ph = ((t * .5 + b.o.ph) % 1); dot(g, lerp(b.x, cx, ph), lerp(b.y, cy, ph), 2.6, c.c);
+    g.font = '400 10px "Mochiy Pop One",sans-serif'; const lab = `未来の${c.paddy ? '田んぼ' : c.n + '畑'}`, tw = g.measureText(lab).width + 20, ly = b.y + sz * .34;
+    g.fillStyle = 'rgba(255,253,240,.92)'; rr(g, b.x - tw / 2, ly - 8, tw, 16, 8); g.fill(); dot(g, b.x - tw / 2 + 8, ly, 3.5, c.c); g.fillStyle = '#1b1b2e'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, b.x - tw / 2 + 14, ly + .5); };
+  bodies.filter(b => b.z < 0).forEach(drawBody);
+  // the Earth, in dots (the plate turned into it)
+  const gl = g.createRadialGradient(cx, cy, Re * .8, cx, cy, Re * 1.5); gl.addColorStop(0, 'rgba(120,200,255,.55)'); gl.addColorStop(1, 'rgba(120,200,255,0)'); g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, Re * 1.5, 0, TAU); g.fill();
+  const oc = g.createRadialGradient(cx - Re * .35, cy - Re * .35, Re * .1, cx, cy, Re); oc.addColorStop(0, '#4f9cff'); oc.addColorStop(1, '#1b3f9a'); g.fillStyle = oc; g.beginPath(); g.arc(cx, cy, Re, 0, TAU); g.fill();
+  for (const p of E.pts) { if (!p.land) continue; const cl = Math.cos(p.lat), a = p.lon + rot, z = cl * Math.cos(a); if (z < .05) continue; dot(g, cx + cl * Math.sin(a) * Re, cy - Math.sin(p.lat) * Re, Re * .045 * (.5 + .5 * z), p.c); }
+  for (const p of E.clouds) { const cl = Math.cos(p.lat), a = p.lon + rot * 1.3, z = cl * Math.cos(a); if (z < .05) continue; dot(g, cx + cl * Math.sin(a) * Re, cy - Math.sin(p.lat) * Re, Re * .06 * p.r * (.5 + .5 * z), `rgba(255,255,255,${.75 * z})`); }
+  g.lineWidth = 2.5; g.strokeStyle = '#1b1b2e'; g.beginPath(); g.arc(cx, cy, Re, 0, TAU); g.stroke();
+  g.font = '400 11px "Mochiy Pop One",sans-serif'; const el = 'いまの地球の食卓', ew = g.measureText(el).width + 18; g.fillStyle = 'rgba(255,253,240,.95)'; rr(g, cx - ew / 2, cy + Re + 8, ew, 20, 10); g.fill(); g.fillStyle = '#1b1b2e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(el, cx, cy + Re + 18.5);
+  bodies.filter(b => b.z >= 0).forEach(drawBody);
+  g.restore();
+}
+
 /* ======================================================= 5. ごちそうさま */
 function gochisousama() {
   if (F.state !== 'film') return; Ear.stop(); try { wake && wake.release(); } catch (e) {} wake = null; Snd.ambient(false);
@@ -619,11 +755,13 @@ function gochisousama() {
   setCap('ごちそうさま', null, 'ごちそうさま。畑のみんなが、収穫をとどけてくれた。', false);
   // every field gets harvested at once, from the outside in
   F.endHarvest = (s, r, i, now) => { const row = F.rows[s][r], u = (now - F.endT - 1200) / 2400, R = F.rows[s].length; return (R - 1 - r + i / row.pts.length) / R < u; };
+  setTimeout(() => setCap('ごちそうさま', null, 'お皿は、地球だった。', false), 4600);
+  setTimeout(() => setCap('遠い未来', null, 'いつか畑が宇宙に広がっても、すべては、この地球の食卓から。', true), 8200);
   setTimeout(() => { show('s-end'); $('#review').innerHTML = F.crops.map((k, i) => { const c = CROPS[k]; return `<div><b><i style="background:${c.c}"></i>${c.n}</b><span>耕す・${c.seedL}・見回り・${c.hm === 'hand' ? '手で収穫' : '収穫'}。${['センサーが水を見守り', 'ドローンが空から見て', 'AIが収穫日を予測し', '自動のトラクターが支えて'][i]}、食卓へ。</span></div>`; }).join('');
-    $('#endMsg').classList.add('on'); Snd.chime(); }, 5600);
-  setTimeout(() => { $('#review').style.display = 'none'; $('#endM1').style.display = 'none'; $('#endM2').style.display = ''; Snd.chime(); }, 12500);
-  setTimeout(() => { $('#brand').classList.add('on'); }, 15000);
-  setTimeout(() => { $('#endBtns').classList.add('on'); }, 17500);
+    $('#endMsg').classList.add('on'); Snd.chime(); }, 12500);
+  setTimeout(() => { $('#review').style.display = 'none'; $('#endM1').style.display = 'none'; $('#endM2').style.display = ''; Snd.chime(); }, 19500);
+  setTimeout(() => { $('#brand').classList.add('on'); }, 22000);
+  setTimeout(() => { $('#endBtns').classList.add('on'); }, 24500);
 }
 function endFx(g, now) {
   const gg = geo(), e = now - F.endT;
@@ -651,7 +789,7 @@ function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ start
 setInterval(() => { if (F.state === 'film') persist(); }, 6000);
 async function resume() {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (!s || Date.now() - s.startAt > 90 * 60000) return false;
-    F.photo = await loadImg(s.photo); F.dish = s.dish; F.crops = DISHES[s.dish].slice(); F.startAt = s.startAt; F.offset = s.offset || 0; buildRows(); buildOuter(); F.state = 'resume'; await itadakimasu(); F.openT = performance.now() - 7000; return true; } catch (e) { return false; }
+    F.photo = await loadImg(s.photo); F.dish = s.dish; F.crops = DISHES[s.dish].slice(); F.startAt = s.startAt; F.offset = s.offset || 0; buildRows(); buildOuter(); loadPlanets(); F.state = 'resume'; await itadakimasu(); F.openT = performance.now() - 7000; return true; } catch (e) { return false; }
 }
 
 /* ======================================================= loop */
@@ -662,7 +800,7 @@ function frame(now) {
   if (F.state === 'film') { const m = Math.floor(elapsedMs() / 60000); $('#clock').textContent = m < MEAL_MIN ? `いただきます から ${m}分` : `いただきます から ${m}分・そろそろ ごちそうさま？`; }
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (document.body.classList.contains('cam') || F.state === 'intro') ctx.clearRect(0, 0, W, H);
-  else drawWorld(ctx, now);
+  else { drawWorld(ctx, now); /* planet lens turned off */ }
   if (flash > 0) { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, W, H); flash = Math.max(0, flash - .06); }
   requestAnimationFrame(frame);
 }
