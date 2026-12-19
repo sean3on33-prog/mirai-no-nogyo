@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Lilita+One&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
+
 :root{--bg:#edffcd;--neon:#3bfe28;--mint:#b4ffd4;--mint2:#99ffbe;--mintBtn:#6fe8a8;--green:#58d931;--blue:#2780ff;--orange:#ff8000;--lilac:#c86ee8;--pink:#ff5ad8;--ink:#103a2a;--teal:#14806a;--yellow:#ccff00}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic",sans-serif;font-weight:700;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
@@ -57,8 +58,8 @@ body.full #stepChip{display:none}
 #dots{position:absolute;left:0;right:0;bottom:8px;display:none;justify-content:center;gap:6px}
 #dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s}
 #dots i.on{width:22px;border-radius:5px;background:var(--neon)}
-body[data-v=home] #homeTxt{display:block}
-body[data-v=list] .arr,body[data-v=list] #lc,body[data-v=list] #dots{display:flex}
+
+body[data-v=tour] #lc{display:flex}
 
 /* panel under the window */
 #panel{flex:0 0 auto;position:relative;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
@@ -219,45 +220,105 @@ body.full .scr.on{display:flex}
 #load .logo{font-size:44px}
 #load .bar{width:200px;height:10px;background:#fff;border:2px solid var(--neon);border-radius:6px;overflow:hidden}
 #load .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff36a,#9dffa8,#5ff0ff,#ff8af0);transition:width .3s}
+
+/* ---- v2 additions ---- */
+#skip{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));display:none;background:rgba(255,255,255,.85);border:2px solid var(--neon);border-radius:999px;padding:6px 14px;font:400 12px "Mochiy Pop One";color:var(--teal);cursor:pointer}
+body[data-v=ride] #skip{display:block}
+#tags,#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
+body[data-v=galaxy] #tags,body[data-v=tour] #pins{display:block}
+.ptag{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;background:var(--pink);color:#fff;border-radius:14px;padding:5px 10px 6px;text-align:center;box-shadow:0 0 0 2.5px #fff,0 4px 14px rgba(255,60,200,.5);white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+.ptag::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--pink)}
+.ptag b{display:block;font:400 9.5px "Lilita One";letter-spacing:.12em;color:#fff36a}
+.ptag span{display:block;font:400 13px "Mochiy Pop One"}
+.ptag small{display:block;font:400 11px "Lilita One";opacity:.95}
+.stag{position:absolute;transform:translate(-50%,-100%);background:rgba(255,255,255,.75);color:#6a7a8a;border-radius:8px;padding:2px 7px;font:400 9.5px "Mochiy Pop One";white-space:nowrap}
+@keyframes bob{50%{margin-top:-5px}}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;transition:opacity .25s}
+.pin span{background:#fff;border:2px solid var(--neon);border-radius:999px;padding:3px 10px;font:400 12px "Mochiy Pop One";color:var(--teal);white-space:nowrap}
+.pin i{width:2px;height:16px;background:#fff}
+.pin u{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #fff;margin-top:-1px}
+#galCap,#movCap{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+#galCap{bottom:calc(18px + env(safe-area-inset-bottom));width:min(92%,420px);background:rgba(180,255,212,.94);border:2.5px solid var(--neon);border-radius:18px;padding:10px 12px;display:none}
+#galCap .t{font-size:20px;line-height:1.3}
+#galCap .s{font-size:12px;margin-top:3px}
+body[data-v=galaxy] #galCap{display:block;animation:fadeUp .6s both}
+#movCap{top:calc(14px + env(safe-area-inset-top));display:none}
+body[data-v=movie] #movCap{display:block}
+#movCap div{background:rgba(255,255,255,.92);border:2.5px solid var(--neon);border-radius:999px;padding:6px 18px;font:400 20px "Mochiy Pop One";color:var(--blue)}
+#movCap div.on{animation:popIn .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes popIn{from{transform:scale(.6);opacity:0}}
+#movCap small{display:block;margin-top:5px;font-size:12px;color:#fff;text-shadow:0 1px 6px #000c}
+#cropBar{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:none;justify-content:center;gap:8px;pointer-events:none}
+body[data-v=movie] #cropBar{display:flex}
+.cchip{background:rgba(255,255,255,.92);border:2px solid var(--neon);border-radius:16px;padding:3px 8px 5px;text-align:center;min-width:76px}
+.cchip img{width:46px;height:46px;display:block;margin:0 auto}
+.cchip b{display:block;font:400 11.5px "Mochiy Pop One";color:var(--blue);white-space:nowrap}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:44}
+/* start */
+#s-start{text-align:center}
+#s-start .catch{font-size:clamp(19px,6.1vw,28px);white-space:nowrap;line-height:1.3;margin:4px 0 2px}
+#s-start .sub{font-size:14.5px;margin-bottom:12px}
+/* tour */
+.tour .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.tour h2{margin:0;font-size:25px}
+.tour .c{font-size:13px;margin:3px 0 8px}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.icons div{background:#fff;border:2px solid #c8f0d8;border-radius:14px;padding:5px 2px 4px;text-align:center;font-size:10.5px}
+.icons div i{display:block;font-style:normal;font-size:20px;line-height:1.1}
+.icons div em{display:block;font-style:normal;font-size:10px;color:#f0a400;letter-spacing:-.08em}
+.icons div.hi{border-color:var(--neon);background:#f4fff0}
+.trow{display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.trow .btn.ghost{padding:0;font:400 22px "Lilita One"}
+/* mix */
+.mixbox{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 8px}
+.mixbox .slot{width:74px;height:74px;border-radius:18px;border:2.5px dashed #8fe0b0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 10px "Mochiy Pop One";color:var(--teal)}
+.mixbox .slot img{width:52px;height:52px}
+.mixbox .slot.f{border-style:solid;border-color:var(--neon)}
+.mixbox .res{width:96px;height:96px;border-radius:50%;border:3px solid var(--pink);background:radial-gradient(circle,#fff 40%,#ffe0f6)}
+.mixbox .res img{width:70px;height:70px}
+.mixbox .res.on{animation:popIn .6s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 0 0 6px rgba(255,90,216,.2),0 0 24px #ff9ff0}
+.mixbox .op{font:400 24px "Lilita One";color:var(--pink)}
+.resName{text-align:center;font-size:24px;min-height:32px;margin:-2px 0 6px}
+.mixgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.mixgrid button{background:#fff;border:2px solid #c8f0d8;border-radius:14px;padding:3px 0 4px;cursor:pointer;color:var(--ink);font:400 11px "Mochiy Pop One"}
+.mixgrid button img{width:44px;height:44px;display:block;margin:0 auto}
+.mixgrid button.on{border-color:var(--pink);background:#fff0fb;box-shadow:0 0 0 3px rgba(255,90,216,.25)}
+.mixdone{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.mixdone span{width:30px;height:30px;border-radius:50%;border:2px dashed #8fe0b0;background:#fff;display:flex;align-items:center;justify-content:center}
+.mixdone span img{width:26px;height:26px}
+.mixdone span.f{border:2px solid var(--neon)}
 </style>
 </head>
-<body data-v="home">
+<body data-v="start">
 <div id="app">
   <header id="hdr"><div class="in"><div class="cap"><i class="orb"></i></div><div class="logo">OPEN PLANET</div><div class="cap"><i class="orb"></i></div></div></header>
   <div id="win">
     <canvas id="gl"></canvas>
     <div id="winUI">
+      <div id="tags"></div><div id="pins"></div>
       <div id="stepChip"></div>
-      <div class="winTxt pop" id="homeTxt">地球の外に、<br>土地を持つ時代。</div>
-      <div id="lc"><span><b id="lcn">1</b> / 3 件の惑星</span><button class="btn sub pe" id="bCmp" style="width:auto;height:30px;font-size:12px;padding:0 12px">くらべる</button></div>
-      <button class="arr pe" id="prev" aria-label="前の惑星">‹</button><button class="arr pe" id="next" aria-label="次の惑星">›</button>
-      <div id="dots"><i></i><i></i><i></i></div>
+      <div id="lc"><button class="btn sub pe" id="bCmp" style="width:auto;height:30px;font-size:12px;padding:0 12px">くらべる</button></div>
+      <button class="pe" id="skip">スキップ ›</button>
+      <div id="galCap"><div class="t pop tMint">あなたの惑星を、さがそう！</div><div class="s">ピンクの「販売中」をタッチしてね</div></div>
+      <div id="movCap"><div id="movT">たがやす</div><small id="movS"></small></div>
+      <div id="cropBar"></div>
     </div>
   </div>
   <div id="stripe"></div>
   <main id="panel">
-    <!-- STEP 1 -->
-    <section class="scr" id="s-home">
+    <section class="scr" id="s-start">
       <div class="catch pop tMint">宇宙農業、はじめませんか？</div>
       <div class="sub tBlue">未来の農地、宇宙に誕生！</div>
-      <div class="date"><span class="y">3036</span><span class="d">7/14 » 15</span><em>EARTH<br>TIME</em><span class="tm">am10:00 → pm17:00</span></div>
-      <div class="badges"><div><b>3</b>販売中の<br>惑星</div><div><b>FREE</b>農業初心者<br>大歓迎！</div><div><b>KUBOTA</b>未来の農業<br>パートナー</div></div>
-      <button class="btn" id="bFind">あなたの惑星を、さがす</button>
-      <div class="fine" style="text-align:center;margin-top:7px">※この広告は、未来の農業を想像したフィクションです。実際の販売・契約は行いません。</div>
+      <button class="btn" id="bGo">出発する！</button>
+      <div class="fine" style="margin-top:8px">※この広告は、未来の農業を想像したフィクションです。実際の販売・契約は行いません。</div>
     </section>
-    <!-- STEP 2 -->
-    <section class="scr" id="s-list"><div class="mint card" id="card"></div></section>
-    <!-- STEP 3 -->
-    <section class="scr" id="s-detail"><div class="mint" id="detail"></div></section>
-    <!-- STEP 4 -->
+    <section class="scr" id="s-tour"><div class="mint tour" id="tour"></div></section>
     <section class="scr" id="s-name"><div class="mint">
-      <div class="stepT">STEP 4 ─ NAME YOUR PLANET</div><div class="ttl pop">惑星に、名前をつけよう！</div><div class="hint">所有証明書に、この名前で書かれます。</div>
+      <div class="ttl pop">惑星に、名前をつけよう！</div>
       <input type="text" id="pname" maxlength="12" autocomplete="off"><div class="sugs" id="sugs"></div>
-      <button class="btn" id="bName">この名前で登録する</button>
+      <button class="btn" id="bName">この名前にする</button>
     </div></section>
-    <section class="scr" id="s-farm"><div class="mint" id="farmSheet"></div></section>
-    <section class="scr" id="s-grow"><div id="growCap"><div class="k" id="gK">FARMING START</div><div class="t" id="gT"></div><div class="bar"><i id="gB"></i></div></div></section>
-    <!-- STEP 5 -->
+    <section class="scr" id="s-mix"><div class="mint" id="mix"></div></section>
     <section class="scr" id="s-final">
       <div id="finTop"><div class="ban"><i class="orb"></i><h2 class="pop tBlue" id="finName"></h2><i class="orb"></i></div><div class="o" id="finOwner"></div></div>
       <div id="finBot" class="pe"><div class="facts" id="finFacts"></div><div class="msg pop tMint">あなたの惑星から、<br>未来の農業が始まる。</div><button class="btn" id="bCert">惑星所有証明書をうけとる</button></div>
@@ -270,24 +331,26 @@ body.full .scr.on{display:flex}
   <h3>惑星売買契約書</h3><div class="sub">OPEN PLANET ─ SALES AGREEMENT</div>
   <table id="docT"></table>
   <div id="docForm">
-    <div style="font-size:12px;margin:2px 0 5px">ご契約者さま（オーナー名）</div>
+    <div style="font-size:12px;margin:2px 0 5px">オーナーのお名前</div>
     <input type="text" id="owner" maxlength="16" placeholder="例：山田 さくら" autocomplete="off">
-    <label class="ck"><input type="checkbox" id="agree"><span>重要事項（引渡し・農地としての利用・クボタの農業サポート）の説明を受け、内容を確認しました。</span></label>
+    <label class="ck"><input type="checkbox" id="agree"><span>この惑星を農地として大切に使います。</span></label>
     <div class="row2"><button class="btn ghost" id="ctrX">もどる</button><button class="btn neon" id="ctrOk">契約する！</button></div>
   </div>
-  <div id="reg"><div class="pb"><i id="regBar"></i></div><p>宇宙登記所へ送信しています…</p><p>オーナーを登録しています…</p><p>引渡しが完了しました！</p></div>
+  <div id="reg"><div class="pb"><i id="regBar"></i></div><p>宇宙登記所へ送信中…</p><p>オーナーを登録中…</p><p>引渡し完了！</p></div>
   <div id="hanko"><small>OPEN PLANET</small>契約<br>成立</div>
 </div></div>
 <div id="owned"><div class="k">OWNERSHIP REGISTERED</div><div class="t pop tMint">この惑星は、<br>あなたのものです。</div><div class="o" id="ownO"></div></div>
 <div id="cert"><img id="certImg" alt="惑星所有証明書"><div class="btns"><button class="btn" id="bSave">保存・シェアする</button><button class="btn ghost" id="bRestart">はじめから</button></div><div class="fine">この証明書は、朝日広告賞 応募作品（試作）のフィクションです。課題：クボタ「未来の農業」</div></div>
+<div id="flash"></div>
 <div id="toast"></div>
-<div id="load"><div class="logo">OPEN PLANET</div><div class="pop" style="font-size:14px;color:var(--teal)">惑星を準備しています…</div><div class="bar"><i id="lbar"></i></div></div>
+<div id="load"><div class="logo">OPEN PLANET</div><div class="pop" style="font-size:14px;color:var(--teal)">宇宙へ出発の準備中…</div><div class="bar"><i id="lbar"></i></div></div>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); }
+
 
 /* =============================================================== sound */
 const Snd = { c: null,
@@ -299,38 +362,52 @@ const Snd = { c: null,
   chime() { [784, 988, 1319, 1568].forEach((f, i) => this.tone(f, .9, 'sine', .06, i * .11)); },
   fanfare() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, 1.4, 'triangle', .06, i * .13)); [262, 330, 392].forEach(f => this.tone(f, 2.4, 'sine', .05, .55)); },
   pop() { this.tone(700 + Math.random() * 500, .08, 'sine', .035); },
+  go() { [392, 523, 659].forEach((f, i) => this.tone(f, .35, 'square', .035, i * .12)); this.tone(1047, .8, 'triangle', .05, .4); },
+  ring(i) { this.tone(880 + (i % 6) * 110, .18, 'sine', .04); },
+  mix() { for (let i = 0; i < 9; i++) this.tone(800 + Math.random() * 1400, .25, 'sine', .05, i * .05); this.tone(392, .6, 'triangle', .08, .1); this.tone(784, .9, 'triangle', .06, .35); },
+  wind(x) { const c = this.c; if (!c) return; if (!this.w) { const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b; s.loop = true; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = .7; const g = c.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); this.w = { g, f }; }
+    this.w.g.gain.setTargetAtTime(clamp(x, 0, 1) * .12, c.currentTime, .15); this.w.f.frequency.setTargetAtTime(300 + clamp(x, 0, 1) * 900, c.currentTime, .2); },
 };
 addEventListener('pointerdown', () => Snd.init(), { passive: true });
 document.addEventListener('click', e => { if (e.target.closest('button')) Snd.tap(); }, true);
 
 
-/* =============================================================== data: three planets, four crops */
+
+/* =============================================================== data */
 const PLANETS = [
-  { id: 'green', en: 'GREEN PLANET', name: 'ミドリノ星', price: '1,500', catch: '肥えた土と、やさしい雨。はじめての農地に。', tags: ['土が豊か', '雨がほどよい', '森と草原'], m: { 日当たり: 4, 水: 4, 土: 5, 平地: 3 },
-    land: '303.66', farm: '105.98', loc: '第3銀河系・グリーン星団', ly: '約4.2光年', port: '約15分', water: '豊富', soil: '改良済み', plots: 5, sun: '良好', rec: 'veg', atm: '#7dffc8', glow: 0x7dffc8, badge: 'はじめての方に' },
-  { id: 'water', en: 'WATER PLANET', name: 'ミズホ星', price: '1,280', catch: '海と島がつくる、水の惑星。田んぼの理想郷。', tags: ['水資源が豊富', '島が多い', '雲が多い'], m: { 日当たり: 3, 水: 5, 土: 3, 平地: 2 },
-    land: '188.40', farm: '62.35', loc: '第3銀河系・アオイ星雲', ly: '約6.8光年', port: '約25分', water: 'とても豊富', soil: 'ねばりのある土', plots: 4, sun: 'ふつう', rec: 'rice', atm: '#7fd0ff', glow: 0x7fd0ff, badge: '水資源No.1' },
-  { id: 'flat', en: 'FLAT PLANET', name: 'ヒロノ星', price: '980', catch: 'どこまでも続く平地。大きな農地を、まっすぐに。', tags: ['広大な平地', '晴れが多い', '水は少なめ'], m: { 日当たり: 5, 水: 2, 土: 3, 平地: 5 },
-    land: '512.70', farm: '298.12', loc: '第5銀河系・コガネ星団', ly: '約9.1光年', port: '約40分', water: 'ふつう', soil: 'さらさらの土', plots: 8, sun: 'とても良好', rec: 'wheat', atm: '#ffe08a', glow: 0xffd98a, badge: '広さNo.1' },
+  { id: 'green', en: 'GREEN PLANET', name: 'ミドリノ星', price: '1,500', catch: '肥えた土と、やさしい雨。はじめてでも安心。', m: { 日当たり: 4, 水: 4, 土: 5, 広さ: 3 },
+    land: '303.66', farm: '105.98', loc: '第3銀河系・グリーン星団', ly: '約4.2光年', atm: '#7dffc8', glow: 0x7dffc8, pos: [-1.5, 2.3, 0],
+    pins: [['肥えた草原', 'land'], ['やさしい海', 'sea'], ['森の丘', 'high']] },
+  { id: 'water', en: 'WATER PLANET', name: 'ミズホ星', price: '1,280', catch: '海と島の、水の惑星。田んぼにぴったり。', m: { 日当たり: 3, 水: 5, 土: 3, 広さ: 2 },
+    land: '188.40', farm: '62.35', loc: '第3銀河系・アオイ星雲', ly: '約6.8光年', atm: '#7fd0ff', glow: 0x7fd0ff, pos: [1.6, .1, -2],
+    pins: [['大きな海', 'sea'], ['小さな島', 'land'], ['雲が多い空', 'cloud']] },
+  { id: 'flat', en: 'FLAT PLANET', name: 'ヒロノ星', price: '980', catch: 'どこまでも平らな大地。大きな畑がつくれる。', m: { 日当たり: 5, 水: 2, 土: 3, 広さ: 5 },
+    land: '512.70', farm: '298.12', loc: '第5銀河系・コガネ星団', ly: '約9.1光年', atm: '#ffe08a', glow: 0xffd98a, pos: [-1.2, -2.2, -1],
+    pins: [['どこまでも平地', 'land'], ['晴れが多い空', 'cloud'], ['小さな湖', 'sea']] },
 ];
+const ICON = { 日当たり: '☀️', 水: '💧', 土: '🌱', 広さ: '📐' };
+// crops: soil / leaf / ripe / dot colours for the fields
 const CROPS = {
-  rice:  { n: 'お米', d: '水を張った田んぼで育つ、主食の王様。', sw: '#f2c84b' },
-  veg:   { n: '野菜', d: 'にんじん、キャベツ、トマト。カラフルな畑に。', sw: '#5fcf4a' },
-  fruit: { n: '果物', d: 'りんごやみかんの木が並ぶ、果樹園に。', sw: '#ff4f5a' },
-  wheat: { n: '小麦', d: 'パンやめんになる、黄金色の麦畑に。', sw: '#e8b84a' },
+  rice:       { n: 'おこめ',   soil: '#6fb0c0', leaf: '#7fd64a', ripe: '#ecd060', dot: null },
+  wheat:      { n: 'こむぎ',   soil: '#a8875a', leaf: '#9ad06a', ripe: '#f0c850', dot: null },
+  tomato:     { n: 'トマト',   soil: '#7a5a3a', leaf: '#4fa83a', ripe: '#4f9a3a', dot: '#ff3a2a' },
+  carrot:     { n: 'ニンジン', soil: '#8a5a30', leaf: '#7fd64a', ripe: '#5fbf3a', dot: '#ff7a1a' },
+  strawberry: { n: 'イチゴ',   soil: '#8a5a40', leaf: '#5fbf3a', ripe: '#4fa83a', dot: '#ff2a4a' },
+  cabbage:    { n: 'キャベツ', soil: '#7a5a3a', leaf: '#8fd65a', ripe: '#b8ec8a', dot: null },
+  apple:      { n: 'リンゴ',   soil: '#6f8a4a', leaf: '#5fa83a', ripe: '#3f8a30', dot: '#e8283a' },
+  corn:       { n: 'コーン',   soil: '#8a6a40', leaf: '#5fbf3a', ripe: '#6fae3a', dot: '#ffd23f' },
 };
-const LAYOUTS = {
-  big:   { n: '大きな区画で、広く育てる', d: 'まっすぐな大区画。機械がいちばん活躍する。' },
-  mix:   { n: '田んぼと畑を、組み合わせる', d: '水路でつないだ、田んぼと畑のパッチワーク。' },
-  green: { n: '森を残して、少しずつ', d: '自然の森の中に、畑を点々とつくる。' },
-};
-const TECHS = {
-  auto:  { n: '自動運転トラクター', d: '耕す・植える・刈るを、人と機械で分担。', now: '地球でも実用化が進む技術' },
-  drone: { n: 'ドローンとセンサー', d: '空と土から、育ち具合や水分を見守る。', now: '地球でも実用化が進む技術' },
-  water: { n: '水をめぐらせる水路', d: '水路とため池で、水をむだなく使う。', now: '未来の構想' },
-  dome:  { n: 'データで育てる温室', d: '温度や光をデータで管理するドーム。', now: '未来の構想' },
-};
-const ST = { idx: 0, planet: null, owner: '', pname: '', crop: null, layout: null, techs: [], regNo: '' };
+const BASE = Object.keys(CROPS);
+const FUSION = { 'tomato+strawberry': 'トマチゴ', 'strawberry+tomato': 'イチマト', 'carrot+apple': 'ニンゴ', 'apple+carrot': 'リンジン', 'rice+strawberry': 'いちごはん', 'strawberry+rice': 'いちごはん',
+  'corn+rice': 'コーンライス', 'rice+corn': 'コーンごはん', 'cabbage+tomato': 'キャベマト', 'wheat+apple': 'アップルパン', 'apple+wheat': 'アップルパン', 'rice+tomato': 'トマトライス', 'tomato+rice': 'トマトライス', 'carrot+cabbage': 'ニンベツ', 'wheat+corn': 'コーンパン', 'corn+wheat': 'コーンパン' };
+const hexMix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
+function fusedDef(a, b) {
+  const A = CROPS[a], B = CROPS[b], k = a + '+' + b;
+  const n = FUSION[k] || (a === b ? 'ダブル' + A.n : [...A.n].slice(0, 2).join('') + [...B.n].slice(-2).join(''));
+  return { k, a, b, n, soil: hexMix(A.soil, B.soil, .5), leaf: hexMix(hexMix(A.leaf, B.leaf, .5), '#9fffe0', .2), ripe: hexMix(hexMix(A.ripe, B.ripe, .5), '#ff9ad0', .12), dot: B.dot || A.dot || '#ff7ad0' };
+}
+const ST = { idx: 0, planet: null, owner: '', pname: '', mixes: [], regNo: '' };
+
 /* =============================================================== noise */
 const P = new Uint8Array(512); { const p = []; for (let i = 0; i < 256; i++) p[i] = i; seed = 7; for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
 const fade = t => t * t * t * (t * (t * 6 - 15) + 10), grad = (h, x, y, z) => { const u = (h & 15) < 8 ? x : y, v = (h & 15) < 4 ? y : (h & 15) === 12 || (h & 15) === 14 ? x : z; return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
@@ -380,6 +457,7 @@ async function makePlanetTex(id) {
   const base = cg.getImageData(0, 0, TW, TH);
   return { col, bmp, cl, H, base, pal };
 }
+
 
 
 /* =============================================================== three.js scene (inside the poster-like window) */
@@ -438,51 +516,65 @@ function makePlanet(def, tex) {
   // dotted orbit ring like the poster's map: for sale = pink, yours = neon green
   const dots = new THREE.BufferGeometry(), dp = new Float32Array(120 * 3); for (let i = 0; i < 120; i++) { const a = i / 120 * TAU; dp[i * 3] = Math.cos(a) * 1.38; dp[i * 3 + 2] = Math.sin(a) * 1.38; } dots.setAttribute('position', new THREE.BufferAttribute(dp, 3));
   const ring = new THREE.Points(dots, new THREE.PointsMaterial({ size: .05, map: glowTex, color: 0xff8af0, transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending })); ring.rotation.x = .32; ring.rotation.z = -.18; grp.add(ring);
-  grp.visible = false; scene.add(grp);
-  return { def, tex, grp, spin, mesh, clouds, map, emi, eg, emiT, objs, ring, halo, fields: [], anim: [], cx: 0, cs: 1 };
-}
-/* =============================================================== farmland: painted into the planet, growing outward */
-function fieldsFor(pl) {
-  const L = ST.layout, crop = ST.crop, F = [], H = pl.tex.H, sea = pl.tex.pal.sea, u0 = .25, t0 = .44; seed = 101 + ST.idx * 17;
-  const landAt = (u, t) => { const x = clamp(Math.floor(u * TW), 0, TW - 1), y = clamp(Math.floor(t * TH), 0, TH - 1); return H[y * TW + x] >= sea + .005; };
-  const cell = L === 'big' ? [.03, .05] : L === 'mix' ? [.019, .034] : [.014, .024];
-  for (let t = .2; t < .8; t += cell[1]) for (let u = 0; u < 1; u += cell[0]) {
-    const du = (u + cell[0] / 2 - u0 + 1.5) % 1 - .5, dt = (t + cell[1] / 2 - t0) * 2, dist = Math.hypot(du, dt);
-    if (dist > .7) continue; const cu = u + cell[0] / 2, ct = t + cell[1] / 2;
-    const land = landAt(cu, ct); let kind = crop;
-    if (L === 'mix') { if (!land && (pl.def.id !== 'water' || rnd() < .7)) continue; kind = Math.floor(t / cell[1]) % 3 === 0 || Math.floor(u / cell[0]) % 4 === 0 ? 'rice' : crop; if (!land) kind = 'rice'; }
-    else if (!land) continue;
-    if (L === 'green' && rnd() < .55) continue;
-    F.push({ u, t, w: cell[0], h: cell[1], kind, dist: dist + rnd() * .04, rot: rnd() < .5, blob: L === 'green' });
-  }
-  F.sort((a, b) => a.dist - b.dist); return F;
-}
-function paintField(pl, f, stage) {   // stage: 0 plowed, 1 growing, 2 ripe
-  const g = pl.tex.col.getContext('2d'), x = f.u * TW, y = f.t * TH, w = f.w * TW, h = f.h * TH, gap = Math.max(1.2, w * .08);
-  g.save(); g.beginPath(); if (f.blob) g.ellipse(x + w / 2, y + h / 2, w / 2 - gap, h / 2 - gap, 0, 0, TAU); else g.rect(x + gap, y + gap, w - gap * 2, h - gap * 2); g.clip();
-  const k = f.kind; let base, row, dot = null;
-  if (k === 'rice') { base = stage === 0 ? '#7fb6c4' : stage === 1 ? '#6fc85a' : '#e2c050'; row = stage === 0 ? 'rgba(255,255,255,.35)' : stage === 1 ? '#8fdc6a' : '#f0d470'; }
-  else if (k === 'wheat') { base = stage === 0 ? '#8a6444' : stage === 1 ? '#9ad06a' : '#e6bc5a'; row = stage === 0 ? '#6a4a30' : stage === 1 ? '#b6e07a' : '#f4d27a'; }
-  else if (k === 'veg') { base = stage === 0 ? '#7a5638' : '#4f9a3a'; row = stage === 0 ? '#5a3e28' : stage === 1 ? '#7fd05a' : null; if (stage === 2) dot = ['#ff6a3a', '#9a4ad0', '#ffd23a', '#e8f0a0']; }
-  else { base = stage === 0 ? '#7a8a4a' : '#6fa84a'; row = null; dot = stage === 0 ? null : stage === 1 ? ['#2f7a3a'] : ['#2f7a3a']; }
-  seed = Math.floor(f.u * 7919 + f.t * 104729) + 3; const parts = [];
-  if (f.blob) parts.push([x, y, w, h, f.rot]); else { const sp = .35 + rnd() * .3; if (rnd() < .5) { parts.push([x, y, w * sp, h, rnd() < .5], [x + w * sp, y, w * (1 - sp), h, rnd() < .5]); } else { parts.push([x, y, w, h * sp, rnd() < .5], [x, y + h * sp, w, h * (1 - sp), rnd() < .5]); } }
-  for (const [px, py, pw, ph, rot] of parts) { const tone = .88 + rnd() * .22; g.fillStyle = base; g.fillRect(px, py, pw, ph); g.fillStyle = `rgba(${tone > 1 ? '255,255,255' : '0,0,0'},${Math.abs(tone - 1) * .9})`; g.fillRect(px, py, pw, ph);
-    if (row) { g.fillStyle = row; const step = Math.max(1.5, Math.min(pw, ph) * .16); if (rot) for (let yy = py; yy < py + ph; yy += step) g.fillRect(px, yy, pw, step * .42); else for (let xx = px; xx < px + pw; xx += step) g.fillRect(xx, py, step * .42, ph); }
-    g.fillStyle = 'rgba(60,45,30,.5)'; g.fillRect(px + pw - .6, py, .6, ph); g.fillRect(px, py + ph - .6, pw, .6); }
-  if (dot) { seed = Math.floor(f.u * 9999 + f.t * 777); const n = Math.floor(w * h / 6); for (let i = 0; i < n; i++) { g.fillStyle = k === 'fruit' ? '#2f7a3a' : dot[Math.floor(rnd() * dot.length)]; const rx = x + rnd() * w, ry = y + rnd() * h; g.beginPath(); g.arc(rx, ry, k === 'fruit' ? 1.6 : .9, 0, TAU); g.fill(); if (k === 'fruit' && stage === 2 && rnd() < .7) { g.fillStyle = rnd() < .6 ? '#ff4a3a' : '#ffb02a'; g.beginPath(); g.arc(rx + .5, ry + .4, .7, 0, TAU); g.fill(); } } }
-  g.restore();
-  if (ST.layout === 'mix' || ST.techs.includes('water')) { g.strokeStyle = 'rgba(120,200,255,.9)'; g.lineWidth = .9; g.strokeRect(x + gap * .4, y + gap * .4, w - gap * .8, h - gap * .8); }
-  else if (!f.blob) { g.strokeStyle = 'rgba(235,225,190,.55)'; g.lineWidth = .7; g.strokeRect(x + gap * .5, y + gap * .5, w - gap, h - gap); }
-}
-function resetFarm(pl) { pl.tex.col.getContext('2d').putImageData(pl.tex.base, 0, 0); pl.map.needsUpdate = true; pl.eg.fillStyle = '#000'; pl.eg.fillRect(0, 0, TW, TH); pl.emiT.needsUpdate = true; while (pl.objs.children.length) pl.objs.remove(pl.objs.children[0]); pl.anim = []; pl.fields = []; }
-function paintCanals(pl) {   // glowing water lines for the irrigation technology
-  const g = pl.eg; g.strokeStyle = '#3fb8ff'; g.lineWidth = 1.1; g.shadowColor = '#7fd8ff'; g.shadowBlur = 3;
-  pl.fields.forEach((f, i) => { if (i % 3) return; const x = f.u * TW, y = f.t * TH; g.beginPath(); g.moveTo(x, y + f.h * TH); g.lineTo(x + f.w * TW, y + f.h * TH); g.stroke(); });
-  g.shadowBlur = 0; pl.emiT.needsUpdate = true;
+  grp.position.set(...def.pos); scene.add(grp);
+  return { def, tex, grp, spin, mesh, clouds, map, emi, eg, emiT, objs, ring, halo, fields: [], anim: [] };
 }
 
-/* =============================================================== little machines, people, domes, drones */
+/* =============================================================== the galaxy: other people's planets (the poster's Blender planets) */
+const DECOR = [];
+const orbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); [[0, '#ff4fd2'], [.22, '#ff9a7a'], [.42, '#fff36a'], [.62, '#9dffa8'], [.8, 'rgba(127,240,255,.7)'], [1, 'rgba(127,240,255,0)']].forEach(([o, c2]) => gr.addColorStop(o, c2)); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; })();
+function buildDecor() {
+  const keys = ['rice', 'vegetable', 'fruit', 'corn', 'carrot', 'strawberry', 'crystal', 'barren'], loader = new THREE.TextureLoader(); seed = 4242;
+  const spots = [[-5.5, 4.5, -8], [5, 3.6, -10], [-6.5, -1, -12], [6.2, -2.8, -7], [-3.8, -5.5, -9], [3.4, 6.5, -14], [0, 7.2, -18], [-9, 2, -18], [9, 0, -16], [2.5, -6.8, -12], [-1.5, 5.6, -6], [4.2, -4.6, -4], [-4.6, 1.2, -4.5], [7.5, 5.5, -20], [-8, -5, -15], [0.5, -9, -20]];
+  spots.forEach((p, i) => { const key = keys[i % keys.length]; const tex = loader.load(`assets/${key}.webp`); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); const sc = 2.2 + rnd() * 1.6; sp.scale.set(sc, sc, 1); sp.position.set(...p); sp.userData = { rs: (rnd() - .5) * .15, sold: i < 9 }; scene.add(sp); DECOR.push(sp); });
+}
+
+/* =============================================================== the roller coaster: rainbow rails from the station to the galaxy */
+const RIDE = {};
+function buildCoaster() {
+  const pts = [[0, -1.4, 96], [0, -1.4, 91], [0, -.8, 86], [0, 1.4, 80], [1.8, 1.0, 76], [3.6, -.6, 71], [2.4, -.6, 66], [0, .3, 61], [0, .4, 55], [0, .4, 49], [0, .3, 43], [-2.8, 1.6, 37], [-2.2, 3.2, 32], [1.2, 2, 27.5], [.4, -.4, 24], [0, -.9, 21.5], [0, -.9, 20]].map(p => new THREE.Vector3(...p));
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .5), L = curve.getLength(); RIDE.curve = curve; RIDE.L = L;
+  const N = 700, P = curve.getSpacedPoints(N), side = i => { const t = P[Math.min(N, i + 1)].clone().sub(P[Math.max(0, i - 1)]).normalize(); return new THREE.Vector3().crossVectors(t, UPV).normalize(); };
+  const pal = ['#5f5bfa', '#ff3fb4', '#3bfe28', '#a6f5ff', '#ffe600', '#ff8000', '#c86ee8', '#7af0b0', '#ff9fd0', '#fff36a', '#57c8ff'].map(c => new THREE.Color(c).convertSRGBToLinear());
+  for (const off of [-.2, .2]) {
+    const c2 = new THREE.CatmullRomCurve3(P.map((p, i) => p.clone().addScaledVector(side(i), off)));
+    const geo = new THREE.TubeGeometry(c2, N, .045, 6, false), cnt = geo.attributes.position.count, col = new Float32Array(cnt * 3);
+    for (let i = 0; i < cnt; i++) { const seg = Math.floor(i / 7), c = pal[Math.floor(seg / 9) % pal.length]; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })));
+  }
+  const tieG = new THREE.BoxGeometry(.5, .04, .07), tieM = new THREE.MeshStandardMaterial({ color: 0xb4ffd4, roughness: .5, emissive: 0x2a6a4a, emissiveIntensity: .4 });
+  const ties = new THREE.InstancedMesh(tieG, tieM, Math.floor(N / 3)); const o = new THREE.Object3D();
+  for (let i = 0, k = 0; i < N; i += 3, k++) { o.position.copy(P[i]).y -= .03; o.lookAt(P[i].clone().add(P[Math.min(N, i + 1)].clone().sub(P[Math.max(0, i - 1)]))); o.updateMatrix(); ties.setMatrixAt(k, o.matrix); }
+  scene.add(ties);
+  // lamps (the poster's gradient orbs) along the rails
+  for (let i = 10; i < N; i += 28) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: orbTex, transparent: true, depthWrite: false })); s.scale.set(.45, .45, 1); s.position.copy(P[i]).addScaledVector(side(i), (i / 28 % 2 ? 1 : -1) * .55).y += .35; scene.add(s); }
+  // tunnel of coloured rings
+  RIDE.rings = []; const rc = ['#ff4fd2', '#ff9a7a', '#fff36a', '#9dffa8', '#7ff0ff', '#a070ff'];
+  for (let s = L * .5; s < L * .7; s += 1.15) { const u = s / L, p = curve.getPointAt(u), t = curve.getTangentAt(u); const r = new THREE.Mesh(new THREE.TorusGeometry(1.25, .07, 8, 48), new THREE.MeshBasicMaterial({ color: rc[RIDE.rings.length % rc.length], toneMapped: false }));
+    r.position.copy(p).y += .3; r.lookAt(r.position.clone().add(t)); scene.add(r); RIDE.rings.push(r); }
+  // station
+  const st = new THREE.Group(), deck = new THREE.Mesh(new THREE.BoxGeometry(2.2, .16, 4), new THREE.MeshStandardMaterial({ color: 0xb4ffd4, roughness: .6 })); deck.position.set(0, -1.62, 94); st.add(deck);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(2.26, .05, 4.06), new THREE.MeshBasicMaterial({ color: 0x3bfe28 })); edge.position.set(0, -1.53, 94); st.add(edge);
+  const signC = document.createElement('canvas'); signC.width = 512; signC.height = 128; { const g = signC.getContext('2d'); g.fillStyle = '#99ffbe'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#3bfe28'; g.lineWidth = 12; g.strokeRect(6, 6, 500, 116); g.font = '64px "Lilita One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 10; g.strokeStyle = '#ff8000'; g.lineJoin = 'round'; g.strokeText('OPEN PLANET', 256, 60); g.fillStyle = '#2780ff'; g.fillText('OPEN PLANET', 256, 60); }
+  RIDE.signC = signC; const signT = new THREE.CanvasTexture(signC); signT.encoding = THREE.sRGBEncoding; RIDE.signT = signT;
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.9, .48), new THREE.MeshBasicMaterial({ map: signT, toneMapped: false })); sign.position.set(0, .35, 92.2); st.add(sign);
+  for (const x of [-1.05, 1.05]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2, 8), new THREE.MeshStandardMaterial({ color: 0xffffff })); pole.position.set(x, -.6, 92.2); st.add(pole); const ob = new THREE.Sprite(new THREE.SpriteMaterial({ map: orbTex, transparent: true, depthWrite: false })); ob.scale.set(.5, .5, 1); ob.position.set(x, .45, 92.2); st.add(ob); }
+  scene.add(st);
+  // the car: a round mint cart with an orange stripe
+  const car = new THREE.Group(), bodyM = new THREE.MeshStandardMaterial({ color: 0x7af0b0, roughness: .35 }), orM = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: .4 }), whM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 16), bodyM); body.scale.set(.75, .42, 1.1); body.position.y = .2; car.add(body);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(.5, .035, 8, 40), orM); band.rotation.x = Math.PI / 2; band.scale.set(.76, 1.1, 1); band.position.y = .22; car.add(band);
+  const seat = new THREE.Mesh(new THREE.SphereGeometry(.28, 16, 10), whM); seat.scale.set(1, .5, .9); seat.position.set(0, .36, -.1); car.add(seat);
+  const nose = new THREE.Sprite(new THREE.SpriteMaterial({ map: orbTex, transparent: true, depthWrite: false })); nose.scale.set(.3, .3, 1); nose.position.set(0, .26, .56); car.add(nose);
+  car.scale.setScalar(.62); scene.add(car); RIDE.car = car; RIDE.s = 0; RIDE.v = 0;
+}
+const VS = [[0, 1.6], [.1, 2.2], [.17, 2.4], [.22, 7], [.4, 9], [.5, 11], [.7, 11], [.85, 8], [.95, 3.5], [.99, 1], [1, 0]];
+function vAt(f) { for (let i = 1; i < VS.length; i++) if (VS[i][0] >= f) { const a = VS[i - 1], b = VS[i]; return lerp(a[1], b[1], (f - a[0]) / (b[0] - a[0])); } return 0; }
+function rideFrame(s) { const L = RIDE.L, u = clamp(s / L, 0, 1), p = RIDE.curve.getPointAt(u), t = RIDE.curve.getTangentAt(u); return { p, t }; }
+function placeCar() { const { p, t } = rideFrame(RIDE.s); RIDE.car.position.copy(p).y += .05; RIDE.car.lookAt(RIDE.car.position.clone().add(t)); }
+function rideCam(s, back = 1.05, up = .95, ahead = 3.2) { const a = rideFrame(Math.max(0, s - back)).p, b = rideFrame(Math.min(RIDE.L, s + ahead)).p; return { pos: a.clone().add(new THREE.Vector3(0, up, 0)), look: b.clone().add(new THREE.Vector3(0, .25, 0)) }; }
+
 const M = {
   orange: new THREE.MeshStandardMaterial({ color: 0xff7a00, roughness: .35, metalness: .1 }), dark: new THREE.MeshStandardMaterial({ color: 0x23262e, roughness: .6 }), glass: new THREE.MeshStandardMaterial({ color: 0xbfe6ff, roughness: .1, metalness: .3 }),
   white: new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: .45 }), dome: new THREE.MeshStandardMaterial({ color: 0xdff6ff, roughness: .1, metalness: .1, transparent: true, opacity: .55, emissive: 0x7fd8ff, emissiveIntensity: .25 }),
@@ -499,225 +591,315 @@ function farmer() { const g = new THREE.Group(); const body = new THREE.Mesh(new
 function dome() { const g = new THREE.Group(), d = new THREE.Mesh(new THREE.SphereGeometry(1.8 * S, 20, 10, 0, TAU, 0, Math.PI / 2), M.dome); g.add(d); const f = new THREE.Mesh(new THREE.CircleGeometry(1.7 * S, 20), M.green); f.rotation.x = -Math.PI / 2; f.position.y = .05 * S; g.add(f); return g; }
 function sensor() { const g = new THREE.Group(), p = new THREE.Mesh(new THREE.CylinderGeometry(.08 * S, .08 * S, 1.6 * S, 6), M.white); p.position.y = .8 * S; g.add(p); const r = new THREE.Mesh(new THREE.RingGeometry(.9 * S, 1.1 * S, 24), M.ring.clone()); r.rotation.x = -Math.PI / 2; r.position.y = .1 * S; g.add(r); g.userData.ring = r; return g; }
 function drone() { const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(.7 * S, .25 * S, .7 * S), M.black); g.add(body); for (const [x, z] of [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(.42 * S, .42 * S, .04 * S, 12), M.ring); r.position.set(x * S, .12 * S, z * S); g.add(r); } return g; }
-function addObjects(pl) {
-  const F = pl.fields.filter(f => !f.blob || true), near = F.slice(0, Math.min(F.length, 60)); seed = 55;
-  const nT = ST.techs.includes('auto') ? 9 : 5;
-  for (let i = 0; i < nT; i++) { const f = near[Math.floor(i * near.length / nT)]; if (!f) break; const o = tractor(); pl.objs.add(o); pl.anim.push({ o, kind: 'tr', f, ph: rnd() * TAU, sp: .35 + rnd() * .2, auto: ST.techs.includes('auto') });
-    const m = farmer(); pl.objs.add(m); pl.anim.push({ o: m, kind: 'man', f, ph: rnd() * TAU }); }
-  for (let i = 0; i < 6; i++) { const f = near[Math.floor(rnd() * near.length)]; if (!f) break; const m = farmer(); pl.objs.add(m); pl.anim.push({ o: m, kind: 'man', f, ph: rnd() * TAU }); }
-  if (ST.techs.includes('drone')) { for (let i = 0; i < 7; i++) { const f = near[Math.floor(rnd() * near.length)]; if (!f) break; const d = drone(); pl.objs.add(d); pl.anim.push({ o: d, kind: 'dr', f, ph: rnd() * TAU }); const s = sensor(); placeOn(s, f.u + f.w * .5, f.t + f.h * .5, 0); pl.objs.add(s); pl.anim.push({ o: s, kind: 'se', ph: rnd() * TAU }); } }
-  if (ST.techs.includes('dome')) { for (let i = 0; i < 6; i++) { const f = near[Math.floor(rnd() * near.length)]; if (!f) break; for (let k = 0; k < 3; k++) { const d = dome(); placeOn(d, f.u + f.w * (.25 + k * .25), f.t + f.h * .5, 0); pl.objs.add(d); } const s = sensor(); placeOn(s, f.u + f.w * .1, f.t + f.h * .2, 0); pl.objs.add(s); pl.anim.push({ o: s, kind: 'se', ph: rnd() * TAU }); } }
-  if (ST.techs.includes('water')) { for (let i = 0; i < 4; i++) { const f = near[Math.floor(rnd() * near.length)]; if (!f) break; const p = new THREE.Mesh(new THREE.CylinderGeometry(2.2 * S, 2.2 * S, .3 * S, 24), new THREE.MeshStandardMaterial({ color: 0x3fa8ff, roughness: .05, metalness: .2, emissive: 0x1f6fb0, emissiveIntensity: .4 })); placeOn(p, f.u + f.w * .5, f.t + f.h * .5, .001); pl.objs.add(p); } }
-  pl.objs.children.forEach(o => o.scale.setScalar(.001)); pl.objsBorn = performance.now();
-}
-function tickObjects(pl, t) {
-  const born = (performance.now() - (pl.objsBorn || 0)) / 1000;
-  pl.objs.children.forEach((o, i) => { if (o.userData.big) return; const k = clamp((born - i * .03) / .5, 0, 1); if (k < 1) o.scale.setScalar(Math.max(.001, (1 - Math.pow(1 - k, 3)) * (1 + Math.sin(k * Math.PI) * .25))); else if (o.scale.x !== 1) o.scale.setScalar(1); });
-  for (const a of pl.anim) {
-    const f = a.f;
-    if (a.kind === 'tr') { const s = Math.sin(t * a.sp + a.ph), u = f.u + f.w * (.5 + s * .38), tt = f.t + f.h * (.5 + Math.sin(t * a.sp * .5 + a.ph) * .25); placeOn(a.o, u, tt, 0, Math.cos(t * a.sp + a.ph) > 0 ? -Math.PI / 2 : Math.PI / 2); }
-    else if (a.kind === 'man') { const u = f.u + f.w * (.5 + Math.sin(t * .4 + a.ph) * .3), tt = f.t + f.h * (.75 + Math.cos(t * .3 + a.ph) * .15); placeOn(a.o, u, tt, 0, t * .3 + a.ph); }
-    else if (a.kind === 'dr') { const u = f.u + f.w * (.5 + Math.sin(t * .6 + a.ph) * .7), tt = f.t + f.h * (.5 + Math.cos(t * .5 + a.ph) * .7); placeOn(a.o, u, tt, .028 + Math.sin(t * 2 + a.ph) * .002, t); }
-    else if (a.kind === 'big') { const e = (performance.now() - a.born) / 1000 - a.delay, k = clamp(e / .9, 0, 1), el = k <= 0 ? .001 : k >= 1 ? 1 : 1 + Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * TAU / 3); a.o.scale.setScalar(Math.max(.001, el * a.s)); placeOn(a.o, a.u, a.t, -.01, a.h); a.o.rotateX(Math.sin(t * 1.3 + a.ph) * .07); a.o.rotateZ(Math.cos(t * 1.1 + a.ph) * .05); }
-    else if (a.kind === 'se') { const r = a.o.userData.ring, k = (t * .6 + a.ph) % 1; r.scale.setScalar(1 + k * 2.4); r.material.opacity = .9 * (1 - k); }
-  }
-}
 
 
-/* =============================================================== giant crops that pop out of the finished planet (like the poster) */
-const CM = c => new THREE.MeshStandardMaterial({ color: c, roughness: .45 });
-const MAT = { stem: CM(0x3fa82a), leaf: CM(0x2f9a2a), grain: CM(0xf4c642), wheat: CM(0xe8b04a), carrot: CM(0xff7a1a), tomato: CM(0xff3d3d), cab: CM(0x58c43a), cab2: CM(0x3aa030), trunk: CM(0x9a6a3a), crown: CM(0x35a83a), apple: CM(0xff4060), orange: CM(0xffa020) };
-function mesh(geo, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); return o; }
-function cropModel(kind, i) {
-  const g = new THREE.Group();
-  if (kind === 'rice' || kind === 'wheat') {
-    for (let s = 0; s < 3; s++) { const st = new THREE.Group(), h = .34 + s * .04, lean = (s - 1) * .25;
-      st.add(mesh(new THREE.CylinderGeometry(.007, .01, h, 6), MAT.stem, 0, h / 2, 0));
-      if (kind === 'rice') { for (let k = 0; k < 9; k++) { const a = k / 8, p = new THREE.Vector3(Math.sin(a * 1.6) * .09, h + Math.cos(a * 1.6) * .05 - .05 - a * .03, 0); const gr = mesh(new THREE.SphereGeometry(.017, 8, 6), MAT.grain, p.x, p.y, p.z); gr.scale.set(1, 1.5, 1); st.add(gr); } }
-      else { const ear = mesh(new THREE.SphereGeometry(.03, 10, 8), MAT.wheat, 0, h + .05, 0); ear.scale.set(1, 3, 1); st.add(ear); for (let k = 0; k < 5; k++) st.add(mesh(new THREE.CylinderGeometry(.002, .002, .08, 3), MAT.wheat, (k - 2) * .008, h + .14, 0)); }
-      const lf = mesh(new THREE.ConeGeometry(.02, .2, 4), MAT.leaf, .04, h * .35, 0); lf.rotation.z = -.7; st.add(lf);
-      st.rotation.z = lean; st.rotation.y = s * 2.1; g.add(st); }
-  } else if (kind === 'veg') {
-    const v = i % 3;
-    if (v === 0) { const c = mesh(new THREE.ConeGeometry(.07, .3, 14), MAT.carrot, 0, .06, 0); c.rotation.x = Math.PI; g.add(c); for (let k = 0; k < 5; k++) { const l = mesh(new THREE.ConeGeometry(.018, .18, 5), MAT.leaf, 0, .28, 0); l.rotation.z = (k - 2) * .35; l.position.x = (k - 2) * .02; g.add(l); } }
-    else if (v === 1) { g.add(mesh(new THREE.SphereGeometry(.12, 16, 12), MAT.cab, 0, .1, 0)); for (let k = 0; k < 6; k++) { const l = mesh(new THREE.SphereGeometry(.08, 10, 8), MAT.cab2, Math.cos(k) * .09, .06, Math.sin(k) * .09); l.scale.set(1, .6, 1); g.add(l); } }
-    else { g.add(mesh(new THREE.CylinderGeometry(.006, .008, .22, 5), MAT.stem, 0, .11, 0)); for (let k = 0; k < 3; k++) g.add(mesh(new THREE.SphereGeometry(.055, 14, 10), MAT.tomato, Math.cos(k * 2.1) * .06, .17 + k * .03, Math.sin(k * 2.1) * .06)); }
-  } else {
-    g.add(mesh(new THREE.CylinderGeometry(.025, .035, .22, 8), MAT.trunk, 0, .11, 0)); const cr = mesh(new THREE.IcosahedronGeometry(.16, 1), MAT.crown, 0, .32, 0); g.add(cr);
-    for (let k = 0; k < 9; k++) { const a = k * 2.4, y = .26 + (k % 3) * .06; g.add(mesh(new THREE.SphereGeometry(.03, 10, 8), k % 3 ? MAT.apple : MAT.orange, Math.cos(a) * .15, y, Math.sin(a) * .15)); }
-  }
+/* =============================================================== crop models (low-poly), merged into one mesh each */
+const CG = { blade: new THREE.ConeGeometry(.05, 1, 4), ball: new THREE.SphereGeometry(1, 12, 8), ico: new THREE.IcosahedronGeometry(1, 1), cyl: new THREE.CylinderGeometry(1, 1, 1, 8), cone: new THREE.ConeGeometry(1, 1, 10) };
+const CC = {}; [['g1', '#4fbf3a'], ['g2', '#7fd64a'], ['g3', '#2f8f2a'], ['gold', '#ffd23f'], ['wheat', '#f0c850'], ['tan', '#c9a45a'], ['red', '#ff2a4a'], ['tom', '#ff3a2a'], ['orange', '#ff7a1a'], ['cab', '#b8ec8a'], ['trunk', '#8a5a3a'], ['apple', '#e8283a'], ['yellow', '#ffd000']].forEach(([k, h]) => CC[k] = new THREE.MeshStandardMaterial({ color: h, roughness: .45 }));
+function part(geo, m, p, s, r) { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.scale.set(...s); if (r) o.rotation.set(...r); return o; }
+const GG = (...ps) => { const g = new THREE.Group(); ps.forEach(p => g.add(p)); return g; };
+const MODEL = {
+  rice: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; g.add(part(CG.blade, CC.g2, [Math.cos(a) * .06, .45, Math.sin(a) * .06], [1, .9, 1], [Math.sin(a) * .25, 0, Math.cos(a) * .25])); } for (let i = 0; i < 3; i++) { const a = i * 2.1; g.add(part(CG.ball, CC.gold, [Math.cos(a) * .16, .82, Math.sin(a) * .16], [.06, .2, .06], [Math.cos(a) * .7, 0, Math.sin(a) * .7])); } return g; },
+  wheat: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, r = .1, t = [Math.sin(a) * .16, 0, Math.cos(a) * .16]; g.add(part(CG.cyl, CC.tan, [Math.cos(a) * r, .42, Math.sin(a) * r], [.018, .84, .018], t)); g.add(part(CG.ball, CC.wheat, [Math.cos(a) * r * 1.7, .9, Math.sin(a) * r * 1.7], [.055, .17, .055], t)); } return g; },
+  tomato: () => GG(part(CG.cyl, CC.trunk, [0, .45, 0], [.025, .9, .025]), part(CG.ico, CC.g1, [0, .55, 0], [.3, .35, .3]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, CC.tom, [Math.cos(i * 1.3) * .26, .35 + i % 3 * .15, Math.sin(i * 1.3) * .26], [.1, .1, .1]))),
+  carrot: () => { const g = GG(part(CG.cone, CC.orange, [0, .12, 0], [.16, .38, .16], [Math.PI, 0, 0])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.blade, CC.g2, [Math.cos(a) * .05, .55, Math.sin(a) * .05], [1.6, .7, 1.6], [Math.sin(a) * .4, 0, Math.cos(a) * .4])); } return g; },
+  strawberry: () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CC.g1, [Math.cos(a) * .2, .14, Math.sin(a) * .2], [.22, .05, .15], [0, -a, .3])); } for (let i = 0; i < 3; i++) { const a = i * 2.1 + .3; g.add(part(CG.cone, CC.red, [Math.cos(a) * .22, .2, Math.sin(a) * .22], [.12, .24, .12], [Math.PI, 0, 0])); } return g; },
+  cabbage: () => { const g = GG(part(CG.ball, CC.cab, [0, .28, 0], [.3, .27, .3])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.ball, CC.g1, [Math.cos(a) * .27, .14, Math.sin(a) * .27], [.22, .05, .16], [0, -a, .55])); } return g; },
+  apple: () => GG(part(CG.cyl, CC.trunk, [0, .35, 0], [.07, .7, .07]), part(CG.ico, CC.g1, [0, .95, 0], [.5, .42, .5]), ...[0, 1, 2, 3, 4, 5].map(i => part(CG.ball, CC.apple, [Math.cos(i * 1.05) * .42, .8 + (i % 2) * .2, Math.sin(i * 1.05) * .42], [.1, .1, .1]))),
+  corn: () => GG(part(CG.cyl, CC.g1, [0, .6, 0], [.04, 1.2, .04]), part(CG.ball, CC.g2, [.18, .5, 0], [.28, .03, .07], [0, 0, -.5]), part(CG.ball, CC.g2, [-.18, .75, 0], [.28, .03, .07], [0, 0, .5]), part(CG.ball, CC.yellow, [.1, .85, .05], [.08, .2, .08], [0, 0, -.35]), part(CG.ball, CC.yellow, [-.1, .7, .05], [.07, .17, .07], [0, 0, .35]), part(CG.cone, CC.gold, [0, 1.28, 0], [.08, .18, .08])),
+};
+function fusedModel(a, b) {
+  const g = new THREE.Group(), m1 = MODEL[a](), m2 = MODEL[b](); m1.scale.setScalar(.9); m1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m1);
+  m2.scale.setScalar(.62); m2.position.y = bb.max.y * .62; m2.rotation.y = .8; g.add(m1, m2);
+  // a little sparkle ring so it reads as a "space" crop
+  g.add(part(new THREE.TorusGeometry(1, .06, 6, 24), new THREE.MeshStandardMaterial({ color: 0xff7ad0, roughness: .3 }), [0, bb.max.y * .55, 0], [.34, .34, .34], [Math.PI / 2 - .3, 0, 0]));
   return g;
 }
+function mergeModel(g) {
+  g.updateMatrixWorld(true); const pos = [], nor = [], col = [];
+  g.traverse(o => { if (!o.isMesh) return; const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); geo.applyMatrix4(o.matrixWorld); const p = geo.attributes.position.array, n = geo.attributes.normal.array, c = o.material.color;
+    for (let i = 0; i < p.length; i++) { pos.push(p[i]); nor.push(n[i]); } for (let i = 0; i < p.length / 3; i++) col.push(c.r, c.g, c.b); });
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  out.computeBoundingBox(); const h = out.boundingBox.max.y || 1; out.scale(1 / h, 1 / h, 1 / h); out.computeBoundingSphere(); return out;
+}
+const VC = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .45 });
+const GEO = {};
+function cropGeo(a, b) { const k = b ? a + '+' + b : a; return GEO[k] || (GEO[k] = mergeModel(b ? fusedModel(a, b) : MODEL[a]())); }
+// pictures of the crops, rendered with the same models
+const THUMB = {}; let THB = null;
+function thumbOf(a, b) {
+  const k = b ? a + '+' + b : a; if (THUMB[k]) return THUMB[k];
+  if (!THB) { const S2 = 160, rt = new THREE.WebGLRenderTarget(S2, S2); const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0x88aa99, 1.15)); const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(1, 2, 2); sc.add(dl);
+    const cv = document.createElement('canvas'); cv.width = cv.height = S2; THB = { S: S2, rt, sc, cam: new THREE.PerspectiveCamera(30, 1, .1, 50), buf: new Uint8Array(S2 * S2 * 4), cv, g: cv.getContext('2d') }; THB.id = THB.g.createImageData(S2, S2); }
+  const T = THB, Sz = T.S, m = new THREE.Mesh(cropGeo(a, b), VC); m.rotation.y = .5; T.sc.add(m); const bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new THREE.Vector3()), r = bb.getSize(new THREE.Vector3()).length() * .5;
+  T.cam.position.set(c.x, c.y + r * .7, c.z + r * 3.3); T.cam.lookAt(c); const bg = scene.background, tm = renderer.toneMapping; scene.background = null; renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setRenderTarget(T.rt); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(T.sc, T.cam); renderer.readRenderTargetPixels(T.rt, 0, 0, Sz, Sz, T.buf);
+  renderer.setRenderTarget(null); renderer.toneMapping = tm; scene.background = bg;
+  for (let y = 0; y < Sz; y++) T.id.data.set(T.buf.subarray((Sz - 1 - y) * Sz * 4, (Sz - y) * Sz * 4), y * Sz * 4); T.g.putImageData(T.id, 0, 0); T.sc.remove(m);
+  return THUMB[k] = T.cv.toDataURL('image/png');
+}
+
+/* =============================================================== fields: three zones around the front of the planet */
+const U0 = .25, T0 = .44;
+function fieldsFor(pl) {
+  const F = [], H = pl.tex.H, sea = pl.tex.pal.sea, cell = [.026, .046]; seed = 101 + ST.idx * 17;
+  const landAt = (u, t) => { const x = clamp(Math.floor(u * TW), 0, TW - 1), y = clamp(Math.floor(t * TH), 0, TH - 1); return H[y * TW + x] >= sea + .005; };
+  for (let t = .18; t < .74; t += cell[1]) for (let u = 0; u < 1; u += cell[0]) {
+    const cu = u + cell[0] / 2, ct = t + cell[1] / 2, du = (cu - U0 + 1.5) % 1 - .5, dt = (ct - T0) * 1.6, dist = Math.hypot(du, dt);
+    if (dist > .5) continue; if (!landAt(cu, ct) && !(pl.def.id === 'water' && rnd() < .45)) continue;
+    const a = Math.atan2(dt, du), zone = ((Math.floor((a + Math.PI) / TAU * 3 + .25) % 3) + 3) % 3;
+    F.push({ u, t, w: cell[0], h: cell[1], zone, dist: dist + rnd() * .03, sea: !landAt(cu, ct) });
+  }
+  F.sort((a, b) => a.dist - b.dist); return F;
+}
+function zoneCenters(F) { return [0, 1, 2].map(z => { const fs = F.filter(f => f.zone === z && f.dist > .08 && f.dist < .3); if (!fs.length) return [U0, T0]; let su = 0, st = 0; fs.forEach(f => { su += f.u + f.w / 2; st += f.t + f.h / 2; }); return [su / fs.length, st / fs.length]; }); }
+function paintField(pl, f, stage, d) {   // stage: 0 plowed, 1 growing, 2 ripe
+  const g = pl.tex.col.getContext('2d'), x = f.u * TW, y = f.t * TH, w = f.w * TW, h = f.h * TH, gap = Math.max(1.2, w * .07);
+  g.save(); g.beginPath(); g.rect(x + gap, y + gap, w - gap * 2, h - gap * 2); g.clip();
+  seed = Math.floor(f.u * 7919 + f.t * 104729) + 3; const sp = .35 + rnd() * .3, vert = rnd() < .5;
+  const parts = vert ? [[x, y, w * sp, h], [x + w * sp, y, w * (1 - sp), h]] : [[x, y, w, h * sp], [x, y + h * sp, w, h * (1 - sp)]];
+  const base = f.sea && stage < 2 ? '#6fb8d0' : stage === 0 ? d.soil : stage === 1 ? d.leaf : d.ripe, row = stage === 0 ? 'rgba(40,25,10,.35)' : stage === 1 ? 'rgba(255,255,255,.28)' : 'rgba(255,255,220,.3)';
+  for (const [px, py, pw, ph] of parts) { const rot = rnd() < .5, tone = .9 + rnd() * .2; g.fillStyle = base; g.fillRect(px, py, pw, ph); g.fillStyle = `rgba(${tone > 1 ? '255,255,255' : '0,0,0'},${Math.abs(tone - 1) * .9})`; g.fillRect(px, py, pw, ph);
+    g.fillStyle = row; const step = Math.max(1.5, Math.min(pw, ph) * .17); if (rot) for (let yy = py; yy < py + ph; yy += step) g.fillRect(px, yy, pw, step * .4); else for (let xx = px; xx < px + pw; xx += step) g.fillRect(xx, py, step * .4, ph);
+    if (stage === 2 && d.dot) { const n = Math.floor(pw * ph / 7); for (let i = 0; i < n; i++) { g.fillStyle = i % 4 ? d.dot : '#ff9ad0'; g.beginPath(); g.arc(px + rnd() * pw, py + rnd() * ph, .9, 0, TAU); g.fill(); } }
+    g.fillStyle = 'rgba(60,45,30,.45)'; g.fillRect(px + pw - .6, py, .6, ph); g.fillRect(px, py + ph - .6, pw, .6); }
+  g.restore();
+}
+function resetFarm(pl) { pl.tex.col.getContext('2d').putImageData(pl.tex.base, 0, 0); pl.map.needsUpdate = true; while (pl.objs.children.length) pl.objs.remove(pl.objs.children[0]); pl.anim = []; }
+
+
+/* =============================================================== the growing film: plow, sow, watch, harvest */
+const _o = new THREE.Object3D();
+function stripeTex() { const c = document.createElement('canvas'); c.width = 64; c.height = 16; const g = c.getContext('2d'); g.fillStyle = '#3a4250'; g.fillRect(0, 0, 64, 16); g.fillStyle = '#5a6478'; for (let x = 0; x < 64; x += 16) g.fillRect(x, 0, 6, 16); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 1); return t; }
+function rocket() { const g = new THREE.Group(), wh = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .35 }), orr = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: .35 });
+  g.add(part(CG.cyl, wh, [0, 1.6 * S, 0], [.9 * S, 3.2 * S, .9 * S]), part(CG.cone, orr, [0, 3.8 * S, 0], [.9 * S, 1.3 * S, .9 * S]), part(new THREE.TorusGeometry(1, .18, 6, 20), orr, [0, 2.2 * S, 0], [.92 * S, .92 * S, .92 * S], [Math.PI / 2, 0, 0]));
+  for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; g.add(part(CG.cone, orr, [Math.cos(a) * 1 * S, .5 * S, Math.sin(a) * 1 * S], [.35 * S, 1 * S, .35 * S])); } return g; }
+function buildFarm(pl) {
+  resetFarm(pl); pl.fields = fieldsFor(pl); const F = pl.fields, ZC = zoneCenters(F); pl.zc = ZC; const M3 = ST.mixes; seed = 777;
+  pl.crops = [0, 1, 2].map(z => { const fs = F.filter(f => f.zone === z && f.dist < .34), n = Math.min(30, fs.length * 2), im = new THREE.InstancedMesh(cropGeo(M3[z].a, M3[z].b), VC, Math.max(1, n)); im.frustumCulled = false;
+    const spots = []; for (let i = 0; i < n; i++) { const f = fs[Math.floor(i / 2) % fs.length]; spots.push([f.u + f.w * (.2 + rnd() * .6), f.t + f.h * (.2 + rnd() * .6), rnd() * TAU, .028 + rnd() * .012]); }
+    im.userData.spots = spots; pl.objs.add(im); return im; });
+  const inZone = z => F.filter(f => f.zone === z && f.dist < .3);
+  [0, 1, 2].forEach(z => { const fs = inZone(z); for (let i = 0; i < 2; i++) { const f = fs[Math.floor(rnd() * fs.length)]; if (!f) continue; const o = tractor(); pl.objs.add(o); pl.anim.push({ o, kind: 'tr', f, ph: rnd() * TAU, sp: .4 + rnd() * .2 });
+    const m = farmer(); pl.objs.add(m); pl.anim.push({ o: m, kind: 'man', f, ph: rnd() * TAU }); const m2 = farmer(); pl.objs.add(m2); pl.anim.push({ o: m2, kind: 'man', f: fs[Math.floor(rnd() * fs.length)], ph: rnd() * TAU }); } });
+  const sprayM = new THREE.MeshBasicMaterial({ color: 0x8fe8ff, transparent: true, opacity: .35, depthWrite: false });
+  inZone(1).slice(0, 40).filter((_, i) => i % 7 === 0).slice(0, 5).forEach(f => { const d = drone(); d.userData.sc = 2.3; const cone = new THREE.Mesh(new THREE.ConeGeometry(.9 * S, 2.2 * S, 12, 1, true), sprayM); cone.position.y = -1.2 * S; d.add(cone); pl.objs.add(d); pl.anim.push({ o: d, kind: 'dr', f, ph: rnd() * TAU });
+    const s = sensor(); placeOn(s, f.u + f.w * .5, f.t + f.h * .5, 0); pl.objs.add(s); pl.anim.push({ o: s, kind: 'se', ph: rnd() * TAU }); });
+  // conveyor belt to the space delivery rocket
+  const cv = new THREE.Group(), [cu, ct] = ZC[2]; placeOn(cv, cu, ct, .003, .5); pl.objs.add(cv); pl.conv = cv;
+  const dark = new THREE.MeshStandardMaterial({ color: 0x2a303a, roughness: .6 }), st = stripeTex(), belt = new THREE.Mesh(new THREE.BoxGeometry(.24, .004, .026), new THREE.MeshStandardMaterial({ map: st, roughness: .5 }));
+  belt.position.y = .012; cv.add(belt); cv.add(part(new THREE.BoxGeometry(1, 1, 1), dark, [0, .006, 0], [.245, .008, .03]));
+  for (let x = -.11; x <= .111; x += .055) for (const z of [-.012, .012]) cv.add(part(CG.cyl, dark, [x, .003, z], [.002, .008, .002]));
+  for (const z of [-.016, .016]) cv.add(part(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: .4 }), [0, .016, z], [.245, .004, .003]));
+  const rk = rocket(); rk.scale.setScalar(1.6); rk.position.set(.15, 0, 0); cv.add(rk); const dm = dome(); dm.scale.setScalar(1.5); dm.position.set(-.15, 0, 0); cv.add(dm);
+  pl.items = []; for (let i = 0; i < 10; i++) { const k = M3[i % 3], m = new THREE.Mesh(cropGeo(k.a, k.b), VC); m.scale.setScalar(.014); cv.add(m); pl.items.push(m); }
+  const hv = tractor(); hv.scale.setScalar(1.5); cv.add(hv); pl.harv = hv; pl.belt = st;
+  pl.objsBorn = performance.now(); pl.objs.children.forEach(o => { if (o !== cv && !o.isInstancedMesh) o.scale.setScalar(.001); });
+}
+function tickFarm(pl, t, dt) {
+  const born = (performance.now() - (pl.objsBorn || 0)) / 1000;
+  pl.objs.children.forEach((o, i) => { if (o.isInstancedMesh || o === pl.conv || o.userData.big) return; const k = clamp((born - i * .02) / .5, 0, 1); o.scale.setScalar(Math.max(.001, (o.userData.sc || 1) * (1 - Math.pow(1 - k, 3)) * (1 + Math.sin(k * Math.PI) * .25))); });
+  for (const a of pl.anim) { const f = a.f;
+    if (a.kind === 'tr') { const s = Math.sin(t * a.sp + a.ph); placeOn(a.o, f.u + f.w * (.5 + s * .38), f.t + f.h * (.5 + Math.sin(t * a.sp * .5 + a.ph) * .25), 0, Math.cos(t * a.sp + a.ph) > 0 ? -Math.PI / 2 : Math.PI / 2); }
+    else if (a.kind === 'man') { placeOn(a.o, f.u + f.w * (.5 + Math.sin(t * .4 + a.ph) * .3), f.t + f.h * (.75 + Math.cos(t * .3 + a.ph) * .15), Math.abs(Math.sin(t * 5 + a.ph)) * .004, t * .3 + a.ph); }
+    else if (a.kind === 'dr') { placeOn(a.o, f.u + f.w * (.5 + Math.sin(t * .6 + a.ph) * .9), f.t + f.h * (.5 + Math.cos(t * .5 + a.ph) * .9), .045 + Math.sin(t * 2 + a.ph) * .003, t); }
+    else if (a.kind === 'se') { const r = a.o.userData.ring, k = (t * .6 + a.ph) % 1; r.scale.setScalar(1 + k * 2.4); r.material.opacity = .9 * (1 - k); }
+    else if (a.kind === 'big') { const e = (performance.now() - a.born) / 1000 - a.delay, k = clamp(e / .9, 0, 1), el = k <= 0 ? .001 : k >= 1 ? 1 : 1 + Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * TAU / 3); a.o.scale.setScalar(Math.max(.001, el * a.s)); placeOn(a.o, a.u, a.t, -.01, a.h); a.o.rotateX(Math.sin(t * 1.3 + a.ph) * .07); a.o.rotateZ(Math.cos(t * 1.1 + a.ph) * .05); }
+  }
+  if (pl.items) { pl.belt.offset.x -= dt * .9; pl.items.forEach((m, i) => { const x = ((t * .045 + i / pl.items.length) % 1) * .26 - .13; m.position.set(x, .014, 0); m.rotation.y = t + i; m.visible = MOV && MOV.e > 14; });
+    const hx = -.1 + Math.sin(t * .35) * .02; pl.harv.position.set(hx, 0, .05); pl.harv.rotation.y = Math.PI / 2; }
+}
+function growCrops(pl, gz) { pl.crops.forEach((im, z) => { const g = gz[z]; im.userData.spots.forEach(([u, t, h, s], i) => { placeOn(_o, u, t, -.002, h); _o.scale.setScalar(Math.max(.0001, g * s * (g < 1 ? 1 : 1))); _o.updateMatrix(); im.setMatrixAt(i, _o.matrix); }); im.instanceMatrix.needsUpdate = true; }); }
 function addBigCrops(pl) {
-  const spots = [[.25, .36], [.16, .46], [.34, .47], [.21, .6], [.31, .28], [.12, .32], [.38, .62], [.27, .53], [.08, .55], [.42, .38]]; seed = 303; const now = performance.now();
-  spots.forEach(([u, t], i) => { const kind = ST.layout === 'mix' && i % 3 === 2 ? 'rice' : ST.crop; const o = cropModel(kind, i); o.userData.big = true; o.scale.setScalar(.001); pl.objs.add(o); pl.anim.push({ o, kind: 'big', u, t, h: rnd() * TAU, s: .45 + rnd() * .3, ph: rnd() * TAU, born: now, delay: i * .12 }); });
+  const spots = [[.25, .36], [.15, .45], [.35, .46], [.21, .6], [.31, .28], [.12, .31], [.38, .62], [.27, .52], [.07, .56], [.43, .38]]; seed = 303; const now = performance.now();
+  spots.forEach(([u, t], i) => { const k = ST.mixes[i % 3], o = new THREE.Mesh(cropGeo(k.a, k.b), VC); o.userData.big = true; o.scale.setScalar(.001); pl.objs.add(o); pl.anim.push({ o, kind: 'big', u, t, h: rnd() * TAU, s: .2 + rnd() * .12, ph: rnd() * TAU, born: now, delay: i * .12 }); });
   Snd.fanfare();
 }
+// camera helpers in the planet's frame
+function wp(u, t, lift = 0) { return cur.spin.localToWorld(surf(u, t, lift)); }
+function frameAtUV(u, t) { const c = cur.grp.position, p = wp(u, t), n = p.clone().sub(c).normalize(), tan = new THREE.Vector3().crossVectors(n, UPV).normalize(), bit = new THREE.Vector3().crossVectors(tan, n).normalize(); return { c, p, n, tan, bit }; }
+let MOV = null;
+const SHOTS = [
+  { t: 0, cap: 'たがやす', sub: () => 'クボタの自動運転トラクターと、みんなで' },
+  { t: 5, cap: 'めがでた！', sub: () => ST.mixes.map(m => m.n).join('・') + 'が育ちはじめた' },
+  { t: 10, cap: 'みまもる', sub: () => 'ドローンとセンサーが、水と育ちをチェック' },
+  { t: 15, cap: 'しゅうかく', sub: () => 'ベルトコンベアで、宇宙便へ' },
+  { t: 20, cap: 'できた！', sub: () => `惑星「${ST.pname}」の農場が完成！` },
+];
+function setShot(i) { const s = SHOTS[i]; const el = $('#movT'); el.textContent = s.cap; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); $('#movS').textContent = s.sub(); if (i && i < 4) flashW(.85, 380); if (i) Snd.chime(); }
+function flashW(a = .9, ms = 500) { $('#flash').animate([{ opacity: a }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }); }
+function startMovie() {
+  screen('s-final', 'movie', true); step(-1); $('#finTop').classList.remove('on'); $('#finBot').classList.remove('on');
+  $('#cropBar').innerHTML = ST.mixes.map(m => `<div class="cchip"><img src="${thumbOf(m.a, m.b)}" alt=""><b>${m.n}</b></div>`).join('');
+  const pl = cur; pl.spin.rotation.y = 0; pl.turn = null; autoSpin = 0; buildFarm(pl); growCrops(pl, [0, 0, 0]);
+  MOV = { t0: performance.now(), e: 0, i: 0, j: 0, ripe: false, big: false, shot: -1, last: 0 }; camMode = 'movie'; Snd.fanfare();
+}
+function tickMovie(now) {
+  const M = MOV, pl = cur, e = (now - M.t0) / 1000, N = pl.fields.length; M.e = e;
+  const sh = SHOTS.reduce((a, s, i) => e >= s.t ? i : a, 0); if (sh !== M.shot) { M.shot = sh; setShot(sh); }
+  let ch = false; const want = Math.floor(clamp(e / 4.2, 0, 1) * N); while (M.i < want) { paintField(pl, pl.fields[M.i], 0, ST.mixes[pl.fields[M.i].zone]); M.i++; ch = true; if (M.i % 8 === 0) Snd.pop(); }
+  const want2 = Math.floor(clamp((e - 5) / 4, 0, 1) * N); while (M.j < want2) { paintField(pl, pl.fields[M.j], 1, ST.mixes[pl.fields[M.j].zone]); M.j++; ch = true; }
+  if (e > 15 && !M.ripe) { M.ripe = true; pl.fields.forEach(f => paintField(pl, f, 2, ST.mixes[f.zone])); ch = true; }
+  if (ch && now - M.last > 80) { pl.map.needsUpdate = true; M.last = now; }
+  growCrops(pl, [0, 1, 2].map(z => clamp((e - 5.4 - z * .5) / 4, 0, 1) * .55 + clamp((e - 10) / 4.5, 0, 1) * .5));
+  if (e > 20.4 && !M.big) { M.big = true; addBigCrops(pl); }
+  // camera
+  const ZC = pl.zc, c = pl.grp.position; let pos, look, up = UPV.clone();
+  if (e < 5) { const k = e / 5, F0 = frameAtUV(U0, T0); pos = c.clone().add(F0.n.clone().multiplyScalar(3.2 - k * .5)).add(F0.tan.clone().multiplyScalar(-.9 + k * .4)).add(new THREE.Vector3(0, .9, 0)); look = c.clone().add(F0.n.clone().multiplyScalar(.3)); }
+  else if (e < 10) { const k = (e - 5) / 5, F1 = frameAtUV(...ZC[0]); pos = F1.p.clone().add(F1.n.clone().multiplyScalar(.13 - k * .02)).add(F1.tan.clone().multiplyScalar(-.42 + k * .1)); look = F1.p.clone().add(F1.n.clone().multiplyScalar(.04)).add(F1.tan.clone().multiplyScalar(.15)); up = F1.n; }
+  else if (e < 15) { const k = (e - 10) / 5, F2 = frameAtUV(...ZC[1]), a = k * .7 - .35, dir = F2.tan.clone().multiplyScalar(Math.cos(a)).add(F2.bit.clone().multiplyScalar(Math.sin(a))); pos = F2.p.clone().add(F2.n.clone().multiplyScalar(.1)).add(dir.clone().multiplyScalar(-.3)); look = F2.p.clone().add(F2.n.clone().multiplyScalar(.035)).add(dir.clone().multiplyScalar(.05)); up = F2.n; }
+  else if (e < 20) { const k = (e - 15) / 5, cv = pl.conv; cv.updateMatrixWorld(true); const cc = cv.localToWorld(new THREE.Vector3(0, 0, 0)), n = cc.clone().sub(c).normalize(), ax = cv.localToWorld(new THREE.Vector3(1, 0, 0)).sub(cc).normalize(), bx = cv.localToWorld(new THREE.Vector3(0, 0, 1)).sub(cc).normalize();
+    pos = cc.clone().add(n.clone().multiplyScalar(.085)).add(bx.clone().multiplyScalar(.28)).add(ax.clone().multiplyScalar(-.08 + k * .1)); look = cc.clone().add(n.clone().multiplyScalar(.015)).add(ax.clone().multiplyScalar(-.01 + k * .06)); up = n; }
+  else { const k = ease(clamp((e - 20) / 4, 0, 1)), cv = pl.conv, cc = cv.localToWorld(new THREE.Vector3(0, 0, 0)), n = cc.clone().sub(c).normalize(), bx = cv.localToWorld(new THREE.Vector3(0, 0, 1)).sub(cc).normalize();
+    const p0 = cc.clone().add(n.clone().multiplyScalar(.085)).add(bx.clone().multiplyScalar(.28)), p1 = c.clone().add(new THREE.Vector3(0, -.3, fitD(.9))); pos = p0.lerp(p1, k); look = cc.clone().lerp(c.clone().add(new THREE.Vector3(0, -.3, 0)), k); up = n.clone().lerp(UPV, k).normalize();
+    if (e > 22) { sparks.visible = true; sparks.position.copy(c); sparks.material.opacity = clamp((e - 22) / 2, 0, 1) * .9; }
+    if (e > 24.5 && !M.done) { M.done = true; finale(); } }
+  camera.position.copy(pos); camera.up.copy(up); camera.lookAt(look);
+}
+
 
 /* =============================================================== views */
-let W = 1, H = 1;
+let W = 1, H = 1, camMode = 'start';
+const T18 = Math.tan(18 * Math.PI / 180);
 const VIEW = { cur: { y: 0, f: .78 }, to: { y: 0, f: .78 } };
-function setView(y, f) { VIEW.to = { y, f }; }   // f: planet radius / half the narrow side of the window
-const fitD = f => 1 / (f * Math.tan(18 * Math.PI / 180) * Math.min(1, camera.aspect));
+function setView(y, f) { VIEW.to = { y, f }; }
+const fitD = f => 1 / (f * T18 * Math.min(1, camera.aspect));
+const galD = () => Math.max(3.9 / T18, 3.2 / (T18 * camera.aspect));
 function resize() { const w = WIN.clientWidth, h = WIN.clientHeight; if (w === W && h === H) return; W = w; H = h; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); drawBg(W, H); }
-const PL = []; let cur = null, autoSpin = .08, drag = null, flyCam = null, carousel = false, grow = null;
-function showPlanet(i) { cur = PL[i]; cur.grp.visible = true; }
-
-/* =============================================================== screens */
-const STEPS = ['惑星をさがす', '惑星をえらぶ', '契約する', '農業をはじめる', '完成！'];
+const PL = []; let cur = null, autoSpin = .08, drag = null;
+const FOC = new THREE.Vector3(0, 0, -1); let DIST = 20;
+const STEPS = ['惑星をさがす', '契約する', '名前をつける', '宇宙やさい', '完成！'];
 function step(i) { $('#stepChip').innerHTML = i < 0 ? '' : `<b>STEP ${i + 1}/5</b>${STEPS[i]}`; }
 function screen(id, view, full = false) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); document.body.dataset.v = view || id.replace('s-', ''); document.body.classList.toggle('full', full); resize(); }
-// rainbow stripe from the poster
 { const pal = ['#5f5bfa', '#ff3fb4', '#3bfe28', '#a6f5ff', '#ffe600', '#ff8000', '#c86ee8', '#7af0b0', '#ff9fd0', '#fff36a', '#57c8ff', '#ff5a5a', '#d8ff4a']; seed = 12; let h = ''; for (let i = 0; i < 46; i++) h += `<i style="background:${pal[Math.floor(rnd() * pal.length)]};flex-grow:${(.6 + rnd() * 1.4).toFixed(2)}"></i>`; $('#stripe').innerHTML = h; }
 
-function goHome() { screen('s-home'); step(0); setView(-.04, .74); autoSpin = .1; }
-$('#bFind').onclick = () => goList();
-
-function meterRow(k, v) { return `<span>${k}</span><div class="bar"><i style="width:${v * 20}%"></i></div><em>${'★'.repeat(v)}${'☆'.repeat(5 - v)}</em>`; }
-function renderCard() {
-  const p = PLANETS[ST.idx], c = $('#card');
-  c.innerHTML = `<div class="badgeNew">${p.badge}</div>
-  <div class="head"><div><div class="en">${p.en}</div><h2 class="pop">${p.name}</h2></div><div class="price"><span class="n">${p.price}</span><span class="u pop">万宇宙円</span><small>土地面積 ${p.land}km²</small></div></div>
-  <div class="c">${p.catch}</div>
-  <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}<span class="tag o">おすすめ：${CROPS[p.rec].n}</span></div>
-  <div class="meters">${Object.entries(p.m).map(([k, v]) => meterRow(k, v)).join('')}</div>
-  <div class="row2"><button class="btn sub" id="bCmp2">くらべる</button><button class="btn" id="bDetail">この惑星を見学する</button></div>`;
-  $('#bCmp2').onclick = openCmp; $('#bDetail').onclick = goDetail;
-  $('#lcn').textContent = ST.idx + 1; document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i === ST.idx));
+/* ---------------------------------------------------------------- 0. start + ride */
+function goStart() { screen('s-start'); step(-1); camMode = 'start'; }
+$('#bGo').onclick = () => startRide();
+function startRide() { screen('', 'ride', true); camMode = 'ride'; RIDE.s = 0; RIDE.t0 = performance.now(); Snd.go(); }
+$('#skip').onclick = () => { RIDE.s = RIDE.L; };
+function tickRide(dt) {
+  const f = RIDE.s / RIDE.L; RIDE.v = lerp(RIDE.v, vAt(f), 1 - Math.pow(.05, dt)); RIDE.s = Math.min(RIDE.L, RIDE.s + Math.max(.3, RIDE.v) * dt); placeCar(); Snd.wind(RIDE.v / 11);
+  if (f > .48 && f < .72) RIDE.rings.forEach((r, i) => { const d = r.position.distanceTo(camera.position); if (d < 1.2 && !r.userData.hit) { r.userData.hit = true; Snd.ring(i); } });
+  const c = rideCam(RIDE.s); camera.position.copy(c.pos); camera.up.copy(UPV); camera.lookAt(c.look);
+  if (RIDE.s >= RIDE.L - .02) { Snd.wind(0); camMode = 'rise'; RIDE.rise = { t0: performance.now(), p0: camera.position.clone(), l0: c.look.clone() }; flashW(.6, 700); setTimeout(goGalaxy, 2300); }
 }
-function goList() { screen('s-list'); step(1); setView(0, .62); autoSpin = .12; carousel = true; PL.forEach(p => p.grp.visible = true); renderCard(); }
-function swapTo(i) { if (i === ST.idx) return; ST.idx = (i + 3) % 3; $('#card').classList.add('swap'); Snd.swipe(); showPlanet(ST.idx); setTimeout(() => { renderCard(); $('#card').classList.remove('swap'); }, 200); }
-$('#prev').onclick = () => swapTo((ST.idx + 2) % 3);
-$('#next').onclick = () => swapTo((ST.idx + 1) % 3);
-let sx = null, sy = 0; $('#gl').addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; drag = { x: e.clientX, r: cur ? cur.spin.rotation.y : 0 }; });
-addEventListener('pointermove', e => { if (drag && cur && !flyCam && !grow) cur.spin.rotation.y = drag.r + (e.clientX - drag.x) * .008; });
-addEventListener('pointerup', e => { if (sx != null && document.body.dataset.v === 'list' && Math.abs(e.clientX - sx) > 60 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) { if (cur) cur.spin.rotation.y = drag.r; swapTo((ST.idx + (e.clientX < sx ? 1 : 2)) % 3); } sx = null; drag = null; });
+function tickRise(now) { const R = RIDE.rise, k = ease(clamp((now - R.t0) / 2300, 0, 1)), p1 = new THREE.Vector3(0, .3, galD()), l1 = new THREE.Vector3(0, 0, -1); camera.position.copy(R.p0.clone().lerp(p1, k)); camera.up.copy(UPV); camera.lookAt(R.l0.clone().lerp(l1, k)); }
+
+/* ---------------------------------------------------------------- 1. the galaxy: find your planet */
+function goGalaxy() { screen('', 'galaxy', true); step(0); camMode = 'galaxy'; Snd.chime();
+  $('#tags').innerHTML = PLANETS.map((p, i) => `<div class="ptag" data-i="${i}"><b>FOR SALE</b><span>${p.name}</span><small>${p.price}万宇宙円</small></div>`).join('') + DECOR.filter(d => d.userData.sold).map(() => '<div class="stag">売約済み</div>').join('');
+  $('#tags').querySelectorAll('.ptag').forEach(b => b.onclick = () => goTour(+b.dataset.i)); }
+function tickGalaxy(t) { const d = galD(); camera.position.set(Math.sin(t * .2) * .25, .3 + Math.sin(t * .27) * .15, d); camera.up.copy(UPV); camera.lookAt(0, 0, -1); }
+const _v = new THREE.Vector3();
+function toScreen(p) { _v.copy(p).project(camera); return { x: (_v.x + 1) / 2 * W, y: (1 - _v.y) / 2 * H, ok: _v.z < 1 && Math.abs(_v.x) < 1.1 && Math.abs(_v.y) < 1.1 }; }
+function tickTags() { const v = document.body.dataset.v; if (v !== 'galaxy') return; const tags = $('#tags').children; let k = 0;
+  PL.forEach((p, i) => { const s = toScreen(p.grp.position.clone().add(new THREE.Vector3(0, 1.15, 0))), e = tags[k++]; e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; e.style.display = s.ok ? '' : 'none'; });
+  DECOR.filter(d => d.userData.sold).forEach(d => { const s = toScreen(d.position.clone().add(new THREE.Vector3(0, d.scale.y * .4, 0))), e = tags[k++]; e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; e.style.display = s.ok ? '' : 'none'; }); }
+const ray = new THREE.Raycaster();
+$('#gl').addEventListener('click', e => { if (document.body.dataset.v !== 'galaxy') return; const r = WIN.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / W * 2 - 1, y: -(e.clientY - r.top) / H * 2 + 1 }, camera);
+  const hit = ray.intersectObjects(PL.map(p => p.mesh))[0]; if (hit) goTour(PL.findIndex(p => p.mesh === hit.object)); });
+
+/* ---------------------------------------------------------------- 2. tour: look at the planet up close */
+function findPins(pl) {
+  const H2 = pl.tex.H, sea = pl.tex.pal.sea, targets = [[.19, .38], [.31, .47], [.23, .58]];
+  pl.pinPos = pl.def.pins.map(([label, kind], i) => { let best = null, bd = 9; seed = 50 + i;
+    for (let k = 0; k < 900; k++) { const u = .1 + rnd() * .3, t = .3 + rnd() * .32, h = H2[Math.floor(t * TH) * TW + Math.floor(u * TW)];
+      const ok = kind === 'sea' ? h < sea - .02 : kind === 'land' ? h > sea + .02 && h < sea + .16 : kind === 'high' ? h > sea + .22 : true; if (!ok) continue; const d = Math.hypot(u - targets[i][0], t - targets[i][1]); if (d < bd) { bd = d; best = [u, t]; } }
+    const [u, t] = best || targets[i]; return { label, local: surf(u, t, kind === 'cloud' ? .04 : .005) }; });
+}
+function goTour(i) {
+  if (cur !== PL[i]) { ST.idx = i; cur = PL[i]; } $('#tags').innerHTML = ''; cur.turn = { from: cur.spin.rotation.y, to: Math.round(cur.spin.rotation.y / TAU) * TAU, t: 0 };
+  screen('s-tour', 'tour'); step(0); camMode = 'orbit'; setView(0, .74); autoSpin = .1; Snd.swipe();
+  const p = PLANETS[i]; $('#pins').innerHTML = cur.pinPos.map(q => `<div class="pin"><span>${q.label}</span><i></i><u></u></div>`).join('');
+  const best = k => Math.max(...PLANETS.map(q => q.m[k]));
+  $('#tour').innerHTML = `<div class="top"><div><div class="lil" style="color:var(--lilac);font-size:13px">${p.en}</div><h2 class="pop">${p.name}</h2></div><div class="price"><span class="n">${p.price}</span><span class="u pop">万宇宙円</span></div></div>
+    <div class="c">${p.catch}</div>
+    <div class="icons">${Object.entries(p.m).map(([k, v]) => `<div class="${v === best(k) ? 'hi' : ''}"><i>${ICON[k]}</i>${k}<em>${'★'.repeat(v)}${'☆'.repeat(5 - v)}</em></div>`).join('')}</div>
+    <div class="trow"><button class="btn ghost" id="tPrev">‹</button><button class="btn" id="bBuy">この惑星にする！</button><button class="btn ghost" id="tNext">›</button></div>`;
+  $('#tPrev').onclick = () => goTour((ST.idx + 2) % 3); $('#tNext').onclick = () => goTour((ST.idx + 1) % 3); $('#bBuy').onclick = openContract;
+}
+function tickPins() { if (document.body.dataset.v !== 'tour' || !cur) return; const pins = $('#pins').children; cur.spin.updateMatrixWorld(true);
+  cur.pinPos.forEach((q, i) => { const w = cur.spin.localToWorld(q.local.clone()), n = w.clone().sub(cur.grp.position).normalize(), vis = n.dot(camera.position.clone().sub(w).normalize()) > .3, s = toScreen(w), e = pins[i]; if (!e) return;
+    e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; e.style.opacity = vis ? 1 : 0; }); }
+let sx = null, sy = 0;
+$('#gl').addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; if (camMode === 'orbit' && cur) drag = { x: e.clientX, r: cur.spin.rotation.y }; });
+addEventListener('pointermove', e => { if (drag && cur && camMode === 'orbit' && document.body.dataset.v === 'tour') cur.spin.rotation.y = drag.r + (e.clientX - drag.x) * .008; });
+addEventListener('pointerup', () => { sx = null; drag = null; });
 
 function openCmp() {
   const best = k => Math.max(...PLANETS.map(p => p.m[k]));
   $('#cmpT').innerHTML = `<thead><tr><th></th>${PLANETS.map(p => `<th><i class="orbB"></i>${p.name}</th>`).join('')}</tr></thead><tbody>
-    ${['日当たり', '水', '土', '平地'].map(k => `<tr><td>${k}</td>${PLANETS.map(p => `<td class="${p.m[k] === best(k) ? 'best' : ''}">${'★'.repeat(p.m[k])}</td>`).join('')}</tr>`).join('')}
-    <tr><td>農地面積</td>${PLANETS.map(p => `<td>${p.farm}km²</td>`).join('')}</tr><tr><td>地球から</td>${PLANETS.map(p => `<td>${p.ly}</td>`).join('')}</tr>
-    <tr><td>おすすめ</td>${PLANETS.map(p => `<td>${CROPS[p.rec].n}</td>`).join('')}</tr>
+    ${Object.keys(ICON).map(k => `<tr><td>${ICON[k]} ${k}</td>${PLANETS.map(p => `<td class="${p.m[k] === best(k) ? 'best' : ''}">${'★'.repeat(p.m[k])}</td>`).join('')}</tr>`).join('')}
+    <tr><td>地球から</td>${PLANETS.map(p => `<td>${p.ly}</td>`).join('')}</tr>
     <tr><td>価格</td>${PLANETS.map(p => `<td><span class="pn">${p.price}</span><br><small>万宇宙円</small></td>`).join('')}</tr>
     <tr><td></td>${PLANETS.map((p, i) => `<td><button class="btn" style="height:32px;font-size:12px;padding:0 6px;box-shadow:0 2px 0 var(--orange)" data-i="${i}">見る</button></td>`).join('')}</tr></tbody>`;
-  $('#cmp').classList.add('on'); $('#cmpT').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { $('#cmp').classList.remove('on'); swapTo(+b.dataset.i); });
+  $('#cmp').classList.add('on'); $('#cmpT').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { $('#cmp').classList.remove('on'); goTour(+b.dataset.i); });
 }
-$('#bCmp').onclick = openCmp; $('#cmpX').onclick = () => $('#cmp').classList.remove('on');
-$('#cmp').onclick = e => { if (e.target.id === 'cmp') $('#cmp').classList.remove('on'); };
+$('#bCmp').onclick = openCmp; $('#cmpX').onclick = () => $('#cmp').classList.remove('on'); $('#cmp').onclick = e => { if (e.target.id === 'cmp') $('#cmp').classList.remove('on'); };
 
-function orbitSVG(i) {   // the poster's little map: dotted orbits and "ココです"
-  const pos = [[30, 74], [92, 38], [84, 96]][i];
-  return `<svg viewBox="0 0 116 116"><defs><radialGradient id="og"><stop offset="0" stop-color="#ff4fd2"/><stop offset=".3" stop-color="#ffb36a"/><stop offset=".5" stop-color="#fff36a"/><stop offset=".75" stop-color="#9dffa8"/><stop offset="1" stop-color="#7ff0ff" stop-opacity="0"/></radialGradient></defs>
-  ${[18, 32, 46, 56].map(r => `<circle cx="58" cy="58" r="${r}" fill="none" stroke="#2a5a4a" stroke-width=".8" stroke-dasharray="1.5 2.5"/>`).join('')}
-  <circle cx="58" cy="58" r="7" fill="url(#og)"/><circle cx="96" cy="70" r="6" fill="url(#og)"/><circle cx="20" cy="40" r="5" fill="url(#og)"/>
-  <circle cx="${pos[0]}" cy="${pos[1]}" r="9" fill="url(#og)" stroke="#3bfe28" stroke-width="2"/>
-  <g transform="translate(${pos[0] < 60 ? pos[0] + 4 : pos[0] - 50},${pos[1] - 26})"><rect width="44" height="14" rx="3" fill="#3bfe28"/><text x="22" y="10.5" font-size="8.5" text-anchor="middle" fill="#fff" font-family="Mochiy Pop One,sans-serif">ココです</text></g></svg>`;
-}
-function goDetail() {
-  const p = PLANETS[ST.idx]; ST.planet = p; carousel = false; screen('s-detail'); step(2); setView(0, .66); autoSpin = .06;
-  $('#detail').innerHTML = `<div class="dHead"><div><div class="en lil" style="color:var(--lilac);font-size:13px">${p.en} ─ No.${String(ST.idx + 1).padStart(3, '0')}</div><div class="ttl pop">${p.name}</div></div><span class="tag p">現地見学 受付中</span></div>
-  <div class="dTop">${orbitSVG(ST.idx)}<div><div class="dPrice"><span class="k">1 PLANET </span><span class="n">${p.price}</span><span class="x">（宇宙込）</span><br><span class="u">万宇宙円</span></div>
-  <div class="free"><div class="c">無料<br>体験</div><span>農業初心者も安心。<br>開拓から栽培までサポート！</span></div></div></div>
-  <div class="sq"><span>土地面積：<b>${p.land}km²</b></span><span>農地面積：<b>${p.farm}km²</b></span><span>所在地：<b>${p.loc}</b></span><span>地球から：<b>${p.ly}</b></span><span>最寄り宇宙港：<b>${p.port}</b></span><span>水資源：<b>${p.water}</b></span><span>土壌：<b>${p.soil}</b></span><span>栽培区画：<b>${p.plots}区画</b></span><span>日照条件：<b>${p.sun}</b></span><span>惑星命名権：<b>付き</b></span><span>農業サポート：<b>KUBOTA</b></span></div>
-  <div class="row2" style="margin-top:9px"><button class="btn ghost" id="bBack">一覧へ</button><button class="btn" id="bBuy">この惑星を買う！</button></div>
-  <div class="fine" style="margin-top:5px">※宇宙円は架空の通貨です。実際のお支払いは発生しません。</div>`;
-  $('#bBack').onclick = goList; $('#bBuy').onclick = openContract;
-}
-
+/* ---------------------------------------------------------------- 3. contract */
 function openContract() {
-  const p = ST.planet, d = new Date(); ST.regNo = `OP-3036-${String(Math.floor(Math.random() * 90000) + 10000)}`;
-  $('#docT').innerHTML = `<tr><th>物件</th><td>${p.name}（${p.en}）</td></tr><tr><th>所在地</th><td>${p.loc}</td></tr><tr><th>土地面積</th><td>${p.land}km²（農地 ${p.farm}km²）</td></tr><tr><th>売買価格</th><td>${p.price}万宇宙円（宇宙込）</td></tr><tr><th>契約日</th><td>${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（地球時間）</td></tr><tr><th>登記番号</th><td>${ST.regNo}</td></tr>`;
+  const p = PLANETS[ST.idx], d = new Date(); ST.planet = p; ST.regNo = `OP-3036-${String(Math.floor(Math.random() * 90000) + 10000)}`;
+  $('#docT').innerHTML = `<tr><th>物件</th><td>${p.name}（${p.en}）</td></tr><tr><th>所在地</th><td>${p.loc}</td></tr><tr><th>土地面積</th><td>${p.land}km²（農地 ${p.farm}km²）</td></tr><tr><th>価格</th><td>${p.price}万宇宙円（宇宙込）</td></tr><tr><th>契約日</th><td>${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日</td></tr>`;
   $('#docForm').style.display = ''; $('#reg').classList.remove('on'); $('#hanko').classList.remove('on'); document.querySelectorAll('#reg p').forEach(p => p.classList.remove('on')); $('#regBar').style.width = '0';
-  $('#ctr').classList.add('on');
+  $('#ctr').classList.add('on'); step(1);
 }
-$('#ctrX').onclick = () => $('#ctr').classList.remove('on');
+$('#ctrX').onclick = () => { $('#ctr').classList.remove('on'); step(0); };
 $('#ctrOk').onclick = () => {
-  const o = $('#owner').value.trim(); if (!o) { toast('オーナー名を入れてください'); $('#owner').focus(); return; }
-  if (!$('#agree').checked) { toast('重要事項の確認にチェックしてね'); return; } ST.owner = o; $('#owner').blur();
+  const o = $('#owner').value.trim(); if (!o) { toast('お名前を入れてね'); $('#owner').focus(); return; }
+  if (!$('#agree').checked) { toast('チェックを入れてね'); return; } ST.owner = o; $('#owner').blur();
   $('#docForm').style.display = 'none'; $('#hanko').classList.add('on'); setTimeout(() => Snd.stamp(), 180);
-  setTimeout(() => { $('#reg').classList.add('on'); const ps = document.querySelectorAll('#reg p'); ps.forEach((p, i) => setTimeout(() => { p.classList.add('on'); $('#regBar').style.width = ((i + 1) / ps.length * 100) + '%'; Snd.pop(); }, 600 + i * 900)); }, 700);
-  setTimeout(() => { $('#ctr').classList.remove('on'); owned(); }, 4300);
+  setTimeout(() => { $('#reg').classList.add('on'); const ps = document.querySelectorAll('#reg p'); ps.forEach((p, i) => setTimeout(() => { p.classList.add('on'); $('#regBar').style.width = ((i + 1) / ps.length * 100) + '%'; Snd.pop(); }, 500 + i * 700)); }, 600);
+  setTimeout(() => { $('#ctr').classList.remove('on'); owned(); }, 3500);
 };
 function owned() {
-  owned.done = true; cur.ring.material.color.set(0x3bfe28); cur.ring.material.size = .07;
-  screen('', 'owned', true); step(2); setView(0, .82); autoSpin = .5; Snd.chime();
-  $('#ownO').textContent = `オーナー：${ST.owner}　／　登記番号 ${ST.regNo}`; $('#owned').classList.add('on');
-  burstRing(); setTimeout(() => { $('#owned').classList.remove('on'); autoSpin = .08; goName(); }, 3600);
+  PL.forEach(p => { if (p !== cur) p.ring.visible = false; }); cur.ring.material.color.set(0x3bfe28); cur.ring.material.size = .07; cur.owned = true;
+  screen('', 'owned', true); step(1); setView(0, .82); autoSpin = .5; Snd.chime();
+  $('#ownO').textContent = `オーナー：${ST.owner}`; $('#owned').classList.add('on');
+  burstRing(); setTimeout(() => { $('#owned').classList.remove('on'); autoSpin = .08; goName(); }, 3300);
 }
 let ringFx = null;
 function burstRing() { const r = new THREE.Mesh(new THREE.RingGeometry(1.02, 1.08, 96), new THREE.MeshBasicMaterial({ color: 0x9dffa8, transparent: true, opacity: .9, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(r); ringFx = { r, t: 0 }; }
 
+/* ---------------------------------------------------------------- 4. name */
 function goName() {
-  screen('s-name'); step(3); setView(0, .76);
+  screen('s-name'); step(2); setView(0, .76);
   const sug = { green: ['ミドリノ', 'もりもり星', 'やさいの森'], water: ['ミズホ', 'しずくの島', 'たんぼ星'], flat: ['ヒロノ', 'はるかの大地', 'むぎむぎ星'] }[ST.planet.id];
   $('#pname').value = sug[0]; $('#sugs').innerHTML = sug.map(s => `<button>${s}</button>`).join(''); $('#sugs').querySelectorAll('button').forEach(b => b.onclick = () => { $('#pname').value = b.textContent; });
 }
-$('#bName').onclick = () => { const n = $('#pname').value.trim(); if (!n) { toast('名前を入れてね'); return; } ST.pname = n; $('#pname').blur(); farmStep(0); };
+$('#bName').onclick = () => { const n = $('#pname').value.trim(); if (!n) { toast('名前を入れてね'); return; } ST.pname = n; $('#pname').blur(); startMix(); };
 
-function farmStep(k) {
-  screen('s-farm'); step(3); setView(0, .8); const s = $('#farmSheet');
-  if (k === 0) {
-    s.innerHTML = `<div class="stepT">FARM SETUP 1 / 3</div><div class="ttl pop">「${ST.pname}」で、なにを育てる？</div><div class="opts g2">${Object.entries(CROPS).map(([id, c]) => `<button class="opt${ST.crop === id ? ' on' : ''}" data-v="${id}"><b><i class="sw" style="background:${c.sw}"></i>${c.n}${id === ST.planet.rec ? ' <span class="tag o" style="font-size:9px;padding:0 6px">おすすめ</span>' : ''}</b><span>${c.d}</span></button>`).join('')}</div><button class="btn" id="fNext" ${ST.crop ? '' : 'disabled'}>次へ</button>`;
-    s.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { ST.crop = b.dataset.v; ST.layout = ST.layout || 'big'; preview(); farmStep(0); });
-    $('#fNext').onclick = () => ST.crop && farmStep(1);
-  } else if (k === 1) {
-    s.innerHTML = `<div class="stepT">FARM SETUP 2 / 3</div><div class="ttl pop">土地を、どう使う？</div><div class="opts">${Object.entries(LAYOUTS).map(([id, c]) => `<button class="opt${ST.layout === id ? ' on' : ''}" data-v="${id}"><b>${c.n}</b><span>${c.d}</span></button>`).join('')}</div><div class="row2"><button class="btn ghost" id="fBack">もどる</button><button class="btn" id="fNext">次へ</button></div>`;
-    s.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { ST.layout = b.dataset.v; preview(); farmStep(1); });
-    $('#fBack').onclick = () => farmStep(0); $('#fNext').onclick = () => farmStep(2);
-  } else {
-    if (!ST.techs.length) ST.techs = ['auto'];
-    s.innerHTML = `<div class="stepT">FARM SETUP 3 / 3</div><div class="ttl pop">未来の農業技術を入れよう</div><div class="hint">2つまで選べます。クボタが、人と機械の協力をサポートします。</div><div class="opts g2">${Object.entries(TECHS).map(([id, c]) => `<button class="opt${ST.techs.includes(id) ? ' on' : ''}" data-v="${id}"><span class="kb">KUBOTA</span><b>${c.n}</b><span>${c.d}</span><span style="margin-top:3px"><span class="tag ${c.now.includes('未来') ? 'p' : 'o'}" style="font-size:9px;padding:0 6px">${c.now}</span></span></button>`).join('')}</div><div class="fine" style="margin:-4px 0 8px">※自動運転トラクター・ドローン・データでの管理は、いま地球で実用化が進んでいる技術です。それを惑星で使うのは、未来の構想です。</div><div class="row2"><button class="btn ghost" id="fBack">もどる</button><button class="btn neon" id="fNext">農業スタート！</button></div>`;
-    s.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (ST.techs.includes(v)) ST.techs = ST.techs.filter(x => x !== v); else { ST.techs.push(v); if (ST.techs.length > 2) ST.techs.shift(); } farmStep(2); });
-    $('#fBack').onclick = () => farmStep(1); $('#fNext').onclick = () => { if (!ST.techs.length) { toast('技術を1つ以上えらんでね'); return; } startFarming(); };
-  }
+/* ---------------------------------------------------------------- 5. mix space crops, three times */
+const MX = { sel: [], made: null };
+function startMix() { ST.mixes = []; const pl = cur; resetFarm(pl); pl.fields = fieldsFor(pl); pl.zc = zoneCenters(pl.fields); pl.turn = { from: pl.spin.rotation.y, to: Math.round(pl.spin.rotation.y / TAU) * TAU, t: 0 }; autoSpin = 0; renderMix(); }
+function renderMix() {
+  screen('s-mix'); step(3); setView(0, .78); const n = ST.mixes.length, [a, b] = MX.sel, m = MX.made;
+  $('#mix').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div class="ttl pop">宇宙やさいを つくろう！</div><div class="mixdone">${[0, 1, 2].map(i => ST.mixes[i] ? `<span class="f"><img src="${thumbOf(ST.mixes[i].a, ST.mixes[i].b)}" alt=""></span>` : `<span>${i + 1}</span>`).join('')}</div></div>
+    <div class="mixbox"><div class="slot${a ? ' f' : ''}">${a ? `<img src="${thumbOf(a)}" alt="">${CROPS[a].n}` : 'えらぶ'}</div><div class="op">+</div><div class="slot${b ? ' f' : ''}">${b ? `<img src="${thumbOf(b)}" alt="">${CROPS[b].n}` : 'えらぶ'}</div><div class="op">=</div>
+      <div class="slot res${m ? ' on' : ''}">${m ? `<img src="${thumbOf(m.a, m.b)}" alt="">` : '<span style="font:400 26px Lilita One;color:var(--pink)">?</span>'}</div></div>
+    <div class="resName pop tBlue">${m ? m.n + '！' : ''}</div>
+    ${m ? '' : `<div class="mixgrid">${BASE.map(k => `<button data-k="${k}" class="${MX.sel.includes(k) ? 'on' : ''}"><img src="${thumbOf(k)}" alt="">${CROPS[k].n}</button>`).join('')}</div>`}
+    ${m ? `<button class="btn ${n >= 3 ? 'neon' : ''}" id="mNext">${n >= 3 ? '育てる！' : `つぎの宇宙やさい（${n + 1}/3）`}</button>` : `<button class="btn" id="mMix" ${a && b ? '' : 'disabled'}>まぜる！</button>`}`;
+  $('#mix').querySelectorAll('[data-k]').forEach(btn => btn.onclick = () => { const k = btn.dataset.k, i = MX.sel.indexOf(k); if (i >= 0) MX.sel.splice(i, 1); else if (MX.sel.length < 2) MX.sel.push(k); else MX.sel[1] = k; Snd.pop(); renderMix(); });
+  if ($('#mMix')) $('#mMix').onclick = () => { if (MX.sel.length < 2) return; doMix(); };
+  if ($('#mNext')) $('#mNext').onclick = () => { MX.made = null; MX.sel = []; if (ST.mixes.length >= 3) startMovie(); else renderMix(); };
 }
-function preview() { const pl = cur; resetFarm(pl); pl.fields = fieldsFor(pl); pl.fields.slice(0, Math.floor(pl.fields.length * .5)).forEach(f => paintField(pl, f, 1)); pl.map.needsUpdate = true; turnTo(pl); }
-function turnTo(pl) { pl.turn = { from: pl.spin.rotation.y, to: Math.round(pl.spin.rotation.y / TAU) * TAU, t: 0 }; }
-
-function startFarming() {
-  screen('s-grow', 'grow', true); step(3); setView(.06, .86); autoSpin = 0; const pl = cur; resetFarm(pl); pl.fields = fieldsFor(pl); turnTo(pl);
-  if (ST.techs.includes('water')) paintCanals(pl);
-  grow = { t0: performance.now(), i: 0, j: 0, lastUp: 0, phase: 0 }; growText(0); Snd.chime();
-}
-const GROW_LINES = [
-  ['LANDING', () => `「${ST.pname}」に、クボタの機械と農家チームが到着！`],
-  ['PLOWING', () => '自動運転トラクターと人が力を合わせて、土を耕していきます。'],
-  ['PLANTING', () => `${CROPS[ST.crop].n}の畑が、惑星の上に広がっていきます。`],
-  ['TECHNOLOGY', () => ST.techs.map(t => TECHS[t].n).join('と') + 'が、畑を見守ります。'],
-  ['HARVEST', () => '実りの季節！あなたの惑星が、農地になりました。'],
-];
-function growText(i) { $('#gK').textContent = GROW_LINES[i][0]; $('#gT').textContent = GROW_LINES[i][1](); }
-function tickGrow(now) {
-  const G = grow; if (!G) return; const pl = cur, e = (now - G.t0) / 1000, N = pl.fields.length, T1 = 9;
-  $('#gB').style.width = clamp(e / 15 * 100, 0, 100) + '%';
-  const want = Math.floor(clamp(e / T1, 0, 1) * N); let ch = false;
-  while (G.i < want) { paintField(pl, pl.fields[G.i], 0); G.i++; ch = true; if (G.i % 6 === 0) Snd.pop(); }
-  const want2 = Math.floor(clamp((e - 1.2) / T1, 0, 1) * N); while (G.j < want2) { paintField(pl, pl.fields[G.j], 1); G.j++; ch = true; }
-  if (e > 1.2 && !G.objs) { G.objs = true; addObjects(pl); }
-  if (e > 3 && G.phase < 1) { G.phase = 1; growText(1); } if (e > 6 && G.phase < 2) { G.phase = 2; growText(2); } if (e > 9.5 && G.phase < 3) { G.phase = 3; growText(3); }
-  if (e > 12 && G.phase < 4) { G.phase = 4; growText(4); pl.fields.forEach(f => paintField(pl, f, 2)); ch = true; addBigCrops(pl); }
-  if (ch && now - G.lastUp > 90) { pl.map.needsUpdate = true; G.lastUp = now; }
-  if (e > 15.5) { pl.map.needsUpdate = true; grow = null; finale(); }
+function doMix() {
+  const [a, b] = MX.sel, d = fusedDef(a, b), z = ST.mixes.length; ST.mixes.push(d); MX.made = d; Snd.mix();
+  const pl = cur; pl.fields.filter(f => f.zone === z).forEach(f => paintField(pl, f, 1, d)); pl.map.needsUpdate = true;
+  const [u, t] = pl.zc[z], o = new THREE.Mesh(cropGeo(a, b), VC); o.userData.big = true; pl.objs.add(o); pl.anim.push({ o, kind: 'big', u, t, h: 0, s: .2, ph: z, born: performance.now(), delay: .1 });
+  renderMix();
 }
 
-/* the grand finish: from the horizon among the crops, pull back to the whole planet */
+/* ---------------------------------------------------------------- 6. finish */
 function finale() {
-  screen('s-final', 'final', true); step(4); $('#finTop').classList.remove('on'); $('#finBot').classList.remove('on');
-  $('#finName').textContent = `惑星「${ST.pname}」`; $('#finOwner').textContent = `オーナー：${ST.owner}　／　${ST.planet.name}（${ST.planet.en}）`;
-  $('#finFacts').innerHTML = [CROPS[ST.crop].n + 'を育てる', LAYOUTS[ST.layout].n, ...ST.techs.map(t => TECHS[t].n)].map(s => `<span>${s}</span>`).join('');
-  flyCam = { t0: performance.now() }; autoSpin = 0; cur.spin.rotation.y = Math.round(cur.spin.rotation.y / TAU) * TAU;
-  Snd.fanfare(); setTimeout(() => $('#finTop').classList.add('on'), 4200); setTimeout(() => $('#finBot').classList.add('on'), 6000);
+  screen('s-final', 'final', true); step(4); camMode = 'final'; MOV = null;
+  $('#finName').textContent = `惑星「${ST.pname}」`; $('#finOwner').textContent = `オーナー：${ST.owner}　／　${ST.planet.name}`;
+  $('#finFacts').innerHTML = ST.mixes.map(m => `<span style="display:inline-flex;align-items:center;gap:3px"><img src="${thumbOf(m.a, m.b)}" style="width:26px;height:26px" alt="">${m.n}</span>`).join('');
+  setTimeout(() => $('#finTop').classList.add('on'), 300); setTimeout(() => $('#finBot').classList.add('on'), 1300);
 }
-function tickFly(now) {
-  const e = (now - flyCam.t0) / 1000, k = ease(clamp((e - 1.8) / 4.2, 0, 1));
-  const tgt = surf(.25 + e * .004, .44, 0).applyQuaternion(cur.spin.quaternion), tan = new THREE.Vector3().crossVectors(tgt, UPV).normalize(), nn = tgt.clone().normalize();
-  const near = nn.clone().multiplyScalar(1.5).add(tan.clone().multiplyScalar(-.75)), far = new THREE.Vector3(0, -.3, fitD(.9));
-  camera.position.copy(near.clone().lerp(far, k)); camera.up.copy(nn).lerp(UPV, k).normalize();
-  camera.lookAt(nn.clone().multiplyScalar(.95).add(tan.clone().multiplyScalar(.35)).lerp(new THREE.Vector3(0, -.3, 0), k));
-  if (e > 5.8) cur.spin.rotation.y += .0012;
-  if (!sparks.visible && e > 5) sparks.visible = true; if (sparks.visible) { sparks.rotation.y += .002; sparks.material.opacity = clamp((e - 5) / 2, 0, 1) * (.8 + Math.sin(e * 3) * .2); }
-}
+function tickFinal(dt) { const c = cur.grp.position; camera.position.set(c.x, c.y - .3, c.z + fitD(.9)); camera.up.copy(UPV); camera.lookAt(c.x, c.y - .3, c.z); cur.spin.rotation.y += dt * .06; sparks.rotation.y += dt * .1; }
 
 /* =============================================================== certificate (poster style) */
 function orb(g, x, y, r) { const gr = g.createRadialGradient(x, y, 0, x, y, r); [[0, '#ff4fd2'], [.25, '#ff9a7a'], [.45, '#fff36a'], [.7, '#9dffa8'], [.92, '#7ff0ff'], [1, 'rgba(127,240,255,0)']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
@@ -744,8 +926,12 @@ async function makeCert() {
   g.font = '70px "Mochiy Pop One"'; g.save(); g.shadowColor = '#ff9ff0'; g.shadowBlur = 24; g.fillStyle = '#2780ff'; g.fillText(`惑星「${ST.pname}」`, Wc / 2, 1128, Wc - 200); g.restore();
   // info box
   g.fillStyle = '#b4ffd4'; g.fillRect(80, 1162, Wc - 160, 300);
-  const rows = [['オーナー', ST.owner], ['物件', `${ST.planet.name}（${ST.planet.en}）`], ['所在地', ST.planet.loc], ['育てる作物', CROPS[ST.crop].n], ['農業のかたち', LAYOUTS[ST.layout].n], ['未来の技術', ST.techs.map(t => TECHS[t].n).join('・')], ['登記番号', ST.regNo]];
+  const rows = [['オーナー', ST.owner], ['物件', `${ST.planet.name}（${ST.planet.en}）`], ['所在地', ST.planet.loc], ['登記番号', ST.regNo]];
   g.textAlign = 'left'; rows.forEach(([k, v], i) => { const y = 1206 + i * 38; g.fillStyle = '#103a2a'; g.font = '700 25px "Zen Maru Gothic"'; g.fillText('■ ' + k + '：', 112, y); g.font = '900 27px "Zen Maru Gothic"'; g.fillText(v, 330, y, 560); });
+  // the space crops
+  const imgs = await Promise.all(ST.mixes.map(m => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = thumbOf(m.a, m.b); })));
+  g.textAlign = 'left'; g.font = '700 25px "Zen Maru Gothic"'; g.fillStyle = '#103a2a'; g.fillText('■ 宇宙やさい：', 112, 1206 + 4 * 38);
+  ST.mixes.forEach((m, i) => { const x = 130 + i * 230, y = 1206 + 4 * 38 + 8; g.drawImage(imgs[i], x, y, 84, 84); g.font = '24px "Mochiy Pop One"'; g.fillStyle = '#2780ff'; g.fillText(m.n, x + 86, y + 52, 140); });
   // hanko
   g.save(); g.translate(Wc - 170, 1360); g.rotate(-.2); g.strokeStyle = '#ff3d6e'; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 66, 0, TAU); g.stroke(); g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 55, 0, TAU); g.stroke();
   g.textAlign = 'center'; g.fillStyle = '#ff3d6e'; g.font = '17px "Lilita One"'; g.fillText('OPEN PLANET', 0, -18); g.font = '27px "Mochiy Pop One"'; g.fillText('登記済', 0, 20); g.restore();
@@ -762,35 +948,45 @@ $('#bSave').onclick = async () => {
 };
 $('#bRestart').onclick = () => location.reload();
 
+
+
 /* =============================================================== loop */
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now; resize();
-  const v = VIEW.cur, to = VIEW.to, k = 1 - Math.pow(.02, dt); v.y = lerp(v.y, to.y, k); v.f = lerp(v.f, to.f, k);
-  if (!flyCam) { camera.up.copy(UPV); camera.position.set(0, 0, fitD(v.f)); camera.lookAt(0, 0, 0); camera.setViewOffset(W, H, 0, v.y * H, W, H); }
-  else { camera.clearViewOffset(); tickFly(now); }
+  camera.clearViewOffset();
+  if (camMode === 'start') { const c = RIDE.car.position; camera.position.set(c.x + .35, c.y + .95, c.z + 2.3); camera.up.copy(UPV); camera.lookAt(c.x, c.y + .2, c.z - 6); }
+  else if (camMode === 'ride') tickRide(dt);
+  else if (camMode === 'rise') tickRise(now);
+  else if (camMode === 'galaxy') tickGalaxy(t);
+  else if (camMode === 'orbit') { const v = VIEW.cur, to = VIEW.to, k = 1 - Math.pow(.02, dt); v.y = lerp(v.y, to.y, k); v.f = lerp(v.f, to.f, k);
+    const k2 = 1 - Math.pow(.03, dt); FOC.lerp(cur.grp.position, k2); DIST = lerp(DIST, fitD(v.f), k2); camera.position.set(FOC.x, FOC.y, FOC.z + DIST); camera.up.copy(UPV); camera.lookAt(FOC); camera.setViewOffset(W, H, 0, v.y * H, W, H); }
+  else if (camMode === 'movie') tickMovie(now);
+  else if (camMode === 'final') tickFinal(dt);
   for (const p of PL) {
-    if (!p.grp.visible) continue;
-    { const rel = ((PL.indexOf(p) - ST.idx + 4) % 3) - 1, tx = p === cur ? 0 : carousel ? rel * 1.95 : rel * 4, ts = p === cur ? 1 : carousel ? .42 : .2, kk = 1 - Math.pow(.004, dt);
-      p.cx = lerp(p.cx, tx, kk); p.cs = lerp(p.cs, ts, kk); p.grp.position.set(p.cx, p === cur ? 0 : -.1, p === cur ? 0 : -.6); p.grp.scale.setScalar(p.cs); if (p !== cur && !carousel && Math.abs(p.cx) > 3.5) p.grp.visible = false; }
-    p.ring.visible = !flyCam && !grow; p.ring.rotation.y += dt * .15;
+    p.ring.visible = !p.owned ? camMode === 'galaxy' || camMode === 'orbit' || camMode === 'ride' || camMode === 'start' : camMode === 'orbit'; p.ring.rotation.y += dt * .15;
     if (p.turn) { p.turn.t = Math.min(1, p.turn.t + dt / 1.2); p.spin.rotation.y = lerp(p.turn.from, p.turn.to, ease(p.turn.t)); if (p.turn.t >= 1) p.turn = null; }
-    else if (!drag || p !== cur) p.spin.rotation.y += dt * autoSpin;
-    p.clouds.rotation.y += dt * .012; tickObjects(p, t);
+    else if (camMode !== 'movie' && camMode !== 'final') { if (p === cur && camMode === 'orbit') { if (!drag) p.spin.rotation.y += dt * autoSpin; } else p.spin.rotation.y += dt * .05; }
+    p.clouds.rotation.y += dt * .012; if (p === cur) tickFarm(p, t, dt);
   }
-  if (ringFx) { ringFx.t += dt / 1.6; const e = ringFx.t; ringFx.r.position.set(0, lerp(1.05, -1.05, ease(clamp(e, 0, 1))), 0); ringFx.r.rotation.x = Math.PI / 2; ringFx.r.scale.setScalar(Math.sqrt(Math.max(.02, 1.1 - ringFx.r.position.y ** 2))); ringFx.r.material.opacity = .9 * Math.sin(Math.min(1, e) * Math.PI); if (e >= 1) { scene.remove(ringFx.r); ringFx = null; } }
-  tickGrow(now);
-  renderer.render(scene, camera); requestAnimationFrame(frame);
+  DECOR.forEach(d => d.material.rotation += d.userData.rs * dt);
+  if (RIDE.rings) RIDE.rings.forEach((r, i) => r.scale.setScalar(1 + Math.sin(t * 4 + i * .7) * .05));
+  if (ringFx) { ringFx.t += dt / 1.6; const e = ringFx.t, c = cur.grp.position; ringFx.r.position.set(c.x, c.y + lerp(1.05, -1.05, ease(clamp(e, 0, 1))), c.z); ringFx.r.rotation.x = Math.PI / 2; ringFx.r.scale.setScalar(Math.sqrt(Math.max(.02, 1.1 - (ringFx.r.position.y - c.y) ** 2))); ringFx.r.material.opacity = .9 * Math.sin(Math.min(1, e) * Math.PI); if (e >= 1) { scene.remove(ringFx.r); ringFx = null; } }
+  renderer.render(scene, camera); tickTags(); tickPins(); requestAnimationFrame(frame);
 }
 
 /* =============================================================== boot */
 (async () => {
-  resize(); requestAnimationFrame(frame); const lb = $('#lbar');
-  for (let i = 0; i < 3; i++) { const def = PLANETS[i], tex = await makePlanetTex(def.id); PL.push(makePlanet(def, tex)); lb.style.width = ((i + 1) / 3 * 100) + '%'; if (i === 0) showPlanet(0); }
+  resize(); buildCoaster(); buildDecor(); placeCar(); requestAnimationFrame(frame); const lb = $('#lbar');
+  for (let i = 0; i < 3; i++) { const def = PLANETS[i], tex = await makePlanetTex(def.id), pl = makePlanet(def, tex); findPins(pl); PL.push(pl); lb.style.width = ((i + 1) / 4 * 100) + '%'; }
+  cur = PL[0];
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
-  $('#load').classList.add('off'); goHome();
-  window.__pl = { ST, PL, goList, goDetail, openContract, swapTo, farmStep, startFarming, finale, get cur() { return cur; } };
+  { const g = RIDE.signC.getContext('2d'); g.fillStyle = '#99ffbe'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#3bfe28'; g.lineWidth = 12; g.strokeRect(6, 6, 500, 116); g.font = '64px "Lilita One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 10; g.strokeStyle = '#ff8000'; g.lineJoin = 'round'; g.strokeText('OPEN PLANET', 256, 60); g.fillStyle = '#2780ff'; g.fillText('OPEN PLANET', 256, 60); RIDE.signT.needsUpdate = true; }
+  BASE.forEach(k => thumbOf(k)); lb.style.width = '100%';
+  $('#load').classList.add('off'); goStart();
+  window.__pl = { ST, PL, RIDE, MX, goGalaxy, goTour, openContract, startMix, doMix, startMovie, finale, get cur() { return cur; }, get mov() { return MOV; } };
 })();
+
 </script>
 </body>
 </html>
