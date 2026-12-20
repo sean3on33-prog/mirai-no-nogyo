@@ -287,6 +287,39 @@ body[data-v=movie] #cropBar{display:flex}
 .mixdone span{width:30px;height:30px;border-radius:50%;border:2px dashed #8fe0b0;background:#fff;display:flex;align-items:center;justify-content:center}
 .mixdone span img{width:26px;height:26px}
 .mixdone span.f{border:2px solid var(--neon)}
+
+.mixhead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mixhead .ttl{font-size:16px}
+.mixdone span.now{border-color:var(--pink);color:var(--pink);font:400 13px "Lilita One"}
+.mixbox .slot.big{width:110px;height:110px}.mixbox .slot.big img{width:86px;height:86px}
+.mixbox .q{font:400 26px "Lilita One";color:var(--pink)}
+.tabs{display:flex;gap:5px;margin:0 0 6px}
+.tabs button{flex:1;border:2px solid #c8f0d8;background:#fff;border-radius:999px;padding:5px 0;font:400 11.5px "Mochiy Pop One";color:var(--teal);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--orange);color:#fff}
+.mixgrid{grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
+.mixgrid button{font-size:9.5px!important;padding:2px 0 3px!important;white-space:nowrap;overflow:hidden}
+.mixgrid button img{width:38px!important;height:38px!important}
+#promo{align-items:center;z-index:46;background:rgba(237,255,205,.9)}
+.pbox{width:min(92%,380px);background:#fff;border:3px solid var(--neon);border-radius:22px;padding:14px 16px 16px;text-align:center}
+.pbox .k{color:var(--pink);font-size:16px;letter-spacing:.2em}
+.stage{position:relative;height:150px;margin:6px 0}
+.stage>div{position:absolute;top:20px;width:96px;text-align:center}
+.stage img{width:80px;height:80px}.stage b{display:block;font:400 12px "Mochiy Pop One";color:var(--teal)}
+.stage .pa{left:6%}.stage .pb{right:6%}.stage .pr{left:50%;margin-left:-60px;width:120px;opacity:0;top:10px}.stage .pr img{width:100px;height:100px}.stage .pr b{font-size:20px}
+.stage .boom{left:50%;top:40px;margin-left:-40px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff36a 30%,#ff8af0 60%,rgba(255,138,240,0) 70%);opacity:0}
+.stage.go .pa{animation:pa 1.2s ease-in forwards}.stage.go .pb{animation:pb 1.2s ease-in forwards}.stage.go .boom{animation:boom .8s 1s ease-out forwards}.stage.go .pr{animation:popIn .6s 1.25s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pa{60%{transform:translateX(0)}100%{transform:translateX(calc(min(92vw,380px)*.28));opacity:0}}
+@keyframes pb{60%{transform:translateX(0)}100%{transform:translateX(calc(min(92vw,380px)*-.28));opacity:0}}
+@keyframes boom{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.6)}}
+.stage.go .pr{opacity:1}
+#shelfTags{position:absolute;inset:0;pointer-events:none;display:none}
+body[data-v=home] #shelfTags{display:block}
+.stagL{position:absolute;transform:translate(-100%,-50%);background:#fff;border:2px solid #1a1a24;border-radius:6px;padding:2px 8px;font:400 12px "Mochiy Pop One";color:var(--blue);white-space:nowrap;transition:opacity .4s;opacity:0}
+.home .ttl{font-size:17px;text-align:center}
+.hchips{display:flex;justify-content:center;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.hchips span{display:inline-flex;align-items:center;gap:3px;background:#fff;border:1.5px solid var(--mintBtn);border-radius:999px;padding:2px 10px 2px 4px;font:400 12px "Mochiy Pop One";color:var(--teal)}
+.hchips img{width:30px;height:30px}
+.home .msg{text-align:center;font-size:clamp(14px,4.3vw,19px);white-space:nowrap;margin:6px 0 10px}
 </style>
 </head>
 <body data-v="start">
@@ -302,6 +335,7 @@ body[data-v=movie] #cropBar{display:flex}
       <div id="galCap"><div class="t pop tMint">あなたの惑星を、さがそう！</div><div class="s">ピンクの「販売中」をタッチしてね</div></div>
       <div id="movCap"><div id="movT">たがやす</div><small id="movS"></small></div>
       <div id="cropBar"></div>
+      <div id="shelfTags"></div>
     </div>
   </div>
   <div id="stripe"></div>
@@ -319,10 +353,12 @@ body[data-v=movie] #cropBar{display:flex}
       <button class="btn" id="bName">この名前にする</button>
     </div></section>
     <section class="scr" id="s-mix"><div class="mint" id="mix"></div></section>
-    <section class="scr" id="s-final">
-      <div id="finTop"><div class="ban"><i class="orb"></i><h2 class="pop tBlue" id="finName"></h2><i class="orb"></i></div><div class="o" id="finOwner"></div></div>
-      <div id="finBot" class="pe"><div class="facts" id="finFacts"></div><div class="msg pop tMint">あなたの惑星から、<br>未来の農業が始まる。</div><button class="btn" id="bCert">惑星所有証明書をうけとる</button></div>
-    </section>
+    <section class="scr" id="s-home"><div class="mint home">
+      <div class="ttl pop" id="homeName"></div><div class="hchips" id="homeChips"></div>
+      <div class="msg pop tMint">あなたの惑星から、未来の農業が始まる。</div>
+      <button class="btn" id="bCert">惑星所有証明書をうけとる</button>
+      <div class="fine" style="margin-top:6px">※自動運転トラクターやドローンは、いま地球で使われはじめている技術です。惑星での農業は、未来の想像です。</div>
+    </div></section>
   </main>
 </div>
 
@@ -341,6 +377,7 @@ body[data-v=movie] #cropBar{display:flex}
 </div></div>
 <div id="owned"><div class="k">OWNERSHIP REGISTERED</div><div class="t pop tMint">この惑星は、<br>あなたのものです。</div><div class="o" id="ownO"></div></div>
 <div id="cert"><img id="certImg" alt="惑星所有証明書"><div class="btns"><button class="btn" id="bSave">保存・シェアする</button><button class="btn ghost" id="bRestart">はじめから</button></div><div class="fine">この証明書は、朝日広告賞 応募作品（試作）のフィクションです。課題：クボタ「未来の農業」</div></div>
+<div class="ov" id="promo"><div class="pbox"><div class="k lil">NEW!</div><div class="ttl pop tMint" style="font-size:24px">ミックスもできるよ！</div><div class="stage"></div><div class="hint" style="text-align:center">2つの作物をまぜると、<br>宇宙にしかない新しいやさいに！</div><button class="btn neon" id="promoGo">やってみる！</button></div></div>
 <div id="flash"></div>
 <div id="toast"></div>
 <div id="load"><div class="logo">OPEN PLANET</div><div class="pop" style="font-size:14px;color:var(--teal)">宇宙へ出発の準備中…</div><div class="bar"><i id="lbar"></i></div></div>
@@ -371,42 +408,6 @@ const Snd = { c: null,
 addEventListener('pointerdown', () => Snd.init(), { passive: true });
 document.addEventListener('click', e => { if (e.target.closest('button')) Snd.tap(); }, true);
 
-
-
-/* =============================================================== data */
-const PLANETS = [
-  { id: 'green', en: 'GREEN PLANET', name: 'ミドリノ星', price: '1,500', catch: '肥えた土と、やさしい雨。はじめてでも安心。', m: { 日当たり: 4, 水: 4, 土: 5, 広さ: 3 },
-    land: '303.66', farm: '105.98', loc: '第3銀河系・グリーン星団', ly: '約4.2光年', atm: '#7dffc8', glow: 0x7dffc8, pos: [-1.5, 2.3, 0],
-    pins: [['肥えた草原', 'land'], ['やさしい海', 'sea'], ['森の丘', 'high']] },
-  { id: 'water', en: 'WATER PLANET', name: 'ミズホ星', price: '1,280', catch: '海と島の、水の惑星。田んぼにぴったり。', m: { 日当たり: 3, 水: 5, 土: 3, 広さ: 2 },
-    land: '188.40', farm: '62.35', loc: '第3銀河系・アオイ星雲', ly: '約6.8光年', atm: '#7fd0ff', glow: 0x7fd0ff, pos: [1.6, .1, -2],
-    pins: [['大きな海', 'sea'], ['小さな島', 'land'], ['雲が多い空', 'cloud']] },
-  { id: 'flat', en: 'FLAT PLANET', name: 'ヒロノ星', price: '980', catch: 'どこまでも平らな大地。大きな畑がつくれる。', m: { 日当たり: 5, 水: 2, 土: 3, 広さ: 5 },
-    land: '512.70', farm: '298.12', loc: '第5銀河系・コガネ星団', ly: '約9.1光年', atm: '#ffe08a', glow: 0xffd98a, pos: [-1.2, -2.2, -1],
-    pins: [['どこまでも平地', 'land'], ['晴れが多い空', 'cloud'], ['小さな湖', 'sea']] },
-];
-const ICON = { 日当たり: '☀️', 水: '💧', 土: '🌱', 広さ: '📐' };
-// crops: soil / leaf / ripe / dot colours for the fields
-const CROPS = {
-  rice:       { n: 'おこめ',   soil: '#6fb0c0', leaf: '#7fd64a', ripe: '#ecd060', dot: null },
-  wheat:      { n: 'こむぎ',   soil: '#a8875a', leaf: '#9ad06a', ripe: '#f0c850', dot: null },
-  tomato:     { n: 'トマト',   soil: '#7a5a3a', leaf: '#4fa83a', ripe: '#4f9a3a', dot: '#ff3a2a' },
-  carrot:     { n: 'ニンジン', soil: '#8a5a30', leaf: '#7fd64a', ripe: '#5fbf3a', dot: '#ff7a1a' },
-  strawberry: { n: 'イチゴ',   soil: '#8a5a40', leaf: '#5fbf3a', ripe: '#4fa83a', dot: '#ff2a4a' },
-  cabbage:    { n: 'キャベツ', soil: '#7a5a3a', leaf: '#8fd65a', ripe: '#b8ec8a', dot: null },
-  apple:      { n: 'リンゴ',   soil: '#6f8a4a', leaf: '#5fa83a', ripe: '#3f8a30', dot: '#e8283a' },
-  corn:       { n: 'コーン',   soil: '#8a6a40', leaf: '#5fbf3a', ripe: '#6fae3a', dot: '#ffd23f' },
-};
-const BASE = Object.keys(CROPS);
-const FUSION = { 'tomato+strawberry': 'トマチゴ', 'strawberry+tomato': 'イチマト', 'carrot+apple': 'ニンゴ', 'apple+carrot': 'リンジン', 'rice+strawberry': 'いちごはん', 'strawberry+rice': 'いちごはん',
-  'corn+rice': 'コーンライス', 'rice+corn': 'コーンごはん', 'cabbage+tomato': 'キャベマト', 'wheat+apple': 'アップルパン', 'apple+wheat': 'アップルパン', 'rice+tomato': 'トマトライス', 'tomato+rice': 'トマトライス', 'carrot+cabbage': 'ニンベツ', 'wheat+corn': 'コーンパン', 'corn+wheat': 'コーンパン' };
-const hexMix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-function fusedDef(a, b) {
-  const A = CROPS[a], B = CROPS[b], k = a + '+' + b;
-  const n = FUSION[k] || (a === b ? 'ダブル' + A.n : [...A.n].slice(0, 2).join('') + [...B.n].slice(-2).join(''));
-  return { k, a, b, n, soil: hexMix(A.soil, B.soil, .5), leaf: hexMix(hexMix(A.leaf, B.leaf, .5), '#9fffe0', .2), ripe: hexMix(hexMix(A.ripe, B.ripe, .5), '#ff9ad0', .12), dot: B.dot || A.dot || '#ff7ad0' };
-}
-const ST = { idx: 0, planet: null, owner: '', pname: '', mixes: [], regNo: '' };
 
 /* =============================================================== noise */
 const P = new Uint8Array(512); { const p = []; for (let i = 0; i < 256; i++) p[i] = i; seed = 7; for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
@@ -525,9 +526,9 @@ const DECOR = [];
 const orbTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); [[0, '#ff4fd2'], [.22, '#ff9a7a'], [.42, '#fff36a'], [.62, '#9dffa8'], [.8, 'rgba(127,240,255,.7)'], [1, 'rgba(127,240,255,0)']].forEach(([o, c2]) => gr.addColorStop(o, c2)); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; })();
 function buildDecor() {
   const keys = ['rice', 'vegetable', 'fruit', 'corn', 'carrot', 'strawberry', 'crystal', 'barren'], loader = new THREE.TextureLoader(); seed = 4242;
-  const spots = [[-5.5, 4.5, -8], [5, 3.6, -10], [-6.5, -1, -12], [6.2, -2.8, -7], [-3.8, -5.5, -9], [3.4, 6.5, -14], [0, 7.2, -18], [-9, 2, -18], [9, 0, -16], [2.5, -6.8, -12], [-1.5, 5.6, -6], [4.2, -4.6, -4], [-4.6, 1.2, -4.5], [7.5, 5.5, -20], [-8, -5, -15], [0.5, -9, -20]];
-  spots.forEach((p, i) => { const key = keys[i % keys.length]; const tex = loader.load(`assets/${key}.webp`); tex.encoding = THREE.sRGBEncoding;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); const sc = 2.2 + rnd() * 1.6; sp.scale.set(sc, sc, 1); sp.position.set(...p); sp.userData = { rs: (rnd() - .5) * .15, sold: i < 9 }; scene.add(sp); DECOR.push(sp); });
+  const spots = [[-5.5, 4.5, -8], [5, 3.6, -10], [-6.5, -.5, -12], [6.2, -2.2, -7], [3.4, 6.5, -14], [0, 7.2, -18], [-9, 2, -18], [9, 0, -16], [-1.5, 5.6, -6], [-4.6, 1.2, -4.5], [7.5, 5.5, -20]];
+  spots.forEach((p, i) => { const key = keys[i % keys.length]; const sc = 2.2 + rnd() * 1.6; let sp; const tex = loader.load(`assets/${key}.webp`, t => { const im = t.image; sp.scale.set(sc * im.width / Math.max(im.width, im.height), sc * im.height / Math.max(im.width, im.height), 1); }); tex.encoding = THREE.sRGBEncoding;
+    sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); sp.scale.set(sc, sc, 1); sp.position.set(...p); sp.userData = { rs: (rnd() - .5) * .15, sold: i < 8 }; scene.add(sp); DECOR.push(sp); });
 }
 
 /* =============================================================== the roller coaster: rainbow rails from the station to the galaxy */
@@ -553,14 +554,8 @@ function buildCoaster() {
   RIDE.rings = []; const rc = ['#ff4fd2', '#ff9a7a', '#fff36a', '#9dffa8', '#7ff0ff', '#a070ff'];
   for (let s = L * .5; s < L * .7; s += 1.15) { const u = s / L, p = curve.getPointAt(u), t = curve.getTangentAt(u); const r = new THREE.Mesh(new THREE.TorusGeometry(1.25, .07, 8, 48), new THREE.MeshBasicMaterial({ color: rc[RIDE.rings.length % rc.length], toneMapped: false }));
     r.position.copy(p).y += .3; r.lookAt(r.position.clone().add(t)); scene.add(r); RIDE.rings.push(r); }
-  // station
-  const st = new THREE.Group(), deck = new THREE.Mesh(new THREE.BoxGeometry(2.2, .16, 4), new THREE.MeshStandardMaterial({ color: 0xb4ffd4, roughness: .6 })); deck.position.set(0, -1.62, 94); st.add(deck);
-  const edge = new THREE.Mesh(new THREE.BoxGeometry(2.26, .05, 4.06), new THREE.MeshBasicMaterial({ color: 0x3bfe28 })); edge.position.set(0, -1.53, 94); st.add(edge);
-  const signC = document.createElement('canvas'); signC.width = 512; signC.height = 128; { const g = signC.getContext('2d'); g.fillStyle = '#99ffbe'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#3bfe28'; g.lineWidth = 12; g.strokeRect(6, 6, 500, 116); g.font = '64px "Lilita One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 10; g.strokeStyle = '#ff8000'; g.lineJoin = 'round'; g.strokeText('OPEN PLANET', 256, 60); g.fillStyle = '#2780ff'; g.fillText('OPEN PLANET', 256, 60); }
-  RIDE.signC = signC; const signT = new THREE.CanvasTexture(signC); signT.encoding = THREE.sRGBEncoding; RIDE.signT = signT;
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.9, .48), new THREE.MeshBasicMaterial({ map: signT, toneMapped: false })); sign.position.set(0, .35, 92.2); st.add(sign);
-  for (const x of [-1.05, 1.05]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2, 8), new THREE.MeshStandardMaterial({ color: 0xffffff })); pole.position.set(x, -.6, 92.2); st.add(pole); const ob = new THREE.Sprite(new THREE.SpriteMaterial({ map: orbTex, transparent: true, depthWrite: false })); ob.scale.set(.5, .5, 1); ob.position.set(x, .45, 92.2); st.add(ob); }
-  scene.add(st);
+  const signC = document.createElement('canvas'); signC.width = 512; signC.height = 128; RIDE.signC = signC; const signT = new THREE.CanvasTexture(signC); signT.encoding = THREE.sRGBEncoding; RIDE.signT = signT;
+  buildRoom(signT);
   // the car: a round mint cart with an orange stripe
   const car = new THREE.Group(), bodyM = new THREE.MeshStandardMaterial({ color: 0x7af0b0, roughness: .35 }), orM = new THREE.MeshStandardMaterial({ color: 0xff8000, roughness: .4 }), whM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 });
   const body = new THREE.Mesh(new THREE.SphereGeometry(.5, 24, 16), bodyM); body.scale.set(.75, .42, 1.1); body.position.y = .2; car.add(body);
@@ -574,6 +569,42 @@ function vAt(f) { for (let i = 1; i < VS.length; i++) if (VS[i][0] >= f) { const
 function rideFrame(s) { const L = RIDE.L, u = clamp(s / L, 0, 1), p = RIDE.curve.getPointAt(u), t = RIDE.curve.getTangentAt(u); return { p, t }; }
 function placeCar() { const { p, t } = rideFrame(RIDE.s); RIDE.car.position.copy(p).y += .05; RIDE.car.lookAt(RIDE.car.position.clone().add(t)); }
 function rideCam(s, back = 1.05, up = .95, ahead = 3.2) { const a = rideFrame(Math.max(0, s - back)).p, b = rideFrame(Math.min(RIDE.L, s + ahead)).p; return { pos: a.clone().add(new THREE.Vector3(0, up, 0)), look: b.clone().add(new THREE.Vector3(0, .25, 0)) }; }
+
+/* =============================================================== the house where the ride starts (flat colours + black outlines, like a cut-away illustration) */
+const ROOM = { z0: 92.5, z1: 103.5, x0: -3, x1: 3, y0: -1.55, y1: 1.9 };
+function buildRoom(signT) {
+  const R = new THREE.Group(), { z0, z1, x0, x1, y0, y1 } = ROOM, zc = (z0 + z1) / 2, D = z1 - z0, Hh = y1 - y0, ym = (y0 + y1) / 2;
+  const flat = c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), toneMapped: false, side: THREE.DoubleSide }), LINE = new THREE.LineBasicMaterial({ color: 0x1a1a24 });
+  const add = (geo, c, pos, rot, parent = R) => { const m = new THREE.Mesh(geo, typeof c === 'string' ? flat(c) : c); m.position.set(...pos); if (rot) m.rotation.set(...rot); parent.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), LINE); m.add(e); return m; };
+  add(new THREE.PlaneGeometry(6, D), '#d9b07a', [0, y0, zc], [-Math.PI / 2, 0, 0]);
+  add(new THREE.PlaneGeometry(6, D), '#3a3a58', [0, y1, zc], [Math.PI / 2, 0, 0]);
+  add(new THREE.PlaneGeometry(D, Hh), '#ff9a4a', [x0, ym, zc], [0, Math.PI / 2, 0]);
+  add(new THREE.PlaneGeometry(D, Hh), '#ffd84a', [x1, ym, zc], [0, -Math.PI / 2, 0]);
+  add(new THREE.PlaneGeometry(D, .5), '#4fb8e8', [x0 + .01, y0 + .25, zc], [0, Math.PI / 2, 0]);
+  add(new THREE.PlaneGeometry(D, .5), '#7fd65a', [x1 - .01, y0 + .25, zc], [0, -Math.PI / 2, 0]);
+  // back wall with an arched door
+  const dw = .78, dh = 1.5, sh = new THREE.Shape(); sh.moveTo(x0, y0); sh.lineTo(x1, y0); sh.lineTo(x1, y1); sh.lineTo(x0, y1); sh.lineTo(x0, y0);
+  const hole = new THREE.Path(); hole.moveTo(-dw, y0); hole.lineTo(dw, y0); hole.lineTo(dw, y0 + dh); hole.absarc(0, y0 + dh, dw, 0, Math.PI, false); hole.lineTo(-dw, y0); sh.holes.push(hole);
+  add(new THREE.ShapeGeometry(sh, 24), '#4fb8e8', [0, 0, z0]);
+  const ds = new THREE.Shape(); ds.moveTo(0, y0); ds.lineTo(dw * 2, y0); ds.lineTo(dw * 2, y0 + dh); ds.absarc(dw, y0 + dh, dw, 0, Math.PI, false); ds.lineTo(0, y0);
+  const door = new THREE.Group(); door.position.set(-dw, 0, z0 + .02); R.add(door); add(new THREE.ShapeGeometry(ds, 24), '#3bb26a', [0, 0, 0], null, door);
+  add(new THREE.CircleGeometry(.07, 16), '#ffd84a', [dw * 1.75, y0 + .95, .01], null, door); RIDE.door = door;
+  // stairs up the left wall
+  for (let i = 0; i < 8; i++) add(new THREE.BoxGeometry(.8, .1, .42), '#4f9ae8', [x0 + .42, y0 + .3 + i * .36, 99.6 - i * .46]);
+  // a picture of OPEN PLANET on the left wall
+  add(new THREE.PlaneGeometry(1.5, .38), new THREE.MeshBasicMaterial({ map: signT, toneMapped: false }), [x0 + .02, .9, 95.2], [0, Math.PI / 2, 0]);
+  add(new THREE.PlaneGeometry(.7, .55), '#ffffff', [x0 + .02, .05, 94], [0, Math.PI / 2, 0]); add(new THREE.CircleGeometry(.17, 20), '#ff5ad8', [x0 + .03, .05, 94], [0, Math.PI / 2, 0]);
+  // shelves on the right wall (the harvest goes here)
+  ROOM.shelves = [];
+  for (let i = 0; i < 3; i++) { const y = y0 + .55 + i * .78; add(new THREE.BoxGeometry(.5, .06, 3.6), '#fffaf0', [x1 - .25, y, 97.3]); ROOM.shelves.push(y + .03); for (const z of [95.7, 98.9]) add(new THREE.BoxGeometry(.06, .16, .06), '#ffffff', [x1 - .04, y - .1, z]); }
+  // a plant and lamps
+  add(new THREE.CylinderGeometry(.22, .16, .36, 16), '#c8643a', [x0 + 1.2, y0 + .18, 101.5]);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; add(new THREE.ConeGeometry(.08, .7, 4), '#3fae3a', [x0 + 1.2 + Math.cos(a) * .12, y0 + .62, 101.5 + Math.sin(a) * .12], [Math.sin(a) * .5, 0, -Math.cos(a) * .5]); }
+  for (const z of [94.5, 97, 99.5]) { add(new THREE.CylinderGeometry(.006, .006, .3, 4), '#1a1a24', [0, y1 - .15, z]); add(new THREE.SphereGeometry(.1, 16, 10), '#fff36a', [0, y1 - .33, z]); }
+  add(new THREE.PlaneGeometry(6 - .02, .45), '#fff36a', [0, .35, z0 + .01]); add(new THREE.PlaneGeometry(6 - .02, .12), '#ff9a4a', [0, .35, z0 + .015]);
+  add(new THREE.PlaneGeometry(1.6, 1.1), '#ff7ab0', [-.9, y0 + .005, 99.2], [-Math.PI / 2, 0, 0]);
+  scene.add(R); ROOM.g = R;
+}
 
 const M = {
   orange: new THREE.MeshStandardMaterial({ color: 0xff7a00, roughness: .35, metalness: .1 }), dark: new THREE.MeshStandardMaterial({ color: 0x23262e, roughness: .6 }), glass: new THREE.MeshStandardMaterial({ color: 0xbfe6ff, roughness: .1, metalness: .3 }),
@@ -592,24 +623,129 @@ function dome() { const g = new THREE.Group(), d = new THREE.Mesh(new THREE.Sphe
 function sensor() { const g = new THREE.Group(), p = new THREE.Mesh(new THREE.CylinderGeometry(.08 * S, .08 * S, 1.6 * S, 6), M.white); p.position.y = .8 * S; g.add(p); const r = new THREE.Mesh(new THREE.RingGeometry(.9 * S, 1.1 * S, 24), M.ring.clone()); r.rotation.x = -Math.PI / 2; r.position.y = .1 * S; g.add(r); g.userData.ring = r; return g; }
 function drone() { const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(.7 * S, .25 * S, .7 * S), M.black); g.add(body); for (const [x, z] of [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(.42 * S, .42 * S, .04 * S, 12), M.ring); r.position.set(x * S, .12 * S, z * S); g.add(r); } return g; }
 
+/* =============================================================== crops (from the first game: 34 kinds) */
+const LC = h => new THREE.Color(h).convertSRGBToLinear();
+const mat = (h, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: LC(h), roughness: .5 }, o));
+const CG = { blade: new THREE.ConeGeometry(.05, 1, 4), ball: new THREE.SphereGeometry(1, 12, 8), ico: new THREE.IcosahedronGeometry(1, 1), cyl: new THREE.CylinderGeometry(1, 1, 1, 8), cone: new THREE.ConeGeometry(1, 1, 10) };
+const CM = {}; [['g1', '#4fbf3a'], ['g2', '#7fd64a'], ['g3', '#2f8f2a'], ['gold', '#ffd23f'], ['rice', '#fff6d0'], ['red', '#ff2a4a'], ['orange', '#ff6a00'], ['pink', '#ff7ab0'], ['yellow', '#ffd000'], ['brown', '#9a6a4a'], ['purple', '#8a3ad0'], ['cab', '#b8ec8a'], ['tom', '#ff3a2a']].forEach(([k, h]) => CM[k] = mat(h, { roughness: .45 }));
+function part(geo, m, p, s, r) { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.scale.set(...s); if (r) o.rotation.set(...r); return o; }
+const CROP = {
+  rice: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; g.add(part(CG.blade, CM.g2, [Math.cos(a) * .06, .45, Math.sin(a) * .06], [1, .9, 1], [Math.sin(a) * .25, 0, Math.cos(a) * .25])); } for (let i = 0; i < 3; i++) { const a = i * 2.1; g.add(part(CG.ball, CM.gold, [Math.cos(a) * .16, .82, Math.sin(a) * .16], [.06, .2, .06], [Math.cos(a) * .7, 0, Math.sin(a) * .7])); } return g; },
+  vegetable: () => { const g = new THREE.Group(); g.add(part(CG.ball, CM.cab, [0, .26, 0], [.26, .24, .26])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CM.g1, [Math.cos(a) * .22, .14, Math.sin(a) * .22], [.2, .05, .14], [0, -a, .5])); } if (Math.random() < .35) g.add(part(CG.ball, CM.tom, [.28, .2, .1], [.11, .11, .11])); return g; },
+  fruit: () => { const g = new THREE.Group(); g.add(part(CG.cyl, CM.brown, [0, .3, 0], [.06, .6, .06])); g.add(part(CG.ico, CM.g1, [0, .78, 0], [.38, .32, .38])); const fc = [CM.orange, CM.pink, CM.yellow, CM.purple]; for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4; g.add(part(CG.ball, fc[i], [Math.cos(a) * .3, .7, Math.sin(a) * .3], [.09, .09, .09])); } return g; },
+  strawberry: () => { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU; g.add(part(CG.ball, CM.g1, [Math.cos(a) * .14, .1, Math.sin(a) * .14], [.17, .04, .12], [0, -a, .3])); } for (let i = 0; i < 2; i++) { const a = i * 3; g.add(part(CG.cone, CM.red, [Math.cos(a) * .17, .12, Math.sin(a) * .17], [.1, .2, .1], [Math.PI, 0, 0])); } return g; },
+  carrot: () => { const g = new THREE.Group(); g.add(part(CG.ball, CM.orange, [0, .02, 0], [.13, .1, .13])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.blade, CM.g2, [Math.cos(a) * .05, .3, Math.sin(a) * .05], [1.4, .55, 1.4], [Math.sin(a) * .4, 0, Math.cos(a) * .4])); } return g; },
+  corn: () => { const g = new THREE.Group(); g.add(part(CG.cyl, CM.g1, [0, .6, 0], [.04, 1.2, .04])); g.add(part(CG.ball, CM.g2, [.18, .5, 0], [.28, .03, .07], [0, 0, -.5])); g.add(part(CG.ball, CM.g2, [-.18, .75, 0], [.28, .03, .07], [0, 0, .5])); g.add(part(CG.ball, CM.yellow, [.1, .85, .05], [.07, .17, .07], [0, 0, -.35])); g.add(part(CG.cone, CM.gold, [0, 1.28, 0], [.08, .18, .08])); return g; }
+};
+
+/* =================================================================== crops: 5 genres x 4 */
+CM.white = mat('#f8f8f0'); CM.tan = mat('#c9a45a'); CM.wheat = mat('#f0c850'); CM.stemP = mat('#d9708a'); CM.flowerW = mat('#ffffff'); CM.dark = mat('#2f7a2a', { roughness: .5 });
+CM.pumpkin = mat('#ff8a1a', { roughness: .4 }); CM.egg = mat('#4a1a6a', { roughness: .25 }); CM.apple = mat('#e8283a', { roughness: .3 }); CM.mikan = mat('#ff9a1a', { roughness: .35 }); CM.grape = mat('#7a3aa0', { roughness: .3 });
+CM.trunk = mat('#8a5a3a'); CM.pod = mat('#a8d85a'); CM.peanutF = mat('#ffd84a'); CM.adzuki = mat('#a0283a'); CM.potatoF = mat('#efe0ff'); CM.spud = mat('#b08050'); CM.sweet = mat('#a03a7a'); CM.cabbage = mat('#b8ec8a', { roughness: .45 }); CM.leafP = mat('#6a8a3a');
+CM.piman = mat('#2f9a2a', { roughness: .2 }); CM.broc = mat('#2f7a3a', { roughness: .7 }); CM.lettuce = mat('#b8f08a', { roughness: .5 }); CM.wm = mat('#3a9a3a', { roughness: .3 }); CM.melon = mat('#cfe8a0', { roughness: .5 }); CM.peach = mat('#ffb0b8', { roughness: .45 });
+CM.banana = mat('#ffe04a', { roughness: .4 }); CM.onion = mat('#e8c0a0', { roughness: .35 }); CM.turnip = mat('#c8f0a0'); CM.cyan = mat('#5ff0ff', { roughness: .2 }); CM.star = mat('#ffe14d', { roughness: .25 }); CM.cloud = mat('#ffffff', { roughness: .8 }); CM.pink = mat('#ff7ad0', { roughness: .3 }); CM.violet = mat('#a070ff', { roughness: .3 });
+const G = (...ps) => { const g = new THREE.Group(); ps.forEach(p => g.add(p)); return g; };
+Object.assign(CROP, {
+  wheat: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, r = .1, t = [Math.sin(a) * .16, 0, Math.cos(a) * .16]; g.add(part(CG.cyl, CM.tan, [Math.cos(a) * r, .42, Math.sin(a) * r], [.018, .84, .018], t)); g.add(part(CG.ball, CM.wheat, [Math.cos(a) * r * 1.7, .9, Math.sin(a) * r * 1.7], [.055, .17, .055], t)); } return g; },
+  soba: () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU, r = .12; g.add(part(CG.cyl, CM.stemP, [Math.cos(a) * r, .3, Math.sin(a) * r], [.02, .6, .02])); for (let k = 0; k < 3; k++) g.add(part(CG.ball, CM.flowerW, [Math.cos(a) * r + (k - 1) * .05, .63 + k % 2 * .04, Math.sin(a) * r], [.06, .05, .06])); g.add(part(CG.ball, CM.g2, [Math.cos(a) * r * 1.6, .25, Math.sin(a) * r * 1.6], [.09, .02, .07], [0, -a, .3])); } return g; },
+  tomato: () => G(part(CG.cyl, CM.trunk, [0, .45, 0], [.025, .9, .025]), part(CG.ico, CM.g1, [0, .55, 0], [.3, .35, .3]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, CM.tom, [Math.cos(i * 1.3) * .26, .35 + i % 3 * .15, Math.sin(i * 1.3) * .26], [.09, .09, .09]))),
+  cabbage: () => { const g = G(part(CG.ball, CM.cabbage, [0, .28, 0], [.3, .27, .3])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.ball, CM.g1, [Math.cos(a) * .27, .14, Math.sin(a) * .27], [.22, .05, .16], [0, -a, .55])); } return g; },
+  pumpkin: () => G(part(CG.ball, CM.pumpkin, [0, .26, 0], [.42, .28, .42]), part(CG.cyl, CM.trunk, [0, .56, 0], [.04, .12, .04]), part(CG.ball, CM.g1, [.45, .08, .1], [.3, .04, .24], [0, .4, 0]), part(CG.ball, CM.g1, [-.4, .08, -.2], [.28, .04, .22], [0, -.6, 0])),
+  eggplant: () => G(part(CG.ico, CM.dark, [0, .55, 0], [.3, .3, .3]), part(CG.cyl, CM.g3, [0, .25, 0], [.03, .5, .03]), ...[0, 1, 2].map(i => part(CG.ball, CM.egg, [Math.cos(i * 2.1) * .25, .3, Math.sin(i * 2.1) * .25], [.08, .2, .08], [0, 0, .2]))),
+  apple: () => G(part(CG.cyl, CM.trunk, [0, .35, 0], [.07, .7, .07]), part(CG.ico, CM.g1, [0, .95, 0], [.5, .42, .5]), ...[0, 1, 2, 3, 4, 5].map(i => part(CG.ball, CM.apple, [Math.cos(i * 1.05) * .42, .8 + (i % 2) * .2, Math.sin(i * 1.05) * .42], [.09, .09, .09]))),
+  mikan: () => G(part(CG.cyl, CM.trunk, [0, .25, 0], [.07, .5, .07]), part(CG.ball, CM.dark, [0, .75, 0], [.48, .42, .48]), ...[0, 1, 2, 3, 4, 5, 6].map(i => part(CG.ball, CM.mikan, [Math.cos(i * .9) * .42, .6 + (i % 3) * .14, Math.sin(i * .9) * .42], [.08, .07, .08]))),
+  grape: () => { const g = G(part(CG.cyl, CM.trunk, [-.4, .45, 0], [.03, .9, .03]), part(CG.cyl, CM.trunk, [.4, .45, 0], [.03, .9, .03]), part(CG.cyl, CM.trunk, [0, .9, 0], [.025, .85, .025], [0, 0, Math.PI / 2]), part(CG.ball, CM.g1, [0, .95, 0], [.55, .08, .3]));
+    for (const x of [-.2, .2]) for (let k = 0; k < 7; k++) { const ly = Math.floor(k / 3); g.add(part(CG.ball, CM.grape, [x + (k % 3 - 1) * .05 * (1 - ly * .3), .78 - ly * .1, (k % 2) * .04], [.05, .05, .05])); } return g; },
+  soybean: () => G(...[0, 1, 2].map(i => part(CG.ball, CM.g2, [Math.cos(i * 2.1) * .14, .25, Math.sin(i * 2.1) * .14], [.2, .14, .2])), ...[0, 1, 2, 3].map(i => part(CG.ball, CM.pod, [Math.cos(i * 1.6) * .25, .2, Math.sin(i * 1.6) * .25], [.04, .1, .04], [0, 0, .5]))),
+  peanut: () => G(...[0, 1, 2, 3, 4, 5].map(i => part(CG.ball, CM.g2, [Math.cos(i * 1.05) * .2, .1, Math.sin(i * 1.05) * .2], [.1, .03, .1])), ...[0, 1, 2].map(i => part(CG.ball, CM.peanutF, [Math.cos(i * 2.1 + .5) * .12, .2, Math.sin(i * 2.1 + .5) * .12], [.05, .05, .05]))),
+  adzuki: () => G(part(CG.ico, CM.g1, [0, .3, 0], [.26, .24, .26]), ...[0, 1, 2, 3].map(i => part(CG.ball, CM.adzuki, [Math.cos(i * 1.6) * .24, .2, Math.sin(i * 1.6) * .24], [.03, .12, .03], [.3, 0, .3]))),
+  fava: () => G(part(CG.cyl, CM.g1, [0, .4, 0], [.04, .8, .04]), ...[0, 1, 2].map(i => part(CG.ball, CM.g2, [Math.cos(i * 2.1) * .14, .3 + i * .15, Math.sin(i * 2.1) * .14], [.13, .03, .09], [0, -i * 2.1, .3])), ...[0, 1, 2].map(i => part(CG.ball, CM.pod, [Math.cos(i * 2.1 + 1) * .13, .55 + i * .08, Math.sin(i * 2.1 + 1) * .13], [.05, .17, .05], [Math.cos(i * 2.1 + 1) * .3, 0, -Math.sin(i * 2.1 + 1) * .3]))),
+  potato: () => G(part(CG.ico, CM.g1, [0, .3, 0], [.3, .26, .3]), part(CG.ball, CM.spud, [.18, .04, .1], [.12, .08, .1]), ...[0, 1, 2, 3].map(i => part(CG.ball, CM.potatoF, [Math.cos(i * 1.6) * .16, .55, Math.sin(i * 1.6) * .16], [.05, .04, .05]))),
+  sweetpotato: () => G(...[0, 1, 2, 3, 4].map(i => part(CG.ball, CM.leafP, [Math.cos(i * 1.26) * .3, .06, Math.sin(i * 1.26) * .3], [.14, .03, .12], [0, -i * 1.26, 0])), part(CG.ball, CM.sweet, [0, .05, 0], [.1, .08, .2], [0, .6, 0]), part(CG.ball, CM.g2, [0, .15, 0], [.12, .06, .12])),
+  piman: () => G(part(CG.ico, CM.g1, [0, .4, 0], [.3, .3, .3]), part(CG.cyl, CM.g3, [0, .2, 0], [.03, .4, .03]), ...[0, 1, 2].map(i => part(CG.ball, CM.piman, [Math.cos(i * 2.1) * .27, .3 + i % 2 * .12, Math.sin(i * 2.1) * .27], [.1, .14, .1]))),
+  broccoli: () => { const g = G(part(CG.cyl, CM.lettuce, [0, .2, 0], [.09, .4, .09])); for (let i = 0; i < 8; i++) { const a = i / 7 * TAU, r = i ? .16 : 0; g.add(part(CG.ball, CM.broc, [Math.cos(a) * r, .48 + (i ? 0 : .06), Math.sin(a) * r], [.14, .12, .14])); } for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4; g.add(part(CG.ball, CM.g2, [Math.cos(a) * .25, .18, Math.sin(a) * .25], [.16, .03, .1], [0, -a, .5])); } return g; },
+  lettuce: () => { const g = G(part(CG.ball, CM.lettuce, [0, .16, 0], [.2, .16, .2])); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; g.add(part(CG.ball, i % 2 ? CM.lettuce : CM.g2, [Math.cos(a) * .2, .14, Math.sin(a) * .2], [.2, .05, .14], [0, -a, .7])); } return g; },
+  watermelon: () => G(part(CG.ball, CM.wm, [0, .28, 0], [.46, .34, .4]), ...[-.3, -.1, .1, .3].map(x => part(CG.ball, CM.dark, [x, .29, 0], [.035, .34, .405])), part(CG.ball, CM.g1, [.5, .06, .2], [.3, .04, .24]), part(CG.ball, CM.g1, [-.45, .06, -.25], [.28, .04, .22])),
+  melon: () => G(part(CG.ball, CM.melon, [0, .3, 0], [.38, .36, .38]), ...[0, 1, 2].map(i => part(CG.ball, CM.white, [0, .3, 0], [.385, .365, .03], [0, i * 1.05, 0])), part(CG.cyl, CM.g3, [0, .68, 0], [.03, .1, .03]), part(CG.ball, CM.g1, [.45, .05, .1], [.3, .04, .24])),
+  peach: () => G(part(CG.cyl, CM.trunk, [0, .3, 0], [.07, .6, .07]), part(CG.ico, CM.g1, [0, .88, 0], [.5, .4, .5]), ...[0, 1, 2, 3, 4, 5].map(i => part(CG.ball, CM.peach, [Math.cos(i * 1.05) * .43, .75 + (i % 2) * .18, Math.sin(i * 1.05) * .43], [.1, .1, .1]))),
+  banana: () => { const g = G(part(CG.cyl, CM.g3, [0, .45, 0], [.08, .9, .08])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CM.g1, [Math.cos(a) * .35, .95, Math.sin(a) * .35], [.4, .04, .12], [0, -a, -.4])); } for (let i = 0; i < 4; i++) g.add(part(CG.ball, CM.banana, [.12 + i * .03, .55 + i * .05, (i - 1.5) * .07], [.04, .16, .04], [0, 0, -.5])); return g; },
+  onion: () => G(part(CG.ball, CM.onion, [0, .14, 0], [.2, .18, .2]), ...[0, 1, 2].map(i => part(CG.cyl, CM.g1, [Math.cos(i * 2.1) * .05, .55, Math.sin(i * 2.1) * .05], [.025, .7, .025], [Math.cos(i * 2.1) * .12, 0, Math.sin(i * 2.1) * .12]))),
+  turnip: () => { const g = G(part(CG.ball, CM.white, [0, .14, 0], [.2, .17, .2]), part(CG.ball, CM.turnip, [0, .25, 0], [.16, .08, .16])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CM.g2, [Math.cos(a) * .14, .5, Math.sin(a) * .14], [.07, .25, .12], [Math.sin(a) * .4, -a, Math.cos(a) * .4])); } return g; },
+  greenpea: () => G(part(CG.cyl, CM.trunk, [0, .5, 0], [.02, 1, .02]), part(CG.cyl, CM.g1, [.05, .45, 0], [.025, .9, .025], [0, 0, .1]), ...[0, 1, 2, 3].map(i => part(CG.ball, CM.g2, [Math.cos(i * 1.6) * .14, .25 + i * .17, Math.sin(i * 1.6) * .14], [.12, .03, .08], [0, -i * 1.6, 0])), ...[0, 1, 2].map(i => part(CG.ball, CM.pod, [Math.cos(i * 2.1 + .5) * .12, .4 + i * .18, Math.sin(i * 2.1 + .5) * .12], [.05, .15, .05], [.4, 0, 0]))),
+  hikaridake: () => { const g = new THREE.Group(); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU, r = i ? .2 : 0, s = i ? .7 : 1; g.add(part(CG.cyl, CM.white, [Math.cos(a) * r, .25 * s, Math.sin(a) * r], [.06 * s, .5 * s, .06 * s])); g.add(part(CG.ball, CM.cyan, [Math.cos(a) * r, .52 * s, Math.sin(a) * r], [.26 * s, .14 * s, .26 * s])); g.add(part(CG.ball, CM.white, [Math.cos(a) * r + .08 * s, .6 * s, Math.sin(a) * r], [.04 * s, .03 * s, .04 * s])); } return g; },
+  hoshinomi: () => { const g = G(part(CG.cyl, CM.g1, [0, .35, 0], [.03, .7, .03]), part(CG.ball, CM.g2, [.12, .3, 0], [.15, .03, .08], [0, 0, .4])); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.cone, CM.star, [Math.sin(a) * .13, .82 + Math.cos(a) * .13, 0], [.09, .22, .05], [0, 0, -a])); } g.add(part(CG.ball, CM.star, [0, .82, 0], [.12, .12, .07])); return g; },
+  kumowata: () => G(part(CG.cyl, CM.g3, [0, .3, 0], [.03, .6, .03]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, CM.cloud, [Math.cos(i * 1.26) * .16, .62 + (i % 2) * .1, Math.sin(i * 1.26) * .16], [.17, .14, .17])), part(CG.ball, CM.cloud, [0, .78, 0], [.2, .16, .2])),
+  yumemame: () => G(part(CG.cyl, CM.g1, [0, .45, 0], [.025, .9, .025], [0, 0, .08]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, [CM.pink, CM.cyan, CM.star, CM.violet, CM.pod][i], [Math.cos(i * 1.3) * .16, .3 + i * .13, Math.sin(i * 1.3) * .16], [.05, .17, .05], [.5 * Math.cos(i * 1.3), 0, .5 * Math.sin(i * 1.3)])), ...[0, 1, 2].map(i => part(CG.ball, CM.g2, [Math.cos(i * 2) * .1, .5 + i * .15, Math.sin(i * 2) * .1], [.12, .025, .07], [0, -i * 2, 0]))),
+  daikon: () => { const g = G(part(CG.cyl, CM.white, [0, .12, 0], [.13, .3, .13])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.ball, CM.g2, [Math.cos(a) * .2, .42, Math.sin(a) * .2], [.07, .3, .13], [Math.sin(a) * .5, -a, Math.cos(a) * .5])); } return g; }
+});
+const GENRES = [['grain', '穀物'], ['veg', '野菜'], ['fruit', '果物'], ['bean', '豆類'], ['root', '根菜'], ['space', '宇宙']];
+// fit = [水の谷, ひだまり平原, やまの斜面]; ふしぎな土 is always 2
+const C = (n, g, fit, f, field, leaf, ripe, dot, tree, t) => ({ n, g, fit, f, field, leaf, ripe, dot, tree, t });
+const CROPS = {
+  rice: C('お米', 'grain', [3, 2, 1], 1.7, '#5fb4bc', '#7fd64a', '#e8cf5a', null, 0, '水をはった田んぼで育つ'),
+  wheat: C('小麦', 'grain', [1, 3, 2], 1.8, '#b8975a', '#8fcf5a', '#f0c850', null, 0, 'パンやうどんの原料'),
+  corn: C('トウモロコシ', 'grain', [1, 3, 2], 1.55, '#8a6a40', '#5fbf3a', '#6fae3a', '#ffd23f', 0, '夏の日ざしが大すき'),
+  soba: C('そば', 'grain', [1, 2, 3], 1.9, '#9a7a5a', '#7fc85a', '#f4eef0', '#e080a0', 0, 'やせた土でも育つ。白い花'),
+  tomato: C('トマト', 'veg', [1, 3, 2], 1.8, '#7a5a3a', '#4fa83a', '#5a9a3a', '#ff3a2a', 0, '赤い実がたくさんなる'),
+  cabbage: C('キャベツ', 'veg', [2, 3, 2], 1.9, '#7a5a3a', '#8fd65a', '#b8ec8a', null, 0, '葉がまいて大きな玉に'),
+  pumpkin: C('カボチャ', 'veg', [1, 3, 2], 1.9, '#6a5a3a', '#4f9a3a', '#3f8a30', '#ff8a1a', 0, 'つるがのびて大きな実'),
+  eggplant: C('ナス', 'veg', [3, 2, 1], 1.8, '#6a4a30', '#4f9a3a', '#2f7a2a', '#5a1a7a', 0, '水が好きな、むらさきの実'),
+  apple: C('リンゴ', 'fruit', [1, 2, 3], 2.3, '#6f8a4a', '#5fa83a', '#3f8a30', '#e8283a', 1, 'すずしい斜面でまっ赤に'),
+  mikan: C('ミカン', 'fruit', [1, 2, 3], 2.3, '#6f8a4a', '#4f9a3a', '#2f7a2a', '#ff9a1a', 1, '日あたりのいい斜面が好き'),
+  grape: C('ブドウ', 'fruit', [1, 2, 3], 2.1, '#8a7a5a', '#6fb84a', '#4f8a3a', '#7a3aa0', 1, '水はけのいい土で甘くなる'),
+  strawberry: C('イチゴ', 'fruit', [2, 3, 2], 2.4, '#8a5a40', '#5fbf3a', '#4fa83a', '#ff2a4a', 0, '低い株に赤い実'),
+  soybean: C('大豆', 'bean', [2, 3, 2], 2, '#8a6a40', '#7fc85a', '#c8c050', null, 0, 'みそや、とうふの原料'),
+  peanut: C('落花生', 'bean', [1, 3, 2], 2.2, '#a07a50', '#7fd64a', '#6fbf4a', '#ffd84a', 0, '花のあと、土の中で実る'),
+  adzuki: C('あずき', 'bean', [1, 3, 2], 2.1, '#8a6a40', '#6fbf4a', '#8a6a3a', '#a0283a', 0, 'あんこになる赤い豆'),
+  fava: C('そら豆', 'bean', [2, 3, 2], 1.9, '#7a5a3a', '#7fd64a', '#5fae3a', '#a8e06a', 0, '空に向かってさやがのびる'),
+  carrot: C('ニンジン', 'root', [1, 3, 2], 2.4, '#8a5a30', '#7fd64a', '#5fbf3a', '#ff7a1a', 0, 'オレンジの根を食べる'),
+  potato: C('ジャガイモ', 'root', [1, 2, 3], 2, '#7a5030', '#6fbf4a', '#4f9a3a', '#f0e0ff', 0, 'すずしい土地が好き'),
+  sweetpotato: C('サツマイモ', 'root', [1, 2, 3], 2.2, '#8a5a40', '#6faa4a', '#7a5a8a', '#a03a7a', 0, 'やせた土でもよく育つ'),
+  daikon: C('ダイコン', 'root', [2, 3, 2], 2.1, '#8a6a40', '#8fd65a', '#5fbf3a', '#f4f4ec', 0, '白くて太い根'),
+  piman: C('ピーマン', 'veg', [1, 3, 2], 1.9, '#6a4a30', '#4fa83a', '#3f8a30', '#2f9a2a', 0, 'つやつやの緑の実'),
+  broccoli: C('ブロッコリー', 'veg', [2, 3, 2], 2, '#6a5a3a', '#6fbf4a', '#2f7a3a', null, 0, 'つぼみを食べる野菜'),
+  lettuce: C('レタス', 'veg', [2, 3, 2], 2.2, '#7a5a3a', '#a8e66a', '#b8f08a', null, 0, 'しゃきしゃきの葉'),
+  watermelon: C('スイカ', 'fruit', [1, 3, 2], 1.9, '#7a6a3a', '#5fae3a', '#3f8a30', '#3a9a3a', 0, 'つるの先に大きな実'),
+  melon: C('メロン', 'fruit', [1, 3, 2], 2, '#7a6a4a', '#6fbf4a', '#5fa83a', '#cfe8a0', 0, 'あみ目もようの、あまい実'),
+  peach: C('モモ', 'fruit', [1, 2, 3], 2.3, '#6f8a4a', '#5fa83a', '#3f8a30', '#ffb0b8', 1, 'うぶ毛のある、やわらかい実'),
+  banana: C('バナナ', 'fruit', [2, 3, 1], 2, '#6a7a3a', '#5fbf3a', '#4f9a30', '#ffe04a', 1, '大きな葉っぱの下で房になる'),
+  greenpea: C('えんどう豆', 'bean', [2, 3, 2], 1.9, '#7a5a3a', '#7fd64a', '#5fae3a', '#a8e06a', 0, 'つるをのばして、さやがなる'),
+  onion: C('タマネギ', 'root', [1, 3, 2], 2.2, '#8a6a40', '#7fd64a', '#8fbf5a', '#e8c0a0', 0, '土の中で丸くふくらむ'),
+  turnip: C('カブ', 'root', [2, 3, 2], 2.2, '#7a5a3a', '#8fd65a', '#6fbf4a', '#ffffff', 0, '白くてまるい根'),
+  hikaridake: C('ひかりダケ', 'space', [1, 1, 2], 2.2, '#3a2a5a', '#5ff0ff', '#5ff0ff', '#ffffff', 0, '夜になると青く光るキノコ'),
+  hoshinomi: C('ほしの実', 'space', [1, 2, 2], 2, '#4a3a6a', '#9cff6a', '#ffe14d', '#ffe14d', 0, '星の形をした、きらきらの実'),
+  kumowata: C('くもわた', 'space', [2, 1, 2], 2, '#5a6a9a', '#b8f0ff', '#ffffff', '#ffffff', 0, '雲みたいにふわふわの実'),
+  yumemame: C('ゆめマメ', 'space', [2, 2, 2], 2.1, '#5a3a6a', '#9cff6a', '#ff7ad0', '#5ff0ff', 0, 'さやの色が毎日かわる豆') };
+const BASE_CROPS = Object.keys(CROPS);
+// mix two crops into a new space crop
+const FUSION_NAMES = { 'tomato+strawberry': 'トマチゴ', 'strawberry+tomato': 'イチマト', 'pumpkin+watermelon': 'カボスイカ', 'carrot+apple': 'ニンゴ', 'rice+hoshinomi': 'ほしごはん', 'corn+kumowata': 'ポップくも', 'mikan+hikaridake': 'ひかりカン', 'grape+yumemame': 'ゆめブドウ' };
+
+/* =============================================================== data */
+const PLANETS = [
+  { id: 'green', en: 'GREEN PLANET', name: 'ミドリノ星', price: '1,500', catch: '肥えた土と、やさしい雨。はじめてでも安心。', m: { 日当たり: 4, 水: 4, 土: 5, 広さ: 3 },
+    land: '303.66', farm: '105.98', loc: '第3銀河系・グリーン星団', ly: '約4.2光年', atm: '#7dffc8', glow: 0x7dffc8, pos: [-1.5, 2.3, 0],
+    pins: [['肥えた草原', 'land'], ['やさしい海', 'sea'], ['森の丘', 'high']] },
+  { id: 'water', en: 'WATER PLANET', name: 'ミズホ星', price: '1,280', catch: '海と島の、水の惑星。田んぼにぴったり。', m: { 日当たり: 3, 水: 5, 土: 3, 広さ: 2 },
+    land: '188.40', farm: '62.35', loc: '第3銀河系・アオイ星雲', ly: '約6.8光年', atm: '#7fd0ff', glow: 0x7fd0ff, pos: [1.6, .1, -2],
+    pins: [['大きな海', 'sea'], ['小さな島', 'land'], ['雲が多い空', 'cloud']] },
+  { id: 'flat', en: 'FLAT PLANET', name: 'ヒロノ星', price: '980', catch: 'どこまでも平らな大地。大きな畑がつくれる。', m: { 日当たり: 5, 水: 2, 土: 3, 広さ: 5 },
+    land: '512.70', farm: '298.12', loc: '第5銀河系・コガネ星団', ly: '約9.1光年', atm: '#ffe08a', glow: 0xffd98a, pos: [-1.2, -2.2, -1],
+    pins: [['どこまでも平地', 'land'], ['晴れが多い空', 'cloud'], ['小さな湖', 'sea']] },
+];
+const ICON = { 日当たり: '☀️', 水: '💧', 土: '🌱', 広さ: '📐' };
+const TABS = [['grain', 'お米・穀物', ['grain', 'bean']], ['veg', '野菜', ['veg', 'root']], ['fruit', 'フルーツ', ['fruit']], ['space', '宇宙', ['space']]];
+const hexMix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
+function cropDef(a, b) {
+  const A = CROPS[a]; if (!b) return { k: a, a, b: null, n: A.n, soil: A.field, leaf: A.leaf, ripe: A.ripe, dot: A.dot };
+  const B = CROPS[b], k = a + '+' + b, n = FUSION_NAMES[k] || (a === b ? 'ダブル' + A.n : [...A.n].slice(0, 2).join('') + [...B.n].slice(-2).join(''));
+  return { k, a, b, n, soil: hexMix(A.field, B.field, .5), leaf: hexMix(hexMix(A.leaf, B.leaf, .5), '#9fffe0', .2), ripe: hexMix(hexMix(A.ripe, B.ripe, .5), '#ff9ad0', .12), dot: B.dot || A.dot || '#ff7ad0' };
+}
+const ST = { idx: 0, planet: null, owner: '', pname: '', mixes: [], regNo: '' };
+
 
 /* =============================================================== crop models (low-poly), merged into one mesh each */
-const CG = { blade: new THREE.ConeGeometry(.05, 1, 4), ball: new THREE.SphereGeometry(1, 12, 8), ico: new THREE.IcosahedronGeometry(1, 1), cyl: new THREE.CylinderGeometry(1, 1, 1, 8), cone: new THREE.ConeGeometry(1, 1, 10) };
-const CC = {}; [['g1', '#4fbf3a'], ['g2', '#7fd64a'], ['g3', '#2f8f2a'], ['gold', '#ffd23f'], ['wheat', '#f0c850'], ['tan', '#c9a45a'], ['red', '#ff2a4a'], ['tom', '#ff3a2a'], ['orange', '#ff7a1a'], ['cab', '#b8ec8a'], ['trunk', '#8a5a3a'], ['apple', '#e8283a'], ['yellow', '#ffd000']].forEach(([k, h]) => CC[k] = new THREE.MeshStandardMaterial({ color: h, roughness: .45 }));
-function part(geo, m, p, s, r) { const o = new THREE.Mesh(geo, m); o.position.set(...p); o.scale.set(...s); if (r) o.rotation.set(...r); return o; }
-const GG = (...ps) => { const g = new THREE.Group(); ps.forEach(p => g.add(p)); return g; };
-const MODEL = {
-  rice: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; g.add(part(CG.blade, CC.g2, [Math.cos(a) * .06, .45, Math.sin(a) * .06], [1, .9, 1], [Math.sin(a) * .25, 0, Math.cos(a) * .25])); } for (let i = 0; i < 3; i++) { const a = i * 2.1; g.add(part(CG.ball, CC.gold, [Math.cos(a) * .16, .82, Math.sin(a) * .16], [.06, .2, .06], [Math.cos(a) * .7, 0, Math.sin(a) * .7])); } return g; },
-  wheat: () => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, r = .1, t = [Math.sin(a) * .16, 0, Math.cos(a) * .16]; g.add(part(CG.cyl, CC.tan, [Math.cos(a) * r, .42, Math.sin(a) * r], [.018, .84, .018], t)); g.add(part(CG.ball, CC.wheat, [Math.cos(a) * r * 1.7, .9, Math.sin(a) * r * 1.7], [.055, .17, .055], t)); } return g; },
-  tomato: () => GG(part(CG.cyl, CC.trunk, [0, .45, 0], [.025, .9, .025]), part(CG.ico, CC.g1, [0, .55, 0], [.3, .35, .3]), ...[0, 1, 2, 3, 4].map(i => part(CG.ball, CC.tom, [Math.cos(i * 1.3) * .26, .35 + i % 3 * .15, Math.sin(i * 1.3) * .26], [.1, .1, .1]))),
-  carrot: () => { const g = GG(part(CG.cone, CC.orange, [0, .12, 0], [.16, .38, .16], [Math.PI, 0, 0])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.blade, CC.g2, [Math.cos(a) * .05, .55, Math.sin(a) * .05], [1.6, .7, 1.6], [Math.sin(a) * .4, 0, Math.cos(a) * .4])); } return g; },
-  strawberry: () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.add(part(CG.ball, CC.g1, [Math.cos(a) * .2, .14, Math.sin(a) * .2], [.22, .05, .15], [0, -a, .3])); } for (let i = 0; i < 3; i++) { const a = i * 2.1 + .3; g.add(part(CG.cone, CC.red, [Math.cos(a) * .22, .2, Math.sin(a) * .22], [.12, .24, .12], [Math.PI, 0, 0])); } return g; },
-  cabbage: () => { const g = GG(part(CG.ball, CC.cab, [0, .28, 0], [.3, .27, .3])); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.add(part(CG.ball, CC.g1, [Math.cos(a) * .27, .14, Math.sin(a) * .27], [.22, .05, .16], [0, -a, .55])); } return g; },
-  apple: () => GG(part(CG.cyl, CC.trunk, [0, .35, 0], [.07, .7, .07]), part(CG.ico, CC.g1, [0, .95, 0], [.5, .42, .5]), ...[0, 1, 2, 3, 4, 5].map(i => part(CG.ball, CC.apple, [Math.cos(i * 1.05) * .42, .8 + (i % 2) * .2, Math.sin(i * 1.05) * .42], [.1, .1, .1]))),
-  corn: () => GG(part(CG.cyl, CC.g1, [0, .6, 0], [.04, 1.2, .04]), part(CG.ball, CC.g2, [.18, .5, 0], [.28, .03, .07], [0, 0, -.5]), part(CG.ball, CC.g2, [-.18, .75, 0], [.28, .03, .07], [0, 0, .5]), part(CG.ball, CC.yellow, [.1, .85, .05], [.08, .2, .08], [0, 0, -.35]), part(CG.ball, CC.yellow, [-.1, .7, .05], [.07, .17, .07], [0, 0, .35]), part(CG.cone, CC.gold, [0, 1.28, 0], [.08, .18, .08])),
-};
 function fusedModel(a, b) {
-  const g = new THREE.Group(), m1 = MODEL[a](), m2 = MODEL[b](); m1.scale.setScalar(.9); m1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m1);
+  const g = new THREE.Group(), m1 = CROP[a](), m2 = CROP[b](); m1.scale.setScalar(.9); m1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m1);
   m2.scale.setScalar(.62); m2.position.y = bb.max.y * .62; m2.rotation.y = .8; g.add(m1, m2);
   // a little sparkle ring so it reads as a "space" crop
   g.add(part(new THREE.TorusGeometry(1, .06, 6, 24), new THREE.MeshStandardMaterial({ color: 0xff7ad0, roughness: .3 }), [0, bb.max.y * .55, 0], [.34, .34, .34], [Math.PI / 2 - .3, 0, 0]));
@@ -624,7 +760,7 @@ function mergeModel(g) {
 }
 const VC = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .45 });
 const GEO = {};
-function cropGeo(a, b) { const k = b ? a + '+' + b : a; return GEO[k] || (GEO[k] = mergeModel(b ? fusedModel(a, b) : MODEL[a]())); }
+function cropGeo(a, b) { const k = b ? a + '+' + b : a; return GEO[k] || (GEO[k] = mergeModel(b ? fusedModel(a, b) : CROP[a]())); }
 // pictures of the crops, rendered with the same models
 const THUMB = {}; let THB = null;
 function thumbOf(a, b) {
@@ -729,7 +865,7 @@ const SHOTS = [
 function setShot(i) { const s = SHOTS[i]; const el = $('#movT'); el.textContent = s.cap; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); $('#movS').textContent = s.sub(); if (i && i < 4) flashW(.85, 380); if (i) Snd.chime(); }
 function flashW(a = .9, ms = 500) { $('#flash').animate([{ opacity: a }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }); }
 function startMovie() {
-  screen('s-final', 'movie', true); step(-1); $('#finTop').classList.remove('on'); $('#finBot').classList.remove('on');
+  screen('', 'movie', true); step(-1);
   $('#cropBar').innerHTML = ST.mixes.map(m => `<div class="cchip"><img src="${thumbOf(m.a, m.b)}" alt=""><b>${m.n}</b></div>`).join('');
   const pl = cur; pl.spin.rotation.y = 0; pl.turn = null; autoSpin = 0; buildFarm(pl); growCrops(pl, [0, 0, 0]);
   MOV = { t0: performance.now(), e: 0, i: 0, j: 0, ripe: false, big: false, shot: -1, last: 0 }; camMode = 'movie'; Snd.fanfare();
@@ -753,7 +889,7 @@ function tickMovie(now) {
   else { const k = ease(clamp((e - 20) / 4, 0, 1)), cv = pl.conv, cc = cv.localToWorld(new THREE.Vector3(0, 0, 0)), n = cc.clone().sub(c).normalize(), bx = cv.localToWorld(new THREE.Vector3(0, 0, 1)).sub(cc).normalize();
     const p0 = cc.clone().add(n.clone().multiplyScalar(.085)).add(bx.clone().multiplyScalar(.28)), p1 = c.clone().add(new THREE.Vector3(0, -.3, fitD(.9))); pos = p0.lerp(p1, k); look = cc.clone().lerp(c.clone().add(new THREE.Vector3(0, -.3, 0)), k); up = n.clone().lerp(UPV, k).normalize();
     if (e > 22) { sparks.visible = true; sparks.position.copy(c); sparks.material.opacity = clamp((e - 22) / 2, 0, 1) * .9; }
-    if (e > 24.5 && !M.done) { M.done = true; finale(); } }
+    if (e > 24.5 && !M.done) { M.done = true; ST.planetShot = renderer.domElement.toDataURL('image/jpeg', .9); setTimeout(goShelf, 50); } }
   camera.position.copy(pos); camera.up.copy(up); camera.lookAt(look);
 }
 
@@ -774,12 +910,12 @@ function screen(id, view, full = false) { document.querySelectorAll('.scr').forE
 { const pal = ['#5f5bfa', '#ff3fb4', '#3bfe28', '#a6f5ff', '#ffe600', '#ff8000', '#c86ee8', '#7af0b0', '#ff9fd0', '#fff36a', '#57c8ff', '#ff5a5a', '#d8ff4a']; seed = 12; let h = ''; for (let i = 0; i < 46; i++) h += `<i style="background:${pal[Math.floor(rnd() * pal.length)]};flex-grow:${(.6 + rnd() * 1.4).toFixed(2)}"></i>`; $('#stripe').innerHTML = h; }
 
 /* ---------------------------------------------------------------- 0. start + ride */
-function goStart() { screen('s-start'); step(-1); camMode = 'start'; }
+function goStart() { screen('s-start'); step(-1); camMode = 'start'; RIDE.door.rotation.y = 0; }
 $('#bGo').onclick = () => startRide();
 function startRide() { screen('', 'ride', true); camMode = 'ride'; RIDE.s = 0; RIDE.t0 = performance.now(); Snd.go(); }
 $('#skip').onclick = () => { RIDE.s = RIDE.L; };
 function tickRide(dt) {
-  const f = RIDE.s / RIDE.L; RIDE.v = lerp(RIDE.v, vAt(f), 1 - Math.pow(.05, dt)); RIDE.s = Math.min(RIDE.L, RIDE.s + Math.max(.3, RIDE.v) * dt); placeCar(); Snd.wind(RIDE.v / 11);
+  RIDE.door.rotation.y = -1.8 * ease(clamp((performance.now() - RIDE.t0) / 1100, 0, 1)); const f = RIDE.s / RIDE.L; RIDE.v = lerp(RIDE.v, vAt(f), 1 - Math.pow(.05, dt)); RIDE.s = Math.min(RIDE.L, RIDE.s + Math.max(.3, RIDE.v) * dt); placeCar(); Snd.wind(RIDE.v / 11);
   if (f > .48 && f < .72) RIDE.rings.forEach((r, i) => { const d = r.position.distanceTo(camera.position); if (d < 1.2 && !r.userData.hit) { r.userData.hit = true; Snd.ring(i); } });
   const c = rideCam(RIDE.s); camera.position.copy(c.pos); camera.up.copy(UPV); camera.lookAt(c.look);
   if (RIDE.s >= RIDE.L - .02) { Snd.wind(0); camMode = 'rise'; RIDE.rise = { t0: performance.now(), p0: camera.position.clone(), l0: c.look.clone() }; flashW(.6, 700); setTimeout(goGalaxy, 2300); }
@@ -870,26 +1006,62 @@ function goName() {
 }
 $('#bName').onclick = () => { const n = $('#pname').value.trim(); if (!n) { toast('名前を入れてね'); return; } ST.pname = n; $('#pname').blur(); startMix(); };
 
-/* ---------------------------------------------------------------- 5. mix space crops, three times */
-const MX = { sel: [], made: null };
-function startMix() { ST.mixes = []; const pl = cur; resetFarm(pl); pl.fields = fieldsFor(pl); pl.zc = zoneCenters(pl.fields); pl.turn = { from: pl.spin.rotation.y, to: Math.round(pl.spin.rotation.y / TAU) * TAU, t: 0 }; autoSpin = 0; renderMix(); }
+/* ---------------------------------------------------------------- 5. space crops: 1 single, 1 mix, 1 free */
+const MX = { round: 0, tab: 'veg', sel: [], made: null };
+const ROUNDS = [
+  { t: 'まずは1つ、育ててみよう！', max: 1, min: 1 },
+  { t: '2つまぜて、宇宙やさい！', max: 2, min: 2 },
+  { t: 'さいごは自由に！1つでも、まぜても', max: 2, min: 1 },
+];
+function startMix() { ST.mixes = []; MX.round = 0; MX.sel = []; MX.made = null; const pl = cur; resetFarm(pl); pl.fields = fieldsFor(pl); pl.zc = zoneCenters(pl.fields); pl.turn = { from: pl.spin.rotation.y, to: Math.round(pl.spin.rotation.y / TAU) * TAU, t: 0 }; autoSpin = 0; renderMix(); }
 function renderMix() {
-  screen('s-mix'); step(3); setView(0, .78); const n = ST.mixes.length, [a, b] = MX.sel, m = MX.made;
-  $('#mix').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div class="ttl pop">宇宙やさいを つくろう！</div><div class="mixdone">${[0, 1, 2].map(i => ST.mixes[i] ? `<span class="f"><img src="${thumbOf(ST.mixes[i].a, ST.mixes[i].b)}" alt=""></span>` : `<span>${i + 1}</span>`).join('')}</div></div>
-    <div class="mixbox"><div class="slot${a ? ' f' : ''}">${a ? `<img src="${thumbOf(a)}" alt="">${CROPS[a].n}` : 'えらぶ'}</div><div class="op">+</div><div class="slot${b ? ' f' : ''}">${b ? `<img src="${thumbOf(b)}" alt="">${CROPS[b].n}` : 'えらぶ'}</div><div class="op">=</div>
-      <div class="slot res${m ? ' on' : ''}">${m ? `<img src="${thumbOf(m.a, m.b)}" alt="">` : '<span style="font:400 26px Lilita One;color:var(--pink)">?</span>'}</div></div>
+  screen('s-mix'); step(3); setView(0, .8); const R = ROUNDS[MX.round], [a, b] = MX.sel, m = MX.made, two = R.max === 2;
+  const slot = k => `<div class="slot${k ? ' f' : ''}">${k ? `<img src="${thumbOf(k)}" alt="">${CROPS[k].n}` : 'えらぶ'}</div>`;
+  const ready = MX.sel.length >= R.min, label = MX.sel.length === 2 ? 'まぜる！' : 'これを育てる！';
+  $('#mix').innerHTML = `<div class="mixhead"><div class="ttl pop">${m ? 'できた！' : R.t}</div><div class="mixdone">${[0, 1, 2].map(i => ST.mixes[i] ? `<span class="f"><img src="${thumbOf(ST.mixes[i].a, ST.mixes[i].b)}" alt=""></span>` : `<span class="${i === MX.round ? 'now' : ''}">${i + 1}</span>`).join('')}</div></div>
+    <div class="mixbox">${m ? `<div class="slot res on big"><img src="${thumbOf(m.a, m.b)}" alt=""></div>` : two ? `${slot(a)}<div class="op">+</div>${slot(b)}<div class="op">=</div><div class="slot res">${a && b ? `<img src="${thumbOf(a, b)}" style="filter:brightness(0) opacity(.25)" alt="">` : '<span class="q">?</span>'}</div>` : slot(a)}</div>
     <div class="resName pop tBlue">${m ? m.n + '！' : ''}</div>
-    ${m ? '' : `<div class="mixgrid">${BASE.map(k => `<button data-k="${k}" class="${MX.sel.includes(k) ? 'on' : ''}"><img src="${thumbOf(k)}" alt="">${CROPS[k].n}</button>`).join('')}</div>`}
-    ${m ? `<button class="btn ${n >= 3 ? 'neon' : ''}" id="mNext">${n >= 3 ? '育てる！' : `つぎの宇宙やさい（${n + 1}/3）`}</button>` : `<button class="btn" id="mMix" ${a && b ? '' : 'disabled'}>まぜる！</button>`}`;
-  $('#mix').querySelectorAll('[data-k]').forEach(btn => btn.onclick = () => { const k = btn.dataset.k, i = MX.sel.indexOf(k); if (i >= 0) MX.sel.splice(i, 1); else if (MX.sel.length < 2) MX.sel.push(k); else MX.sel[1] = k; Snd.pop(); renderMix(); });
-  if ($('#mMix')) $('#mMix').onclick = () => { if (MX.sel.length < 2) return; doMix(); };
-  if ($('#mNext')) $('#mNext').onclick = () => { MX.made = null; MX.sel = []; if (ST.mixes.length >= 3) startMovie(); else renderMix(); };
+    ${m ? '' : `<div class="tabs">${TABS.map(([k, n]) => `<button data-t="${k}" class="${MX.tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="mixgrid">${BASE_CROPS.filter(k => TABS.find(t => t[0] === MX.tab)[2].includes(CROPS[k].g)).map(k => `<button data-k="${k}" class="${MX.sel.includes(k) ? 'on' : ''}"><img src="${thumbOf(k)}" alt="">${CROPS[k].n}</button>`).join('')}</div>`}
+    ${m ? `<button class="btn ${MX.round >= 2 ? 'neon' : ''}" id="mNext">${MX.round >= 2 ? '育てる！' : 'つぎへ'}</button>` : `<button class="btn" id="mMix" ${ready ? '' : 'disabled'}>${ready ? label : two && R.min === 2 ? '2つえらんでね' : '1つえらんでね'}</button>`}`;
+  $('#mix').querySelectorAll('[data-t]').forEach(btn => btn.onclick = () => { MX.tab = btn.dataset.t; renderMix(); });
+  $('#mix').querySelectorAll('[data-k]').forEach(btn => btn.onclick = () => { const k = btn.dataset.k, i = MX.sel.indexOf(k); if (i >= 0) MX.sel.splice(i, 1); else if (MX.sel.length < R.max) MX.sel.push(k); else MX.sel[R.max - 1] = k; Snd.pop(); renderMix(); });
+  if ($('#mMix')) $('#mMix').onclick = () => { if (MX.sel.length >= R.min) doMix(); };
+  if ($('#mNext')) $('#mNext').onclick = () => { MX.made = null; MX.sel = []; if (MX.round >= 2) { startMovie(); return; } MX.round++; if (MX.round === 1) showPromo(); else renderMix(); };
 }
 function doMix() {
-  const [a, b] = MX.sel, d = fusedDef(a, b), z = ST.mixes.length; ST.mixes.push(d); MX.made = d; Snd.mix();
+  const [a, b] = MX.sel, d = cropDef(a, b || null), z = ST.mixes.length; ST.mixes.push(d); MX.made = d; b ? Snd.mix() : Snd.chime();
   const pl = cur; pl.fields.filter(f => f.zone === z).forEach(f => paintField(pl, f, 1, d)); pl.map.needsUpdate = true;
   const [u, t] = pl.zc[z], o = new THREE.Mesh(cropGeo(a, b), VC); o.userData.big = true; pl.objs.add(o); pl.anim.push({ o, kind: 'big', u, t, h: 0, s: .2, ph: z, born: performance.now(), delay: .1 });
   renderMix();
+}
+// a little promotion: "you can mix, too!"
+function showPromo() {
+  const ex = [['tomato', 'strawberry'], ['rice', 'hoshinomi'], ['pumpkin', 'watermelon']], P = $('#promo'); let i = 0;
+  const play = () => { const [a, b] = ex[i % ex.length], d = cropDef(a, b);
+    P.querySelector('.stage').innerHTML = `<div class="pa"><img src="${thumbOf(a)}" alt=""><b>${CROPS[a].n}</b></div><div class="pb"><img src="${thumbOf(b)}" alt=""><b>${CROPS[b].n}</b></div><div class="boom"></div><div class="pr"><img src="${thumbOf(a, b)}" alt=""><b class="pop tBlue">${d.n}！</b></div>`;
+    P.querySelector('.stage').classList.remove('go'); void P.offsetWidth; P.querySelector('.stage').classList.add('go'); setTimeout(() => Snd.mix(), 1100); i++; };
+  P.classList.add('on'); play(); const iv = setInterval(play, 3200);
+  $('#promoGo').onclick = () => { clearInterval(iv); P.classList.remove('on'); renderMix(); };
+}
+
+/* ---------------------------------------------------------------- 6. the harvest arrives home: the shelves */
+const SHELF = { items: [], t0: 0 };
+function goShelf() {
+  screen('s-home', 'home'); step(4); camMode = 'shelf'; MOV = null; flashW(1, 900);
+  SHELF.items.forEach(o => ROOM.g.remove(o)); SHELF.items = []; SHELF.t0 = performance.now(); const now = SHELF.t0;
+  ST.mixes.forEach((m, r) => { for (let j = 0; j < 4; j++) { const o = new THREE.Mesh(cropGeo(m.a, m.b), VC), s = .42 + (j % 2) * .06; o.scale.setScalar(.001); o.position.set(ROOM.x1 - .27, ROOM.shelves[2 - r], 96 + j * .82); o.rotation.y = j * 1.3; ROOM.g.add(o);
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(.34, .14, .34), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff9a4a).convertSRGBToLinear(), toneMapped: false })); crate.add(new THREE.LineSegments(new THREE.EdgesGeometry(crate.geometry), new THREE.LineBasicMaterial({ color: 0x1a1a24 }))); crate.position.y = .07 / s; crate.scale.setScalar(1 / s); o.add(crate);
+    o.userData = { s, at: now + 900 + (r * 4 + j) * 260 }; SHELF.items.push(o); } });
+  $('#shelfTags').innerHTML = ST.mixes.map(m => `<div class="stagL">${m.n}</div>`).join('');
+  $('#homeName').textContent = `惑星「${ST.pname}」から、とどいたよ！`;
+  $('#homeChips').innerHTML = ST.mixes.map(m => `<span><img src="${thumbOf(m.a, m.b)}" alt="">${m.n}</span>`).join('');
+  setTimeout(() => Snd.fanfare(), 900);
+}
+function tickShelf(now) {
+  const k = ease(clamp((now - SHELF.t0) / 1600, 0, 1)); camera.position.set(lerp(0, -.7, k), lerp(.35, .15, k), lerp(103, 100.6, k)); camera.up.copy(UPV); camera.lookAt(lerp(0, ROOM.x1, k), lerp(-.35, .05, k), lerp(93, 97.4, k));
+  SHELF.items.forEach(o => { const e = (now - o.userData.at) / 1000, q = clamp(e / .6, 0, 1), el = q <= 0 ? .001 : q >= 1 ? 1 : 1 + Math.pow(2, -10 * q) * Math.sin((q * 10 - .75) * TAU / 3); o.scale.setScalar(Math.max(.001, el * o.userData.s)); if (q > 0 && !o.userData.snd) { o.userData.snd = 1; Snd.pop(); } });
+  const tags = $('#shelfTags').children; ST.mixes.forEach((m, r) => { const e = tags[r]; if (!e) return; const p = toScreen(ROOM.g.localToWorld(new THREE.Vector3(ROOM.x1 - .2, ROOM.shelves[2 - r] - .02, 97.3))); e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; e.style.opacity = now - SHELF.t0 > 900 + r * 1040 ? 1 : 0; });
 }
 
 /* ---------------------------------------------------------------- 6. finish */
@@ -907,7 +1079,7 @@ function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w
 async function makeCert() {
   try { await Promise.race([Promise.all(['40px "Mochiy Pop One"', '40px "Lilita One"', '700 20px "Zen Maru Gothic"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
   const c = document.createElement('canvas'), Wc = 1080, Hc = 1620; c.width = Wc; c.height = Hc; const g = c.getContext('2d');
-  renderer.render(scene, camera); const shot = new Image(); shot.src = renderer.domElement.toDataURL('image/jpeg', .92); await new Promise(r => shot.onload = r);
+  const shot = new Image(); shot.src = ST.planetShot || renderer.domElement.toDataURL('image/jpeg', .92); await new Promise(r => shot.onload = r);
   g.fillStyle = '#edffcd'; g.fillRect(0, 0, Wc, Hc);
   g.strokeStyle = '#3bfe28'; g.lineWidth = 8; g.strokeRect(40, 40, Wc - 80, Hc - 80);
   for (const [x, y] of [[40, 40], [Wc - 40, 40], [40, Hc - 40], [Wc - 40, Hc - 40]]) { g.fillStyle = '#3bfe28'; g.fillRect(x - 22, y - 22, 44, 44); g.fillStyle = '#edffcd'; g.fillRect(x - 16, y - 16, 32, 32); orb(g, x, y, 14); }
@@ -954,8 +1126,9 @@ $('#bRestart').onclick = () => location.reload();
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now; resize();
-  camera.clearViewOffset();
-  if (camMode === 'start') { const c = RIDE.car.position; camera.position.set(c.x + .35, c.y + .95, c.z + 2.3); camera.up.copy(UPV); camera.lookAt(c.x, c.y + .2, c.z - 6); }
+  camera.clearViewOffset(); { const fv = camMode === 'start' || camMode === 'shelf' ? 54 : 36; if (camera.fov !== fv) { camera.fov = fv; camera.updateProjectionMatrix(); } }
+  if (camMode === 'start') { camera.position.set(Math.sin(t * .4) * .08, .35, 103); camera.up.copy(UPV); camera.lookAt(0, -.35, 93); }
+  else if (camMode === 'shelf') tickShelf(now);
   else if (camMode === 'ride') tickRide(dt);
   else if (camMode === 'rise') tickRise(now);
   else if (camMode === 'galaxy') tickGalaxy(t);
@@ -982,9 +1155,9 @@ function frame(now) {
   cur = PL[0];
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
   { const g = RIDE.signC.getContext('2d'); g.fillStyle = '#99ffbe'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#3bfe28'; g.lineWidth = 12; g.strokeRect(6, 6, 500, 116); g.font = '64px "Lilita One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 10; g.strokeStyle = '#ff8000'; g.lineJoin = 'round'; g.strokeText('OPEN PLANET', 256, 60); g.fillStyle = '#2780ff'; g.fillText('OPEN PLANET', 256, 60); RIDE.signT.needsUpdate = true; }
-  BASE.forEach(k => thumbOf(k)); lb.style.width = '100%';
+  ['tomato', 'cabbage', 'pumpkin', 'eggplant', 'piman'].forEach(k => thumbOf(k)); lb.style.width = '100%';
   $('#load').classList.add('off'); goStart();
-  window.__pl = { ST, PL, RIDE, MX, goGalaxy, goTour, openContract, startMix, doMix, startMovie, finale, get cur() { return cur; }, get mov() { return MOV; } };
+  window.__pl = { ST, PL, RIDE, MX, goShelf, showPromo, renderMix, goGalaxy, goTour, openContract, startMix, doMix, startMovie, finale, get cur() { return cur; }, get mov() { return MOV; } };
 })();
 
 </script>
